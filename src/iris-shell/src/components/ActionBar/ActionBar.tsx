@@ -101,7 +101,10 @@ export function ActionBar({
       };
     }
     setEntered(false);
-    const t = setTimeout(() => setMounted(false), motionDurationMs('--oi-motion-duration-default'));
+    const t = setTimeout(
+      () => setMounted(false),
+      motionDurationMs('--oi-motion-duration-default') + motionDurationMs('--oi-motion-duration-short'),
+    );
     return () => clearTimeout(t);
   }, [shown]);
 
@@ -170,6 +173,13 @@ export function ActionBar({
       role={measure ? undefined : 'toolbar'}
       aria-label={measure ? undefined : 'Bulk actions'}
       aria-hidden={measure || undefined}
+      onTransitionEnd={
+        measure
+          ? undefined
+          : (event) => {
+              if (!shown && event.target === event.currentTarget && event.propertyName === 'opacity') setMounted(false);
+            }
+      }
       className={cx(
         styles.bar,
         measure ? styles.ghost : styles[layout],
