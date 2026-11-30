@@ -9,7 +9,7 @@
   /* The card's bottom padding moves into the sticky pagination (see ARSPagination):
      its own small padding plus the card's. */
   padding-bottom: 0;
-  --ars-pagination-pad-bottom: calc(var(--oi-spacing-s) + var(--oi-spacing-xxl));
+  --ars-pagination-pad-bottom: var(--oi-spacing-m);
 }
 
 /* While the action bar shows it floats above the pagination, so the list keeps
