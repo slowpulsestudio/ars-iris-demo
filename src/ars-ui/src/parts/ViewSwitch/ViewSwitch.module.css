@@ -1,5 +1,6 @@
 /* "Segmented control" frame (2385:54130): 80px, px s, py l, centred, muted bottom border. */
 .root {
+  --like-particle-color: var(--oi-base-color-warning);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -11,8 +12,13 @@
     var(--oi-border-color-muted);
 }
 
+.root .pill {
+  border-radius: var(--oi-border-radius-default);
+  background-color: var(--oi-button-background-secondary-hover);
+}
+
 /* Item: 76×48, gap xs, px s, py xs. */
-.item {
+.root .item {
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -30,33 +36,34 @@
   transition: background-color var(--oi-motion-duration-short) var(--oi-motion-ease-default);
 }
 
-.item:hover {
-  background-color: var(--oi-button-background-secondary-hover);
+.root .item:hover {
+  color: var(--oi-content-color-primary);
 }
 
-.item:focus-visible {
+.root .item:focus-visible {
   outline: var(--oi-border-width-l) var(--oi-border-style-solid) var(--oi-border-color-focus);
   outline-offset: calc(-1 * var(--oi-border-width-l));
 }
 
-.selected {
-  background-color: var(--oi-button-background-secondary-hover);
+.root .selected,
+.root .selected:hover {
+  background-color: transparent;
   color: var(--oi-content-color-primary);
 }
 
-.label {
+.root .label {
   font-size: var(--oi-text-caption-font-size);
   line-height: var(--oi-text-caption-line-height);
   font-weight: var(--oi-text-caption-font-weight);
   white-space: nowrap;
 }
 
-.selected .label {
+.root .selected .label {
   font-weight: var(--oi-text-caption-strong-font-weight);
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .item {
+  .root .item {
     transition: none;
   }
 }

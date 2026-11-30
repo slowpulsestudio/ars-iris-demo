@@ -1,6 +1,6 @@
 import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from 'react';
 import { cx } from '../../lib/cx.js';
-import { prefersReducedMotion } from '../../lib/motion.js';
+import { motionDurationMs, prefersReducedMotion } from '../../lib/motion.js';
 import { Icon } from '../Icon/Icon.js';
 import styles from './SegmentedControl.module.css';
 
@@ -30,8 +30,8 @@ function makeParticles(): Particle[] {
     return {
       px: Math.cos(angle) * dist,
       py: Math.sin(angle) * dist,
-      pdur: 500 + Math.random() * 250,
-      pdelay: Math.random() * 60,
+      pdur: 0.5 + Math.random() * 0.25,
+      pdelay: Math.random() * 0.5,
       endScale: 0.4 + Math.random() * 0.4,
       psize: 0.7 + Math.random() * 0.9,
     };
@@ -62,6 +62,13 @@ export interface SegmentedControlProps {
    */
   layout?: 'stacked' | 'inline';
   className?: string;
+  role?: 'tablist' | 'radiogroup';
+  classes?: {
+    pill?: string;
+    item?: string;
+    selected?: string;
+    label?: string;
+  };
 }
 
 /**
@@ -76,6 +83,8 @@ export function SegmentedControl({
   ariaLabel = 'View',
   layout = 'stacked',
   className,
+  role = 'tablist',
+  classes,
 }: SegmentedControlProps) {
   const rootRef = useRef<HTMLDivElement | null>(null);
   const pillRef = useRef<HTMLSpanElement | null>(null);
@@ -86,21 +95,26 @@ export function SegmentedControl({
   const [burst, setBurst] = useState<{ value: string; nonce: number; particles: Particle[] } | null>(
     null,
   );
-  const burstTimer = useRef<number | null>(null);
-  useEffect(() => () => window.clearTimeout(burstTimer.current ?? undefined), []);
+  useEffect(() => {
+    if (!burst) return;
+    const timer = window.setTimeout(() => setBurst(null), motionDurationMs('--oi-motion-duration-loop'));
+    return () => window.clearTimeout(timer);
+  }, [burst]);
 
   const playBurst = (target: string) => {
-    window.clearTimeout(burstTimer.current ?? undefined);
     setBurst({ value: target, nonce: Date.now(), particles: makeParticles() });
-    burstTimer.current = window.setTimeout(() => setBurst(null), 900);
   };
 
   const handleSelect = (item: SegmentedItem) => {
     if (item.celebrate && !prefersReducedMotion()) {
       // Record the intent before onChange so a navigating select still animates
       // once the destination page remounts this control.
-      pendingCelebration = { value: item.value, at: Date.now() };
-      if (item.value === value) playBurst(item.value); // re-select: no remount coming
+      if (item.value === value) {
+        pendingCelebration = null;
+        playBurst(item.value);
+      } else {
+        pendingCelebration = { value: item.value, at: Date.now() };
+      }
     }
     onChange?.(item.value);
   };
@@ -126,8 +140,8 @@ export function SegmentedControl({
     if (!root || !pill) return;
     const seg = root.querySelector<HTMLElement>(
       target != null
-        ? `[role="tab"][data-value="${target}"]`
-        : '[role="tab"][aria-selected="true"]',
+        ? `[data-value="${target}"]`
+        : '[aria-selected="true"], [aria-checked="true"]',
     );
     if (!seg) return;
     if (animate) {
@@ -176,10 +190,10 @@ export function SegmentedControl({
     <div
       ref={rootRef}
       className={cx(styles.root, layout === 'inline' && styles.inline, className)}
-      role="tablist"
+      role={role}
       aria-label={ariaLabel}
     >
-      <span ref={pillRef} aria-hidden="true" className={styles.pill} />
+      <span ref={pillRef} aria-hidden="true" className={cx(styles.pill, classes?.pill)} />
       {items.map((item) => {
         const selected = item.value === value;
         const bursting = item.celebrate === true && burst?.value === item.value;
@@ -187,10 +201,11 @@ export function SegmentedControl({
           <button
             key={item.value}
             type="button"
-            role="tab"
+            role={role === 'radiogroup' ? 'radio' : 'tab'}
             data-value={item.value}
-            aria-selected={selected}
-            className={cx(styles.item, selected && styles.selected)}
+            aria-selected={role === 'tablist' ? selected : undefined}
+            aria-checked={role === 'radiogroup' ? selected : undefined}
+            className={cx(styles.item, classes?.item, selected && styles.selected, selected && classes?.selected)}
             onClick={() => handleSelect(item)}
           >
             <span className={styles.iconWrap}>
@@ -204,8 +219,8 @@ export function SegmentedControl({
                         {
                           '--px': `${p.px}px`,
                           '--py': `${p.py}px`,
-                          '--pdur': `${p.pdur}ms`,
-                          '--pdelay': `${p.pdelay}ms`,
+                          '--pdur': p.pdur,
+                          '--pdelay': p.pdelay,
                           '--p-end-scale': p.endScale,
                           '--psize': p.psize,
                         } as CSSProperties
@@ -215,7 +230,7 @@ export function SegmentedControl({
                 </span>
               )}
             </span>
-            <span className={styles.label}>{item.label}</span>
+            <span className={cx(styles.label, classes?.label)}>{item.label}</span>
           </button>
         );
       })}

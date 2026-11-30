@@ -12,7 +12,7 @@ export type ARSDirectoryView = 'flat' | 'tree' | 'favorites';
 const VIEWS: ViewSwitchItem[] = [
   { value: 'flat', label: 'Flat view', icon: 'BuildingOffice' },
   { value: 'tree', label: 'Tree view', icon: 'TreeView' },
-  { value: 'favorites', label: 'Favorites', icon: 'Star' },
+  { value: 'favorites', label: 'Favorites', icon: 'Star', celebrate: true },
 ];
 
 export interface ARSDirectoryManagementPanelProps {
