@@ -10,6 +10,7 @@ import { ARSTableToolbar } from '../ARSTableToolbar/ARSTableToolbar.js';
 import { ARSUserPageHeader } from '../ARSUserPageHeader/ARSUserPageHeader.js';
 import type { ARSColumnSorting } from '../ARSSortableHeaderCell/ARSSortableHeaderCell.js';
 import { TableHeadRow } from '../../parts/TableHeadRow/TableHeadRow.js';
+import { TableRows } from '../../parts/TableHeadRow/TableRows.js';
 import styles from './ARSManagedUnitMembers.module.css';
 import type { ARSColumnSettings } from '../../parts/TableHeadRow/columnSettings.js';
 import { ExtraCells } from '../../parts/TableHeadRow/ExtraCells.js';
@@ -128,7 +129,7 @@ export function ARSManagedUnitMembers({
               sorting={sorting}
               columnSettings={columnSettings}
             />
-            {rows.map((row) => (
+            <TableRows>{rows.map((row) => (
               <div key={row.id} role="row" className={styles.row}>
                 <TableCell inset="s" className={styles.check}>
                   <Checkbox checked={selected.has(row.id)} onChange={(on) => toggle(row.id, on)} ariaLabel={`Select ${row.name}`} />
@@ -147,9 +148,9 @@ export function ARSManagedUnitMembers({
                 </TableCell>
                 <ExtraCells settings={columnSettings} values={row.extra} />
               </div>
-            ))}
+            ))}</TableRows>
           </div>
-          <ARSPagination sticky {...pagination} />
+          <ARSPagination className={styles.pagination} {...pagination} />
         </>
       )}
     </div>

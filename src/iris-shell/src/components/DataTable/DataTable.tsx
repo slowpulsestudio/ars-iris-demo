@@ -45,8 +45,7 @@ export interface DataTableProps<TRow extends DataTableRow> {
   /** Human-readable label for a row, used in screen-reader labels (checkbox,
    *  action button). Falls back to the row index when omitted. */
   rowLabel?: (row: TRow, i: number) => string;
-  /** Accessible name for the scrollable table region. Also makes the region
-   *  keyboard-focusable so it can be scrolled without a pointer. */
+  /** Accessible name for the table region and its keyboard-scrollable rows. */
   ariaLabel?: string;
   selected?: Set<RowKey>;
   onSelectionChange?: (next: Set<RowKey>) => void;
@@ -104,26 +103,37 @@ export function DataTable<TRow extends DataTableRow>({
   /* Track horizontal scroll position so pinned columns render an edge shadow
      only while there is content scrolled underneath them. */
   const scrollerRef = useRef<HTMLDivElement>(null);
+  const headRef = useRef<HTMLDivElement>(null);
   const [overflow, setOverflow] = useState({ start: false, end: false });
   useEffect(() => {
     const el = scrollerRef.current;
+    const head = headRef.current;
     if (!el) return;
     const update = () => {
       const max = el.scrollWidth - el.clientWidth;
       // Math.abs keeps this correct under RTL, where scrollLeft is negative.
       const pos = Math.abs(el.scrollLeft);
+      if (headRef.current) {
+        headRef.current.scrollLeft = el.scrollLeft;
+        headRef.current.style.setProperty('--scrollbar-width', `${el.offsetWidth - el.clientWidth}px`);
+      }
       const start = pos > 1;
       const end = pos < max - 1;
       setOverflow((prev) =>
         prev.start === start && prev.end === end ? prev : { start, end },
       );
     };
+    const syncBody = () => {
+      if (head) el.scrollLeft = head.scrollLeft;
+    };
     update();
     el.addEventListener('scroll', update, { passive: true });
+    head?.addEventListener('scroll', syncBody, { passive: true });
     const ro = new ResizeObserver(update);
     ro.observe(el);
     return () => {
       el.removeEventListener('scroll', update);
+      head?.removeEventListener('scroll', syncBody);
       ro.disconnect();
     };
   }, [columns, rows.length]);
@@ -144,15 +154,21 @@ export function DataTable<TRow extends DataTableRow>({
     onSelectionChange!(next);
   };
 
+  const minimumWidth = [
+    ...(selectable ? ['40px'] : []),
+    ...columns.map((col) => normalizeWidth(col.grow ? col.minWidth ?? col.width ?? 0 : col.width)),
+    ...(!hideRowActions ? ['44px'] : []),
+  ].join(' + ');
+
   return (
     <div
-      ref={scrollerRef}
       className={styles.scroller}
       data-ovf-start={overflow.start ? '' : undefined}
       data-ovf-end={overflow.end ? '' : undefined}
-      {...(ariaLabel ? { role: 'region', 'aria-label': ariaLabel, tabIndex: 0 } : {})}
+      {...(ariaLabel ? { role: 'region', 'aria-label': ariaLabel } : {})}
     >
-      <div className={cx(styles.table, className)} role="table">
+      <div className={cx(styles.table, className)} role="table" style={{ '--table-min-width': `calc(${minimumWidth || '0px'})` } as CSSProperties}>
+      <div className={styles.headScroller} ref={headRef}>
       <div className={styles.head} role="row">
         {selectable && (
           <HeadCell width="40px" className={styles.checkboxCell} pin="startInner">
@@ -185,8 +201,10 @@ export function DataTable<TRow extends DataTableRow>({
           </HeadCell>
         )}
       </div>
+      </div>
 
-      <div className={styles.body} role="rowgroup">
+      <div className={styles.body} role="rowgroup" ref={scrollerRef} {...(ariaLabel ? { 'aria-label': ariaLabel, tabIndex: 0 } : {})}>
+        <div className={styles.bodyContent}>
         {rows.length === 0 && emptyState && (
           <div role="row" className={styles.emptyRow}>
             <div role="cell" className={styles.emptyCell}>
@@ -268,6 +286,7 @@ export function DataTable<TRow extends DataTableRow>({
             </div>
           );
         })}
+        </div>
       </div>
       </div>
     </div>

@@ -7,6 +7,7 @@ import { ARSSelectedObjectsBlock, type ARSSelectedObjectsBlockItem } from '../AR
 import { ARSTableToolbar } from '../ARSTableToolbar/ARSTableToolbar.js';
 import { ModalPanel } from '../../parts/ModalPanel/ModalPanel.js';
 import { TableHeadRow } from '../../parts/TableHeadRow/TableHeadRow.js';
+import { TableRows } from '../../parts/TableHeadRow/TableRows.js';
 import styles from './ARSAddMemberModal.module.css';
 
 export interface ARSAddMemberRow {
@@ -106,7 +107,7 @@ export function ARSAddMemberModal({
               }}
               actionsWidth={0}
             />
-            {rows.map((row) => (
+            <TableRows>{rows.map((row) => (
               <div key={row.id} role="row" className={styles.row}>
                 <TableCell inset="s" className={styles.check}>
                   <Checkbox checked={selected.has(row.id)} onChange={(on) => toggle(row.id, on)} ariaLabel={`Select ${row.name}`} />
@@ -121,7 +122,7 @@ export function ARSAddMemberModal({
                   <CellText>{row.description}</CellText>
                 </TableCell>
               </div>
-            ))}
+            ))}</TableRows>
           </div>
           <ARSPagination {...pagination} />
         </>

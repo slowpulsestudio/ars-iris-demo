@@ -11,6 +11,7 @@ import type { ARSTableToolbarProps } from '../ARSTableToolbar/ARSTableToolbar.js
 import { ARSPagination, type ARSPaginationProps } from '../ARSPagination/ARSPagination.js';
 import type { ARSColumnSorting } from '../ARSSortableHeaderCell/ARSSortableHeaderCell.js';
 import { TableHeadRow } from '../../parts/TableHeadRow/TableHeadRow.js';
+import { TableRows } from '../../parts/TableHeadRow/TableRows.js';
 import { ContentScreen } from '../../parts/ContentScreen/ContentScreen.js';
 import styles from './ARSTableGroups.module.css';
 import type { ARSColumnSettings } from '../../parts/TableHeadRow/columnSettings.js';
@@ -104,7 +105,7 @@ export function ARSTableGroups({
           sorting={sorting}
           columnSettings={columnSettings}
         />
-        {rows.map((row) => (
+        <TableRows>{rows.map((row) => (
           <div key={row.id} role="row" className={styles.row}>
             <TableCell inset="s" className={styles.check}>
               <Checkbox checked={selected.has(row.id)} onChange={(on) => toggle(row.id, on)} ariaLabel={`Select ${row.name}`} />
@@ -142,8 +143,8 @@ export function ARSTableGroups({
               <IconButton icon="DotsThree" ariaLabel={`More actions for ${row.name}`} onClick={(e) => onMore?.(row.id, e)} />
             </TableCell>
           </div>
-        ))}
-        <ARSPagination sticky className={styles.pagination} {...pagination} />
+        ))}</TableRows>
+        <ARSPagination className={styles.pagination} {...pagination} />
       </div>
     </ContentScreen>
   );

@@ -7,7 +7,7 @@
   gap: var(--oi-border-width-default);
   width: 100%;
   min-height: 0;
-  overflow: auto;
+  overflow: hidden;
 }
 
 .row {
@@ -72,5 +72,7 @@
 }
 
 .pagination {
+  flex: none;
   padding-block: var(--oi-spacing-s);
+  padding-bottom: var(--ars-pagination-pad-bottom, var(--oi-spacing-s));
 }

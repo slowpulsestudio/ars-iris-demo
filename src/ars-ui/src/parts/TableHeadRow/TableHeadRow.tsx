@@ -205,6 +205,7 @@ export function TableHeadRow({
   return (
     <>
       {columnSettings && <style>{columnRules(scope, own, extras, columnSettings, widthOf, elastic)}</style>}
+      <div role="rowgroup" data-table-head className={styles.viewport}>
       <div
         ref={rowRef}
         role="row"
@@ -240,6 +241,7 @@ export function TableHeadRow({
             {columnSettings ? <ColumnSettingsMenu own={own} settings={columnSettings} /> : actions}
           </TableHeadItem>
         )}
+      </div>
       </div>
     </>
   );

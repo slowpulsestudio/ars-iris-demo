@@ -241,8 +241,20 @@ main:has(> .carded) {
 
 .records {
   display: flex;
+  flex: 1 1 0;
   flex-direction: column;
   gap: var(--oi-spacing-s);
+  min-height: min-content;
+}
+
+.page:has(> .records) {
+  overflow-y: auto;
+}
+
+.records > [role='table'],
+.records > div:has(> [role='table']) {
+  flex: 1 1 0;
+  min-height: calc(44px * 2 + var(--oi-border-width-default));
 }
 
 .pagination {

@@ -1,14 +1,13 @@
 .scroller {
-  /* Owns both scroll axes so the sticky header (top) and the pinned columns
-     (inline-start/end) work; also the container for the responsive layout. */
-  overflow: auto;
-  overscroll-behavior: contain;
+  display: flex;
+  flex-direction: column;
   height: 100%;
+  min-height: 0;
   container-type: inline-size;
   container-name: datatable;
 }
 
-.scroller:focus-visible {
+.body:focus-visible {
   outline: var(--oi-border-width-l) var(--oi-border-style-solid)
     var(--oi-border-color-focus);
   outline-offset: calc(-1 * var(--oi-border-width-l));
@@ -16,11 +15,19 @@
 
 .table {
   display: flex;
+  flex: 1 1 auto;
   flex-direction: column;
+  min-height: 0;
   background-color: var(--oi-background-color-primary);
   border-top: var(--oi-border-width-default) var(--oi-border-style-solid)
     var(--oi-border-color-muted);
   width: 100%;
+}
+
+.headScroller {
+  flex: none;
+  overflow: hidden;
+  padding-inline-end: var(--scrollbar-width, 0px);
 }
 
 .head {
@@ -28,9 +35,7 @@
   align-items: stretch;
   background-color: var(--oi-background-color-primary);
   width: 100%;
-  position: sticky;
-  top: 0;
-  z-index: 3;
+  min-width: var(--table-min-width);
 }
 
 .headCell {
@@ -73,8 +78,17 @@
 }
 
 .body {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+
+.bodyContent {
   display: flex;
   flex-direction: column;
+  width: 100%;
+  min-width: var(--table-min-width);
 }
 
 .row {
@@ -251,16 +265,4 @@
   outline: none;
   box-shadow: var(--oi-focus-ring);
   border-radius: var(--oi-border-radius-s);
-}
-
-/* ── Tablet & below: horizontal scroll ───────────────────────
-   Desktop keeps the plain flex layout (columns shrink/truncate, never
-   scroll). Only once the container is too narrow to hold the columns do we
-   switch to horizontal scroll. `min-width: max-content` makes the rows span
-   the full content width so backgrounds, borders and the pinned columns
-   stay aligned while scrolling. */
-@container datatable (max-width: 1080px) {
-  .table {
-    min-width: max-content;
-  }
 }

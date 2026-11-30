@@ -2,6 +2,7 @@ import type { ReactNode } from 'react';
 import { cx } from '@iris/lib/cx.js';
 import { IconButton } from '@iris/components/IconButton/IconButton.js';
 import { TableHeadRow, type TableHeadColumn } from '../../parts/TableHeadRow/TableHeadRow.js';
+import { TableRows } from '../../parts/TableHeadRow/TableRows.js';
 import type { ARSColumnSorting } from '../ARSSortableHeaderCell/ARSSortableHeaderCell.js';
 import { ARSTableGroupRow } from '../ARSTableGroupRow/ARSTableGroupRow.js';
 import styles from './ARSGroupTable.module.css';
@@ -89,7 +90,7 @@ export function ARSGroupTable({
         sorting={sorting}
         columnSettings={columnSettings}
       />
-      {rows.map(({ extra, ...row }) => (
+      <TableRows>{rows.map(({ extra, ...row }) => (
         <ARSTableGroupRow
           key={row.id}
           {...row}
@@ -100,7 +101,7 @@ export function ARSGroupTable({
           onMore={() => onMore?.(row)}
           onRemove={() => onRemove?.(row)}
         />
-      ))}
+      ))}</TableRows>
     </div>
   );
 }

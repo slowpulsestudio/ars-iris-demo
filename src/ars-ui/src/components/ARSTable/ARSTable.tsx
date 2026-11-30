@@ -4,6 +4,7 @@ import { Icon } from '@iris/components/Icon/Icon.js';
 import { IconButton } from '@iris/components/IconButton/IconButton.js';
 import type { PaginationEllipsis } from '@iris/components/Pagination/Pagination.js';
 import { TableHeadRow, type TableHeadColumn } from '../../parts/TableHeadRow/TableHeadRow.js';
+import { TableRows } from '../../parts/TableHeadRow/TableRows.js';
 import type { ARSColumnSorting } from '../ARSSortableHeaderCell/ARSSortableHeaderCell.js';
 import { MIXED_OBJECT_COLUMNS } from '../ARSTableHeadMixedObj/ARSTableHeadMixedObj.js';
 import { ARSPagination } from '../ARSPagination/ARSPagination.js';
@@ -135,18 +136,19 @@ export function ARSTable({
         sorting={sorting}
         columnSettings={columnSettings}
       />
-      {rows.map(({ id, extra, ...row }) => (
-        <ARSRow
-          key={id}
-          extraCells={<ExtraCells settings={columnSettings} values={extra} />}
-          variant={variant === 'Mixed' ? 'Mixed' : 'User'}
-          selected={selected.has(id)}
-          onSelectedChange={(on) => toggle(id, on)}
-          {...row}
-        />
-      ))}
+      <TableRows>
+        {rows.map(({ id, extra, ...row }) => (
+          <ARSRow
+            key={id}
+            extraCells={<ExtraCells settings={columnSettings} values={extra} />}
+            variant={variant === 'Mixed' ? 'Mixed' : 'User'}
+            selected={selected.has(id)}
+            onSelectedChange={(on) => toggle(id, on)}
+            {...row}
+          />
+        ))}
+      </TableRows>
       <ARSPagination
-        sticky
         className={styles.pagination}
         page={page}
         pageCount={pageCount}

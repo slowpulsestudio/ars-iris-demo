@@ -19,3 +19,14 @@
   gap: var(--oi-spacing-l);
   min-width: 0;
 }
+
+.root:has([data-table-scroll]),
+.content:has([data-table-scroll]),
+.cards:has([data-table-scroll]) {
+  flex: 1 1 0;
+  min-height: 0;
+}
+
+.content:has([data-table-scroll]) {
+  align-items: stretch;
+}

@@ -49,3 +49,6 @@ Each rule has an ID, what it says, where it comes from and where it is built. Wh
 
 **TBL-3. Column head icons are 16px.** The sort, filter and leading icons in a column head are 16px, a size down from the 20px they were.
 - Source: designer, 17 Nov 2026. Built: kit `ARSSortableHeaderCell`.
+
+**TBL-4. Table headings stay in place while the rows scroll.** The headings are fixed outside the row scroller, rather than sticky inside the scrolling content.
+- Source: designer. Built: kit `TableHeadRow` and `TableRows`, Iris `DataTable`, and the table page layouts.

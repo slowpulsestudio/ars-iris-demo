@@ -7,3 +7,7 @@
   overflow: auto;
   background-color: var(--oi-background-color-primary);
 }
+
+.root:has([data-table-scroll]) {
+  overflow: hidden;
+}

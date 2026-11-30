@@ -1,9 +1,11 @@
 .table {
   display: flex;
+  flex: 1 1 0;
   flex-direction: column;
   /* Figma spaces the head, rows and pagination 1px apart. */
   gap: var(--oi-border-width-default);
   width: 100%;
+  min-height: 0;
 }
 
 .filterMark {
@@ -13,7 +15,9 @@
 }
 
 .pagination {
+  flex: none;
   padding-block: var(--oi-spacing-s);
+  padding-bottom: var(--ars-pagination-pad-bottom, var(--oi-spacing-s));
 }
 
 /* Empty variant: plain-text head between two lines, with the columns button.

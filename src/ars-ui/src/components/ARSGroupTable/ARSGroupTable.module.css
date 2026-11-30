@@ -4,5 +4,6 @@
   /* Figma spaces the head and rows 1px apart. */
   gap: var(--oi-border-width-default);
   width: 100%;
+  min-height: 0;
   border-top: var(--oi-border-width-default) var(--oi-border-style-solid) var(--oi-border-color-muted);
 }

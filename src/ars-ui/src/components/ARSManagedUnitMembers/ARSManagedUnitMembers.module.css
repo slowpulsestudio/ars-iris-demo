@@ -9,9 +9,16 @@
 
 .table {
   display: flex;
+  flex: 1 1 0;
   flex-direction: column;
   gap: var(--oi-border-width-default);
-  overflow: auto;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.pagination {
+  flex: none;
+  padding-bottom: var(--ars-pagination-pad-bottom, var(--oi-spacing-s));
 }
 
 .row {

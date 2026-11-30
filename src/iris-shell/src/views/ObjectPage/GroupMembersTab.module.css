@@ -9,33 +9,25 @@
   padding-top: var(--oi-spacing-s);
 }
 
-/* On narrow windows the table scrolls sideways instead of overlapping. */
+.root:has([data-table-scroll]) {
+  flex: 1 1 0;
+  min-height: 0;
+}
+
 .root > [role='table'] {
-  overflow-x: auto;
+  flex: 1 1 0;
+  overflow: hidden;
 }
 
 .pagination {
   display: flex;
   justify-content: center;
-  /* While the bulk action bar shows, the tab keeps the lists' room for it above the paging (ARSScreen withBar). */
-  margin-top: var(--ars-pagination-space, var(--oi-spacing-xs));
+  flex: none;
+  margin-top: var(--oi-spacing-xs);
 }
 
-/* The same room above ARSPagination, which only takes it itself when sticky. */
 .room {
-  margin-top: var(--ars-pagination-space, 0px);
-}
-
-.pagination,
-.room {
-  transition: var(--ars-pagination-space-transition, margin-top var(--oi-motion-duration-default) var(--oi-motion-ease-exit));
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .pagination,
-  .room {
-    transition: none;
-  }
+  flex: none;
 }
 
 /* The ARS empty state fills the space left in a list; this tab is only as tall as its content, so it takes its own height. */

@@ -10,7 +10,8 @@
   flex-direction: column;
   gap: var(--oi-border-width-default);
   max-height: 320px;
-  overflow: auto;
+  min-height: 0;
+  overflow: hidden;
 }
 
 .row {
