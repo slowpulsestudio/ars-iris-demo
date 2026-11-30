@@ -2,10 +2,13 @@
 .panel {
   display: flex;
   flex-shrink: 0;
+  width: 100%;
   min-height: 0;
 }
 
 .panel > * {
+  width: 100%;
+  min-width: 0;
   border: var(--oi-border-width-default) var(--oi-border-style-solid) var(--oi-border-color-muted);
   box-shadow: var(--oi-shadow-low);
 }

@@ -63,6 +63,14 @@
   gap: var(--oi-spacing-xs);
 }
 
+.directoryPanel {
+  position: relative;
+  display: flex;
+  flex: 0 0 auto;
+  min-height: 0;
+  min-width: 0;
+}
+
 .main {
   flex: 1 1 auto;
   min-width: 0;

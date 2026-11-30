@@ -54,6 +54,31 @@ let lastActiveNav: string | null = null;
 
 export { DIRECTORIES } from '../../lib/directoryFilter.js';
 
+export function SidebarResizeHandle({
+  dragging = false,
+  onResizePointerDown,
+}: {
+  dragging?: boolean;
+  onResizePointerDown: (e: ReactPointerEvent<HTMLButtonElement>) => void;
+}) {
+  const handle = (
+    <button
+      type="button"
+      aria-label="Resize sidebar"
+      className={cx(styles.resizeHandle, dragging && styles.resizeHandleDragging)}
+      onPointerDown={onResizePointerDown}
+      onClick={(e) => e.preventDefault()}
+    >
+      <span className={styles.resizeHandleGrip} aria-hidden="true" />
+    </button>
+  );
+  return dragging ? handle : (
+    <Tooltip label="Drag to resize" placement="bottom" delay={150} followCursor>
+      {handle}
+    </Tooltip>
+  );
+}
+
 /**
  * Sidebar — directory navigation rail.
  */
@@ -154,30 +179,7 @@ export function Sidebar({
       style={width ? ({ '--directory-sidebar-width': `${width}px` } as CSSProperties) : undefined}
       aria-label="Directory"
     >
-      {onResizePointerDown &&
-        (dragging ? (
-          <button
-            type="button"
-            aria-label="Resize sidebar"
-            className={cx(styles.resizeHandle, styles.resizeHandleDragging)}
-            onPointerDown={onResizePointerDown}
-            onClick={(e) => e.preventDefault()}
-          >
-            <span className={styles.resizeHandleGrip} aria-hidden="true" />
-          </button>
-        ) : (
-          <Tooltip label="Drag to resize" placement="bottom" delay={150} followCursor>
-            <button
-              type="button"
-              aria-label="Resize sidebar"
-              className={styles.resizeHandle}
-              onPointerDown={onResizePointerDown}
-              onClick={(e) => e.preventDefault()}
-            >
-              <span className={styles.resizeHandleGrip} aria-hidden="true" />
-            </button>
-          </Tooltip>
-        ))}
+      {onResizePointerDown && <SidebarResizeHandle dragging={dragging} onResizePointerDown={onResizePointerDown} />}
 
       <div className={styles.sidebarSurface}>
         <div className={styles.viewSwitch}>

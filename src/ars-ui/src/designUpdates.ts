@@ -21,6 +21,14 @@ export interface DesignUpdateEntry {
  */
 export const DESIGN_UPDATES: DesignUpdateEntry[] = [
   {
+    title: 'Resizable directory panel',
+    file: 'primary',
+    figmaNodeId: '2385:54213',
+    note: 'Figma draws the directory panel at 254px. At the designer\'s request its right edge can be dragged to resize it, and the chosen width is remembered across views and reloads.',
+    recommendation: 'Show the resize handle and document the panel\'s resizable width.',
+    prototype: '#/users',
+  },
+  {
     title: 'Overview count tiles open their tab',
     file: 'primary',
     figmaNodeId: '3353:38318',

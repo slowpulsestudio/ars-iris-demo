@@ -2,7 +2,7 @@ import { useEffect, useRef, useState, type PointerEvent as ReactPointerEvent, ty
 import { cx } from '../../lib/cx.js';
 import { AppHeader, type Crumb, type HeaderUser } from '../../components/AppHeader/AppHeader.js';
 import { GlobalSidebar, type SidebarMode } from '../../components/GlobalSidebar/GlobalSidebar.js';
-import { Sidebar } from '../../components/Sidebar/Sidebar.js';
+import { Sidebar, SidebarResizeHandle } from '../../components/Sidebar/Sidebar.js';
 import { AiPanel } from '../../components/AiPanel/AiPanel.js';
 import { Tooltip } from '../../components/Tooltip/Tooltip.js';
 import { Menu } from '../../components/Menu/Menu.js';
@@ -618,7 +618,15 @@ export function AppShell({
         />
 
         <div className={styles.body} ref={bodyRef}>
-          {showSecondarySidebar && secondarySidebar && directoryPanel}
+          {showSecondarySidebar && secondarySidebar && directoryPanel && (
+            <div className={styles.directoryPanel} style={{ width: directorySidebarWidth }}>
+              {directoryPanel}
+              <SidebarResizeHandle
+                dragging={directorySidebarDragging}
+                onResizePointerDown={handleDirectorySidebarResizePointerDown}
+              />
+            </div>
+          )}
           {showSecondarySidebar && secondarySidebar && !directoryPanel && (
             <Sidebar
               navItems={secondarySidebar.navItems}
