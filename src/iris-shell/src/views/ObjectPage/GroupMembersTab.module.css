@@ -26,6 +26,18 @@
   margin-top: var(--ars-pagination-space, 0px);
 }
 
+.pagination,
+.room {
+  transition: var(--ars-pagination-space-transition, margin-top var(--oi-motion-duration-default) var(--oi-motion-ease-exit));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pagination,
+  .room {
+    transition: none;
+  }
+}
+
 /* The ARS empty state fills the space left in a list; this tab is only as tall as its content, so it takes its own height. */
 .root .empty {
   flex: none;

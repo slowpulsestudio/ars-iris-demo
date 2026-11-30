@@ -21,4 +21,5 @@
    pagination: the last row can scroll clear of the bar. */
 .withBar {
   --ars-pagination-space: calc(var(--oi-size-l) + 2 * var(--oi-spacing-m));
+  --ars-pagination-space-transition: none;
 }

@@ -19,6 +19,7 @@
   z-index: 1;
   margin-top: var(--ars-pagination-space, 0px);
   background-color: var(--oi-background-color-primary);
+  transition: var(--ars-pagination-space-transition, margin-top var(--oi-motion-duration-default) var(--oi-motion-ease-exit));
 }
 
 /* A screen that scrolls inside its card hands the card's bottom padding to the
@@ -62,6 +63,10 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .sticky {
+    transition: none;
+  }
+
   .pageSize {
     transition: none;
   }
