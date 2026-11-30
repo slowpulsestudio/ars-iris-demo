@@ -1,3 +1,8 @@
+/* Share the pagination padding with the action bar, which is a sibling of the screen. */
+:global(main):has(> .screen) {
+  --ars-pagination-pad-bottom: var(--oi-spacing-m);
+}
+
 /* The shell's main surface already draws the card (border, radius, background). */
 .screen {
   flex: 1 1 0;
@@ -9,7 +14,6 @@
   /* The card's bottom padding moves into the sticky pagination (see ARSPagination):
      its own small padding plus the card's. */
   padding-bottom: 0;
-  --ars-pagination-pad-bottom: var(--oi-spacing-m);
 }
 
 /* While the action bar shows it floats above the pagination, so the list keeps

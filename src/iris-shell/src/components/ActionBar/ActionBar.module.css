@@ -83,11 +83,10 @@
   position: absolute;
   left: 0;
   right: 0;
-  /* Sit above the pagination (a button, its padding, and the card's bottom
-     padding the pagination carries) with a gap, so paging stays in view
-     under the bar. */
+  /* Keep the same gap above the pagination when its bottom padding changes. */
   bottom: calc(
-    var(--oi-button-size-height-default) + 2 * var(--oi-spacing-s) + var(--oi-spacing-xxl) + var(--oi-spacing-m)
+    var(--oi-button-size-height-default) + var(--oi-spacing-s) +
+    var(--ars-pagination-pad-bottom, calc(var(--oi-spacing-s) + var(--oi-spacing-xxl))) + var(--oi-spacing-m)
   );
   display: flex;
   justify-content: center;
