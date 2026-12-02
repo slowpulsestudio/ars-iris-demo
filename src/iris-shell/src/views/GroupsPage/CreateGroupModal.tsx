@@ -235,7 +235,6 @@ export function CreateGroupModal({ open, onClose, kind, locationId }: CreateGrou
           stepContents={stepContents}
           footerVariant={step > 0 ? '2' : generalComplete ? '1_complete' : '1'}
           ctaLabel={last ? 'Create group →' : step > 0 ? 'Save and continue →' : undefined}
-          backLabel={ad ? 'Back' : undefined}
           onClose={requestClose}
           onBack={() => goTo(step - 1)}
           onContinue={() => (last ? create() : goTo(step + 1))}

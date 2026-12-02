@@ -7,10 +7,6 @@
   background-color: var(--oi-background-color-primary);
 }
 
-.row:hover {
-  background-color: var(--oi-background-color-secondary);
-}
-
 /* Column widths from Figma (no tokens exist for these layout sizes). */
 .check {
   width: 40px;

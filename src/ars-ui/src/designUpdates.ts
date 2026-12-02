@@ -226,12 +226,4 @@ export const DESIGN_UPDATES: DesignUpdateEntry[] = [
     recommendation: 'Draw the Unsaved changes message in Body small (regular), with the button names in Body small (semi bold).',
     prototype: '#/users?dialog=create&type=AD+User',
   },
-  {
-    title: 'Global navigation hover delay',
-    file: 'groups',
-    figmaNodeId: '167:6097',
-    note: 'The prototype delays opening the global navigation panel by one short Iris motion interval and cancels the pending open if the pointer leaves. Figma shows the panel but does not specify a hover delay.',
-    recommendation: 'Document the intentional hover delay and cancellation behavior for the global navigation panel.',
-    prototype: '#/users',
-  },
 ];

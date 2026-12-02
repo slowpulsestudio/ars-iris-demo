@@ -16,6 +16,3 @@ export const MEMBERSHIPS_SORT_COLUMNS: SortColumn<ARSGroupTableRow>[] = [
 /** Figma's search placeholder (167:7972). */
 export const MEMBERSHIPS_SEARCH = 'Search all members of ...';
 
-/** Search placeholder for a user's existing group memberships. */
-export const USER_MEMBERSHIPS_SEARCH = 'Search memberships';
-

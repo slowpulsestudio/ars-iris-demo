@@ -8,7 +8,7 @@ const meta = {
     docs: {
       description: {
         component:
-          'Figma: ARS_.Modal_New_Object_Footer · ARS - Primary · 3321:20516. Back is the Iris ghost icon button by default; the New AD Group flow uses a labeled secondary button.',
+          'Figma: ARS_.Modal_New_Object_Footer · ARS - Primary · 3321:20516. Back is the Iris ghost icon button (disabled on step 1); the main action is the Iris primary button (disabled until step 1 is complete).',
       },
     },
   },
@@ -29,8 +29,6 @@ export const Step1Complete: Story = { name: '1_complete', args: { variant: '1_co
 
 /** Figma "Property 1=2" (3321:20623). */
 export const Step2: Story = { name: '2', args: { variant: '2' } };
-
-export const LabeledBack: Story = { name: '2, labeled Back', args: { variant: '2', backLabel: 'Back' } };
 
 /** Not in Figma: a ghost Discard before the main action, as on the New object form (decided UI rule MOD-2). */
 export const WithDiscard: Story = { name: '1, with Discard', args: { variant: '1', onDiscard: () => {} } };

@@ -27,7 +27,6 @@ export interface ARSNewObjectTemplateProps {
   /** Footer variant; follows the step by default. */
   footerVariant?: ARSModalNewObjectFooterVariant;
   ctaLabel?: string;
-  backLabel?: string;
   /** Sizes the body to each step's content instead of Figma's fixed height. */
   fitContent?: boolean;
   /** Replaces the form, as Figma's content slot does. */
@@ -57,7 +56,6 @@ export function ARSNewObjectTemplate({
   onStepSelect,
   footerVariant = '1',
   ctaLabel,
-  backLabel,
   fitContent = false,
   children,
   stepContents,
@@ -97,7 +95,6 @@ export function ARSNewObjectTemplate({
         // Figma's footer counts two steps; a flow with its own steps counts those.
         stepLabel={!hasSteps ? null : steps ? `Step ${activeIndex + 1} of ${steps.length}` : undefined}
         ctaLabel={ctaLabel}
-        backLabel={backLabel}
         onBack={onBack}
         onCta={onContinue}
         onDiscard={onDiscard}
