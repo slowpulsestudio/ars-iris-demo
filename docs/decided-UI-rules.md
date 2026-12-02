@@ -22,6 +22,9 @@ Each rule has an ID, what it says, where it comes from and where it is built. Wh
 - Applies to every New object form, New User and New Group.
 - Source: designer, 17 Nov 2026. Built: kit `ARSNewObjectContent` (the form column's right padding).
 
+**MOD-4. User Properties edits in a side sheet keep the sheet full size under confirmations.** The Users row's Properties action opens the existing General Properties form in a full-height side sheet, with Delete available in the form. Cancel, the close button, Escape or a click outside with unsaved edits opens the existing Unsaved changes dialog centered above the unchanged sheet; Cancel keeps the edit, Confirm discards and closes it. Delete opens the existing Delete User dialog centered above the unchanged sheet; cancel returns to the edit, and successful deletion closes the sheet.
+- Source: designer, 2 Dec 2026. Built: `views/UsersPage/UserEditSheet.tsx`, `views/ObjectPage/UserPropertiesForm.tsx`, `components/SideSheet/`, `views/ModalOverlay/` and `views/ObjectModals/`.
+
 ## Buttons
 
 **BTN-1. A Create button that opens a menu of options is a split button.** Both the main part and the arrow open the menu. A Create that goes straight to one form stays a plain button.

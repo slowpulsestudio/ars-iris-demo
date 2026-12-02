@@ -6,31 +6,13 @@ import { useFavorites } from '../../lib/useFavorites.js';
 import { useMoveUsers } from '../../lib/useMoveUsers.js';
 import { isTypingTarget } from '../../lib/keyboard.js';
 import { Button } from '../../components/Button/Button.js';
-import { UserObjectPage, type UserObjectData } from '../ObjectPage/UserObjectPage.js';
-import { directoryOf, type User } from '../UsersPage/mockUsers.js';
+import { UserObjectPage, type UserObjectData, type UserObjectPatch } from '../ObjectPage/UserObjectPage.js';
+import { toUserObjectData } from '../ObjectPage/userObjectData.js';
+import { directoryOf } from '../UsersPage/mockUsers.js';
 import styles from './UserDetailPage.module.css';
 
 export interface UserDetailPageProps {
   userId: string;
-}
-
-function toObjectData(user: User): UserObjectData {
-  const d = user.details;
-  return {
-    id: user.id,
-    name: user.name,
-    firstName: d.firstName,
-    lastName: d.lastName,
-    displayName: d.displayName,
-    initials: d.initials,
-    description: d.longDescription,
-    login: d.login,
-    directory: directoryOf(user),
-    email: user.email,
-    status: user.status,
-    objectId: user.objectId,
-    location: user.location,
-  };
 }
 
 /**
@@ -99,7 +81,7 @@ export function UserDetailPage({ userId }: UserDetailPageProps) {
         { label: 'Users', onClick: () => navigate('#/users') },
         { label: user.name },
       ]}
-      data={toObjectData(user)}
+      data={toUserObjectData(user)}
       isLogonTaken={(login, directory) =>
         users.some(
           (u) =>
@@ -107,7 +89,7 @@ export function UserDetailPage({ userId }: UserDetailPageProps) {
             `${u.details.login}${directoryOf(u)}`.toLowerCase() === `${login}${directory}`.toLowerCase(),
         )
       }
-      onSave={(patch) =>
+      onSave={(patch: UserObjectPatch) =>
         updateUser(user.id, {
           details: {
             firstName: patch.firstName,

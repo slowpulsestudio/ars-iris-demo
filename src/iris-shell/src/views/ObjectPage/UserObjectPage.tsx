@@ -1,14 +1,11 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import {
   ARSOverviewTemplate,
   ARSPageMenu,
   ARSUserPage,
-  DetailsCard,
   USER_OBJECT_ACTIONS,
   USER_PAGE_TABS,
   type ARSOverviewData,
-  type DetailsRow,
-  type FormInputProps,
 } from '@ars';
 import { AppShell } from '../AppShell/AppShell.js';
 import { useAppShell } from '../../lib/appShellContext.js';
@@ -16,8 +13,6 @@ import { setHashParams, useHashParam, useHashTab } from '../../lib/hashState.js'
 import { navigate, setNavigationGuard } from '../../lib/router.js';
 import { showToast } from '../../lib/toastStore.js';
 import { useAnchoredMenu } from '../../lib/useAnchoredMenu.js';
-import { Banner } from '../../components/Banner/Banner.js';
-import { Button } from '../../components/Button/Button.js';
 import { ComingSoon } from '../ComingSoon/ComingSoon.js';
 import { photoFor } from '../../lib/userPhotos.js';
 import type { Crumb } from '../../components/AppHeader/AppHeader.js';
@@ -32,60 +27,15 @@ import { UserRolesTab } from './UserRolesTab.js';
 import { useUserMemberships } from '../../lib/userMemberships.js';
 import { userRoleCount } from '../../lib/userRoles.js';
 import { useLeaveGuard } from '../../lib/useLeaveGuard.js';
-import styles from './UserObjectPage.module.css';
+import { UserPropertiesForm, type UserObjectData, type UserObjectPatch } from './UserPropertiesForm.js';
 
-/** What the page shows and edits for a user, whichever store it comes from. */
-export interface UserObjectData {
-  id: string;
-  /** Full name. */
-  name: string;
-  firstName: string;
-  lastName: string;
-  displayName: string;
-  initials: string;
-  description: string;
-  /** The part of the user principal name before the directory. */
-  login: string;
-  /** The directory, with its "@", e.g. "@Entra1". */
-  directory: string;
-  email: string;
-  status: string;
-  objectId: string;
-  /** Shown after the object class under the title. */
-  location: string;
-}
-
-export interface UserObjectPatch {
-  firstName: string;
-  lastName: string;
-  displayName: string;
-  initials: string;
-  description: string;
-  login: string;
-  directory: string;
-}
+export type { UserObjectData, UserObjectPatch } from './UserPropertiesForm.js';
 
 export const USER_DIRECTORIES = ['@Entra1', '@O1D.Local'];
 
 const TAB_OVERVIEW = 'Overview';
 const TAB_GENERAL = 'General';
 const TAB_DETAILS = 'User Details';
-
-type Draft = UserObjectPatch;
-type Errors = Partial<Record<keyof Draft, string>>;
-
-const REQUIRED: { key: keyof Draft; label: string }[] = [
-  { key: 'firstName', label: 'First name' },
-  { key: 'lastName', label: 'Last name' },
-  { key: 'displayName', label: 'Display name' },
-  { key: 'login', label: 'User principal name' },
-  { key: 'directory', label: 'Directory' },
-];
-
-function toDraft(data: UserObjectData): Draft {
-  const { firstName, lastName, displayName, initials, description, login, directory } = data;
-  return { firstName, lastName, displayName, initials, description, login, directory };
-}
 
 /** Stable pseudo-counts for the overview tiles, since the data has none. */
 function tileCount(id: string, salt: number, max: number): string {
@@ -194,14 +144,11 @@ export function UserObjectPage({
   const deleteOpen = dialog === 'delete';
   const moveOpen = dialog === 'move';
   const closeDialog = () => setHashParams({ dialog: null });
-  const [draft, setDraft] = useState<Draft>(() => toDraft(data));
-  const [errors, setErrors] = useState<Errors>({});
-  const [bannerOpen, setBannerOpen] = useState(false);
+  const [generalDirty, setGeneralDirty] = useState(false);
   // Unsaved changes in the User Details cards.
   const [detailsDirty, setDetailsDirty] = useState(false);
-  const cardRef = useRef<HTMLDivElement | null>(null);
 
-  const dirty = detailsDirty || (editing && JSON.stringify(draft) !== JSON.stringify(toDraft(data)));
+  const dirty = detailsDirty || generalDirty;
   const directoryName = data.directory.replace(/^@/, '');
   // Entra has no location, so an Entra user has no Move.
   const entraUser = /^@Entra/.test(data.directory);
@@ -209,29 +156,22 @@ export function UserObjectPage({
   // Leaving a form with changes asks first.
   const guard = useLeaveGuard(dirty, () => {
     setDetailsDirty(false);
+    setGeneralDirty(false);
     cancelEditing();
   });
   const { leave } = guard;
 
-  // A different object, or editing opened by an address, starts the form from the saved values.
+  // A different object or an edit-mode change clears the page's pending form guard.
   useEffect(() => {
-    setDraft(toDraft(data));
-    setErrors({});
-    setBannerOpen(false);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+    setGeneralDirty(false);
   }, [data.id, editing]);
 
   const startEditing = () => {
-    setDraft(toDraft(data));
-    setErrors({});
-    setBannerOpen(false);
     setHashParams({ tab: 'general', edit: 'general', dialog: null });
   };
 
   const cancelEditing = () => {
     setHashParams({ edit: null });
-    setErrors({});
-    setBannerOpen(false);
   };
 
   // ⌘E / Ctrl+E starts editing.
@@ -248,80 +188,14 @@ export function UserObjectPage({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [data]);
 
-  const save = () => {
-    const next: Errors = {};
-    for (const { key, label } of REQUIRED) {
-      if (!draft[key].trim()) next[key] = `${label} is required.`;
-    }
-    if (!next.login && !next.directory && isLogonTaken(draft.login.trim(), draft.directory)) {
-      next.login = 'User logon name already exists.';
-    }
-    if (Object.keys(next).length > 0) {
-      setErrors(next);
-      setBannerOpen(true);
-      return;
-    }
-    onSave({
-      firstName: draft.firstName.trim(),
-      lastName: draft.lastName.trim(),
-      displayName: draft.displayName.trim(),
-      initials: draft.initials.trim(),
-      description: draft.description,
-      login: draft.login.trim(),
-      directory: draft.directory,
-    });
+  const save = (patch: UserObjectPatch) => {
+    onSave(patch);
     cancelEditing();
     showToast('Successfully updated User', {
-      supportingText: `Successfully updated properties for User ${draft.displayName.trim()}`,
+      supportingText: `Successfully updated properties for User ${patch.displayName}`,
       viewHref: window.location.hash,
     });
   };
-
-  // View: take the user to the first field with an error.
-  const locateError = () => {
-    const field = cardRef.current?.querySelector<HTMLElement>('[aria-invalid="true"]');
-    field?.scrollIntoView({ block: 'center' });
-    field?.focus();
-  };
-
-  const set = (key: keyof Draft) => (value: string) => {
-    setDraft((d) => ({ ...d, [key]: value }));
-    setErrors((e) => (e[key] ? { ...e, [key]: undefined } : e));
-  };
-
-  const rows: DetailsRow[] = [
-    { label: 'First name', value: data.firstName },
-    { label: 'Last name', value: data.lastName },
-    { label: 'Display name', value: data.displayName },
-    { label: 'User principal name', value: `${data.login}${data.directory}` },
-    { label: 'Authorization information' },
-    { label: 'Description', value: data.description },
-  ];
-
-  const fields: (FormInputProps | FormInputProps[])[] = [
-    [
-      { label: 'First name', required: true, value: draft.firstName, onChange: set('firstName'), error: errors.firstName, width: 280 },
-      { label: 'Last name', required: true, value: draft.lastName, onChange: set('lastName'), error: errors.lastName, width: 280 },
-    ],
-    { label: 'Display name', required: true, value: draft.displayName, onChange: set('displayName'), error: errors.displayName, width: 280 },
-    [
-      { label: 'User principal name', required: true, value: draft.login, onChange: set('login'), error: errors.login, width: 280 },
-      {
-        label: 'Directory',
-        required: true,
-        select: true,
-        options: USER_DIRECTORIES,
-        value: draft.directory,
-        onChange: set('directory'),
-        error: errors.directory,
-        width: 140,
-      },
-    ],
-    { label: 'Initials', value: draft.initials, onChange: set('initials'), width: 70 },
-    { label: 'Description', multiline: true, value: draft.description, onChange: set('description') },
-  ];
-
-  const hasErrors = Object.values(errors).some(Boolean);
 
   const renderContent = () => {
     if (tab === TAB_OVERVIEW) {
@@ -346,39 +220,15 @@ export function UserObjectPage({
     if (tab.startsWith('Roles')) return <UserRolesTab userId={data.id} />;
     if (tab !== TAB_GENERAL) return <ComingSoon label={tab} />;
     return (
-      <div className={styles.stack} ref={cardRef}>
-        {editing && bannerOpen && hasErrors && (
-          <Banner
-            tone="error"
-            colored
-            icon="Warning"
-            title="Unable to save and continue"
-            onDismiss={() => setBannerOpen(false)}
-            actions={
-              <>
-                <Button size="s" onClick={locateError}>
-                  View
-                </Button>
-                <Button size="s" variant="secondary" onClick={() => setBannerOpen(false)}>
-                  Dismiss
-                </Button>
-              </>
-            }
-          >
-            Locate fields with errors and resolve.
-          </Banner>
-        )}
-        <DetailsCard
-          title="Properties"
-          helper="Manage identity and display names."
-          editing={editing}
-          rows={rows}
-          fields={fields}
-          onEdit={startEditing}
-          onCancel={() => leave(cancelEditing)}
-          onSave={save}
-        />
-      </div>
+      <UserPropertiesForm
+        data={data}
+        editing={editing}
+        isLogonTaken={isLogonTaken}
+        onSave={save}
+        onCancel={() => leave(cancelEditing)}
+        onEdit={startEditing}
+        onDirtyChange={setGeneralDirty}
+      />
     );
   };
 

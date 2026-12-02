@@ -21,6 +21,7 @@ import { ResetPasswordModal } from '../ObjectModals/ResetPasswordModal.js';
 import { DeleteObjectModal } from '../ObjectModals/DeleteObjectModal.js';
 import { ComingSoonModal } from '../ObjectModals/ComingSoonModal.js';
 import { inDirectories, isEntraLocation, useDirectoryFilter } from '../../lib/directoryFilter.js';
+import { showToast } from '../../lib/toastStore.js';
 import { sampleDates, type FilterRow } from '../../lib/listFilters.js';
 import { useAdvancedFilter } from '../ListFilters/useAdvancedFilter.js';
 import { fieldColumns, useColumnSettings } from '../ListFilters/useColumnSettings.js';
@@ -28,6 +29,8 @@ import { useColumnSort, type SortColumn } from '../ListFilters/useColumnSort.js'
 import { rowFields, type FilterFieldDef } from '../../lib/advancedFilter.js';
 import { MoveObjectSheet } from '../MoveObjectSheet/MoveObjectSheet.js';
 import { CreateObjectModal, type CreateObjectResult } from './CreateObjectModal/CreateObjectModal.js';
+import { UserEditSheet } from './UserEditSheet.js';
+import type { UserObjectPatch } from '../ObjectPage/UserPropertiesForm.js';
 import {
   announceCreated,
   directoryTypeFor,
@@ -81,7 +84,7 @@ function createIconFor(type: string): string {
  * (ARS_Flat View_User_Content) inside the shell's directory layout.
  */
 export function UsersPage() {
-  const { users: allUsers, addUser, removeUser } = useUsers();
+  const { users: allUsers, addUser, updateUser, removeUser } = useUsers();
   const [directories] = useDirectoryFilter();
   // The directory filter in the panel: an Entra user sits in one of the Entra directories, an AD user in an AD one.
   const users = useMemo(
@@ -98,6 +101,14 @@ export function UsersPage() {
   const setSelected = (next: Set<string> | ((s: Set<string>) => Set<string>)) =>
     setSelectedSet(typeof next === 'function' ? next(selected) : next);
   const [showSelected, setShowSelected] = useState(false);
+  const removeUserFromList = (id: string) => {
+    removeUser(id);
+    setSelected((current) => {
+      const next = new Set(current);
+      next.delete(id);
+      return next;
+    });
+  };
 
   // The open dialog and what it is about live in the address
   // (?select=a,b&dialog=delete&target=a, or ?dialog=create&type=User).
@@ -118,6 +129,8 @@ export function UsersPage() {
     setHashParams({ dialog: name, target: ids.length ? ids.join(',') : null, type: null });
 
   const [rowUser, setRowUser] = useState<User | null>(null);
+  const [editUserId, setEditUserId] = useState<string | null>(null);
+  const editUser = allUsers.find((user) => user.id === editUserId) ?? null;
   const rowMenu = useAnchoredMenu();
   const lf = useAdvancedFilter(users, userFields, 'panel', { viewName: 'Users' });
   const createMenu = useAnchoredMenu();
@@ -175,6 +188,7 @@ export function UsersPage() {
 
   const onRowAction = (label: string) => {
     if (!rowUser) return;
+    if (label === 'Properties') setEditUserId(rowUser.id);
     if (label === 'Reset Password') openDialog('reset-password', [rowUser.id]);
     if (label === 'Delete') openDialog('delete', [rowUser.id]);
     if (label === 'Move') openDialog('move', [rowUser.id]);
@@ -216,6 +230,33 @@ export function UsersPage() {
         : created;
     addUser(user);
     announceCreated(result, `#/users/${user.id}`);
+  };
+
+  const isLogonTaken = useCallback(
+    (login: string, directory: string) =>
+      allUsers.some(
+        (user) =>
+          user.id !== editUserId &&
+          `${user.details.login}${directoryOf(user)}`.toLowerCase() === `${login}${directory}`.toLowerCase(),
+      ),
+    [allUsers, editUserId],
+  );
+  const saveEditedUser = (id: string, patch: UserObjectPatch) => {
+    updateUser(id, {
+      details: {
+        firstName: patch.firstName,
+        lastName: patch.lastName,
+        displayName: patch.displayName,
+        initials: patch.initials,
+        longDescription: patch.description,
+        login: patch.login,
+        directory: patch.directory,
+      },
+    });
+    showToast('Successfully updated User', {
+      supportingText: `Successfully updated properties for User ${patch.displayName}`,
+      viewHref: window.location.hash,
+    });
   };
 
   const RowActions = isEntraLocation(rowUser?.location ?? '') ? ARSEntraUserActions : ARSADUserActions;
@@ -322,16 +363,17 @@ export function UsersPage() {
           objectClass="User"
           name={deleteUser.details.displayName}
           location={directoryOf(deleteUser).slice(1)}
-          onDeleted={() => {
-            removeUser(deleteUser.id);
-            setSelected((s) => {
-              const next = new Set(s);
-              next.delete(deleteUser.id);
-              return next;
-            });
-          }}
+          onDeleted={() => removeUserFromList(deleteUser.id)}
         />
       )}
+      <UserEditSheet
+        open={editUser !== null}
+        user={editUser}
+        isLogonTaken={isLogonTaken}
+        onSave={saveEditedUser}
+        onDeleted={removeUserFromList}
+        onClose={() => setEditUserId(null)}
+      />
       {dialog === 'add-user' && <ComingSoonModal open onClose={closeDialog} title="Add user" />}
       {comingSoonUser && (
         <ComingSoonModal

@@ -1,4 +1,4 @@
-import { useEffect, useId, useRef, useState, type ReactNode } from 'react';
+import { useEffect, useId, useLayoutEffect, useRef, useState, type ReactNode } from 'react';
 import { createPortal } from 'react-dom';
 import { cx } from '../../lib/cx.js';
 import { motionDurationMs, prefersReducedMotion } from '../../lib/motion.js';
@@ -9,6 +9,8 @@ import styles from './SideSheet.module.css';
 export interface SideSheetProps {
   open: boolean;
   onClose: () => void;
+  /** Keeps the sheet open but inactive while a dialog is shown above it. */
+  covered?: boolean;
   title: string;
   subtitle?: string;
   /** Featured icon before the title (UI Kit "Featured icon"), 24px. */
@@ -34,6 +36,7 @@ export interface SideSheetProps {
 export function SideSheet({
   open,
   onClose,
+  covered = false,
   title,
   subtitle,
   icon,
@@ -53,9 +56,13 @@ export function SideSheet({
   // an inline arrow, which would otherwise tear down + re-run the effect on
   // every parent render — losing focus and momentarily restoring body scroll.
   const onCloseRef = useRef(onClose);
+  const coveredRef = useRef(covered);
   useEffect(() => {
     onCloseRef.current = onClose;
   }, [onClose]);
+  useLayoutEffect(() => {
+    coveredRef.current = covered;
+  }, [covered]);
 
   // Mount immediately; defer unmount until the exit animation completes.
   useEffect(() => {
@@ -70,8 +77,7 @@ export function SideSheet({
     return () => clearTimeout(t);
   }, [open]);
 
-  // While on screen (including its exit) the sheet is the only hovering layer:
-  // the action bar waits until it has gone.
+  // Keep the sheet registered through its exit so the action bar waits until it has gone.
   useEffect(() => (mounted ? registerSideSheet() : undefined), [mounted]);
 
   // Esc closes; focus trap + return focus on unmount.
@@ -85,6 +91,7 @@ export function SideSheet({
     document.body.style.overflow = 'hidden';
 
     const onKeyDown = (e: KeyboardEvent) => {
+      if (coveredRef.current) return;
       if (e.key === 'Escape') {
         e.stopPropagation();
         onCloseRef.current?.();
@@ -139,12 +146,14 @@ export function SideSheet({
     <div
       className={cx(styles.root, open && styles.rootOpen)}
       // Scrim click closes; clicks inside panel stopPropagation below.
-      onClick={onClose}
+      onClick={covered ? undefined : onClose}
     >
       <div
         ref={panelRef}
         role="dialog"
-        aria-modal="true"
+        aria-modal={covered ? undefined : true}
+        aria-hidden={covered || undefined}
+        inert={covered || undefined}
         aria-labelledby={ariaLabel ? undefined : titleId}
         aria-label={ariaLabel}
         className={cx(styles.panel, open && styles.panelOpen, className)}

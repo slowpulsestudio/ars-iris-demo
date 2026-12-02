@@ -9,6 +9,8 @@ type Phase = 'confirm' | 'load' | 'success';
 
 export interface DeleteObjectModalProps {
   open: boolean;
+  /** Shows the confirmation above an open side sheet without replacing it. */
+  aboveSideSheet?: boolean;
   onClose: () => void;
   /** What kind of object, e.g. User. */
   objectClass: string;
@@ -23,7 +25,15 @@ export interface DeleteObjectModalProps {
  * DeleteObjectModal — ARS_Delete: type the object's name, wait, then the
  * result. Closing after the result removes the object.
  */
-export function DeleteObjectModal({ open, onClose, objectClass, name, location, onDeleted }: DeleteObjectModalProps) {
+export function DeleteObjectModal({
+  open,
+  aboveSideSheet = false,
+  onClose,
+  objectClass,
+  name,
+  location,
+  onDeleted,
+}: DeleteObjectModalProps) {
   const [phase, setPhase] = useState<Phase>('confirm');
   const [typed, setTyped] = useState('');
 
@@ -48,7 +58,7 @@ export function DeleteObjectModal({ open, onClose, objectClass, name, location, 
   };
 
   return (
-    <ModalOverlay open={open} onClose={close} label={`Delete ${objectClass}`}>
+    <ModalOverlay open={open} onClose={close} label={`Delete ${objectClass}`} aboveSideSheet={aboveSideSheet}>
       <ARSDelete
         variant={phase === 'confirm' ? 'Delete Object' : phase === 'load' ? 'Delete Object_Load' : 'Delete Object_Success'}
         objectClass={objectClass}

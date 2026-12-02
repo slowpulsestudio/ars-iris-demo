@@ -9,6 +9,8 @@ export interface ModalOverlayProps {
   onClose: () => void;
   /** Accessible name of the dialog. */
   label: string;
+  /** Places this dialog above an open side sheet. */
+  aboveSideSheet?: boolean;
   /**
    * Names the panel shown. Swapping in another panel while open (a new key) moves focus into it, as on opening,
    * and resizes the card from the old panel's size to the new one's.
@@ -21,7 +23,7 @@ export interface ModalOverlayProps {
  * ModalOverlay — scrim, centring, focus trap, scroll lock and Escape for the
  * ARS modal panels, which draw their own card.
  */
-export function ModalOverlay({ open, onClose, label, panelKey, children }: ModalOverlayProps) {
+export function ModalOverlay({ open, onClose, label, aboveSideSheet = false, panelKey, children }: ModalOverlayProps) {
   const dialogRef = useRef<HTMLDivElement | null>(null);
   const [mounted, setMounted] = useState(open);
 
@@ -41,7 +43,10 @@ export function ModalOverlay({ open, onClose, label, panelKey, children }: Modal
   if (!mounted) return null;
 
   return createPortal(
-    <div className={cx(styles.scrim, open && styles.scrimOpen)} onClick={onClose}>
+    <div
+      className={cx(styles.scrim, aboveSideSheet && styles.aboveSideSheet, open && styles.scrimOpen)}
+      onClick={onClose}
+    >
       <div
         ref={dialogRef}
         role="dialog"

@@ -226,4 +226,12 @@ export const DESIGN_UPDATES: DesignUpdateEntry[] = [
     recommendation: 'Draw the Unsaved changes message in Body small (regular), with the button names in Body small (semi bold).',
     prototype: '#/users?dialog=create&type=AD+User',
   },
+  {
+    title: 'User Properties edit side sheet',
+    file: 'crud',
+    figmaNodeId: '1369:30614',
+    note: 'Figma shows General Properties on the user page and separate Unsaved changes and Delete User dialogs. At the designer\'s request the Users row\'s Properties action opens the existing form in a full-height side sheet, and both confirmations appear centered above it without resizing or closing the sheet.',
+    recommendation: 'Draw the full-height User Properties edit side sheet and the centered Unsaved changes and Delete User confirmations above it.',
+    prototype: '#/users',
+  },
 ];

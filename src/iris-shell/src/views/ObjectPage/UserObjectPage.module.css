@@ -5,6 +5,12 @@
   gap: var(--oi-spacing-l);
 }
 
+.actions {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--oi-spacing-s);
+}
+
 .stack:has([data-table-scroll]) {
   flex: 1 1 0;
   min-height: 0;
