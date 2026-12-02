@@ -23,6 +23,8 @@ export interface ARSModalNewObjectFooterProps {
   /** Replaces the step count; `null` hides it (flows without steps). */
   stepLabel?: string | null;
   ctaLabel?: string;
+  /** Replaces the ghost icon-only back control with a labeled secondary button. */
+  backLabel?: string;
   onBack?: () => void;
   onCta?: () => void;
   /** A ghost "Discard" before the main action, at the designer's request (not in Figma); shown when set. */
@@ -38,6 +40,7 @@ export function ARSModalNewObjectFooter({
   variant = '1',
   stepLabel,
   ctaLabel,
+  backLabel,
   onBack,
   onCta,
   onDiscard,
@@ -49,7 +52,13 @@ export function ARSModalNewObjectFooter({
       <div className={styles.divider} aria-hidden="true" />
       <div className={styles.content}>
         <div className={styles.actions}>
-          <IconButton icon="ArrowLeft" ariaLabel="Back" variant="ghost" disabled={variant !== '2'} onClick={onBack} />
+          {backLabel ? (
+            <Button variant="secondary" iconLead="ArrowLeft" disabled={variant !== '2'} onClick={onBack}>
+              {backLabel}
+            </Button>
+          ) : (
+            <IconButton icon="ArrowLeft" ariaLabel="Back" variant="ghost" disabled={variant !== '2'} onClick={onBack} />
+          )}
           {step && <span className={styles.step}>{step}</span>}
         </div>
         <div className={styles.end}>

@@ -23,19 +23,17 @@ import styles from './GroupMembersTab.module.css';
 
 const MODAL_PAGE_SIZE = 10;
 
-type View = 'all' | 'members' | 'members-of';
+type View = 'members' | 'members-of';
 
 /** The view switch (Segmented control 167:8053). Figma shows Members selected, so the tab opens on it. */
 const VIEWS: SegmentedItem[] = [
-  { value: 'all', label: 'All', icon: 'UsersFour' },
   { value: 'members', label: 'Members', icon: 'Users' },
   { value: 'members-of', label: 'Members Of', icon: 'UserGear' },
 ];
 
-const TABLE_LABEL: Record<View, string> = { all: 'Memberships', members: 'Members', 'members-of': 'Members of' };
+const TABLE_LABEL: Record<View, string> = { members: 'Members', 'members-of': 'Members of' };
 
 const EMPTY_MESSAGE: Record<View, string> = {
-  all: 'This group has no members and is not a member of any group.',
   members: 'This group has no members.',
   'members-of': 'This group is not a member of any group.',
 };
@@ -67,7 +65,7 @@ export function GroupMembersTab({ group, nodeId }: GroupMembersTabProps) {
   // The view, the ticked rows, the Add Member dialog and its chosen objects live in the address
   // (?tab=memberships&view=members-of&select=a,b&dialog=add-member&pick=c).
   const [viewParam, setViewParam] = useHashParam('view');
-  const view: View = viewParam === 'all' || viewParam === 'members-of' ? viewParam : 'members';
+  const view: View = viewParam === 'members-of' ? 'members-of' : 'members';
   const [query, setQuery] = useState('');
   const [page, setPage] = useState(1);
   const [selectedSet, setSelectedSet] = useHashSelection();
@@ -87,7 +85,7 @@ export function GroupMembersTab({ group, nodeId }: GroupMembersTabProps) {
   const memberIds = useMemo(() => new Set(members.map((o) => o.id)), [members]);
 
   const rows = useMemo(() => {
-    const list = view === 'members' ? members : view === 'members-of' ? memberOf : [...members, ...memberOf];
+    const list = view === 'members' ? members : memberOf;
     const q = query.trim().toLowerCase();
     return list.filter((o) => !q || [o.name, o.description, o.id].some((v) => v.toLowerCase().includes(q))).map(toRow);
   }, [view, members, memberOf, query]);
@@ -134,23 +132,40 @@ export function GroupMembersTab({ group, nodeId }: GroupMembersTabProps) {
     );
   };
 
-  // Figma's remove button on each row (167:8103) doesn't say what it does: it takes the member out of the
-  // group (or the group out of the other group in Members Of), with Undo on the toast.
-  const remove = (row: ARSGroupTableRow) => {
-    setSelected(selected.filter((id) => id !== row.id));
-    if (memberIds.has(row.id)) {
-      saveGroupProps(group.id, { removedMembers: [...getGroupProps(group).removedMembers, row.id] });
-      showToast(`${row.name} removed from ${group.name}.`, {
-        onUndo: () =>
-          saveGroupProps(group.id, { removedMembers: getGroupProps(group).removedMembers.filter((id) => id !== row.id) }),
-      });
-      return;
-    }
-    saveGroupProps(group.id, { leftGroups: [...getGroupProps(group).leftGroups, row.id] });
-    showToast(`${group.name} removed from ${row.name}.`, {
-      onUndo: () => saveGroupProps(group.id, { leftGroups: getGroupProps(group).leftGroups.filter((id) => id !== row.id) }),
+  // Remove only membership relations; the directory objects remain in the directory.
+  const removeRows = (toRemove: ARSGroupTableRow[]) => {
+    const removeIds = [...new Set(toRemove.map((row) => row.id))];
+    if (removeIds.length === 0) return;
+    const removeIdSet = new Set(removeIds);
+    const memberIdsToRemove = view === 'members' ? removeIds : [];
+    const groupIdsToLeave = view === 'members-of' ? removeIds : [];
+    const current = getGroupProps(group);
+    saveGroupProps(group.id, {
+      removedMembers: [...new Set([...current.removedMembers, ...memberIdsToRemove])],
+      leftGroups: [...new Set([...current.leftGroups, ...groupIdsToLeave])],
+    });
+    setSelected(selected.filter((id) => !removeIdSet.has(id)));
+
+    const only = removeIds.length === 1 ? toRemove.find((row) => row.id === removeIds[0]) : undefined;
+    const message = only
+      ? view === 'members'
+        ? `${only.name} removed from ${group.name}.`
+        : `${group.name} removed from ${only.name}.`
+      : view === 'members'
+        ? `${removeIds.length} objects removed from ${group.name}.`
+        : `${group.name} removed from ${removeIds.length} groups.`;
+    showToast(message, {
+      onUndo: () => {
+        const latest = getGroupProps(group);
+        saveGroupProps(group.id, {
+          removedMembers: latest.removedMembers.filter((id) => !memberIdsToRemove.includes(id)),
+          leftGroups: latest.leftGroups.filter((id) => !groupIdsToLeave.includes(id)),
+        });
+      },
     });
   };
+  const remove = (row: ARSGroupTableRow) => removeRows([row]);
+  const removeSelected = () => removeRows(rows.filter((row) => selected.includes(row.id)));
 
   const switchView = (next: string) => {
     setViewParam(next === 'members' ? null : next);
@@ -212,7 +227,15 @@ export function GroupMembersTab({ group, nodeId }: GroupMembersTabProps) {
           <div className={styles.pagination}>
             <Pagination page={safePage} pageCount={pageCount} onPageChange={setPage} ariaLabel={`${TABLE_LABEL[view]} pages`} />
           </div>
-          <ListBulkBar rows={rows} selectedIds={selected} onSelectedIdsChange={setSelected} />
+          <ListBulkBar
+            rows={rows}
+            selectedIds={selected}
+            onSelectedIdsChange={setSelected}
+            removeAction
+            onAction={(label) => {
+              if (label === 'Remove') removeSelected();
+            }}
+          />
         </>
       )}
       <ModalOverlay open={addOpen} onClose={closeAdd} label="Add members">

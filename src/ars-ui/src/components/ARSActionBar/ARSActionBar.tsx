@@ -10,6 +10,7 @@ const PROPERTIES: ActionItem = { icon: 'UserList', label: 'Properties' };
 const ASK_AI: ActionItem = { icon: 'Sparkle', label: 'Ask AI', tone: 'brand', beam: true };
 const MORE: ActionItem = { icon: 'DotsThree', label: 'More actions', iconOnly: true };
 const DELETE: ActionItem = { icon: 'Trash', label: 'Delete', tone: 'danger' };
+const REMOVE: ActionItem = { icon: 'UserMinus', label: 'Remove' };
 
 const GROUPS: Record<ARSActionBarVariant, ActionItem[][]> = {
   Default: [[SELECT_ALL, { icon: 'Copy', label: 'Copy' }, MOVE, PROPERTIES, ASK_AI], [DELETE]],
@@ -25,6 +26,10 @@ export interface ARSActionBarProps {
   totalCount?: number;
   /** Shows "N of total selected" on the Default variant too, as the bulk bar in ARS_WebUI2_CRUD does. */
   showTotal?: boolean;
+  /** Replaces the selection action label without changing its behavior. */
+  selectAllLabel?: string;
+  /** Replaces Delete with a membership-removal action that does not imply deleting directory objects. */
+  removeAction?: boolean;
   /** The "Show selected" toggle (variants 2 and Variant3); uncontrolled unless set. */
   showSelected?: boolean;
   onShowSelectedChange?: (on: boolean) => void;
@@ -50,6 +55,8 @@ export function ARSActionBar({
   selectedCount = 5,
   totalCount = 122,
   showTotal,
+  selectAllLabel = 'Select all',
+  removeAction = false,
   showSelected,
   onShowSelectedChange,
   onAction,
@@ -64,7 +71,15 @@ export function ARSActionBar({
   const toggled = showSelected ?? localShowSelected;
   const groups = GROUPS[variant]
     .filter((group) => showDelete || group[0] !== DELETE)
-    .map((group) => group.filter((item) => !hiddenActions?.includes(item.label)))
+    .map((group) =>
+      group
+        .map((item) => {
+          if (item.label === 'Select all') return { ...item, label: selectAllLabel };
+          if (item.label === 'Delete' && removeAction) return REMOVE;
+          return item;
+        })
+        .filter((item) => !hiddenActions?.includes(item.label)),
+    )
     .filter((group) => group.length > 0)
     .map((group) =>
       group.map((item) => ({ ...item, onClick: (e: MouseEvent<HTMLButtonElement>) => onAction?.(item.label, e) })),

@@ -417,7 +417,10 @@ export function TreeListPage({ nodeId, inFavorites = false }: TreeListPageProps)
       <ARSActionBar
         variant={selectedObjects.length === 1 ? '2' : 'Default'}
         showDelete={selectedObjects.length !== 1}
-        hiddenActions={inEntra ? ['Move'] : undefined}
+        hiddenActions={[
+          ...(selectedObjects.length === 1 ? [] : ['Copy', 'Properties']),
+          ...(inEntra ? ['Move'] : []),
+        ]}
         open={selected.size > 0}
         selectedCount={selected.size}
         totalCount={allRows.length}

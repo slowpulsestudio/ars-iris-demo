@@ -15,6 +15,7 @@ import { IDENTITY_ROLES, filterIdentityGroups } from '../../lib/identityNav.js';
 import { isTypingTarget } from '../../lib/keyboard.js';
 import { useCurrentUser } from '../../lib/currentUser.js';
 import { useDockPanel } from '../../lib/dockPanelStore.js';
+import { motionDurationMs, prefersReducedMotion } from '../../lib/motion.js';
 import styles from './AppShell.module.css';
 
 /** Map global-nav item value → route hash. Items without a mapping are no-op. */
@@ -236,6 +237,7 @@ export function AppShell({
 
   // Debounce closing the peek so quickly moving cursor between the toggle
   // and the sidebar panel doesn't cause the panel to disappear.
+  const peekOpenTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const peekCloseTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   // After clicking the toggle, the cursor is still over it — suppress peek
   // until the user actually leaves and re-enters the toggle.
@@ -247,15 +249,31 @@ export function AppShell({
       clearTimeout(peekCloseTimer.current);
       peekCloseTimer.current = null;
     }
-    setPeeking(true);
+    if (peeking || peekOpenTimer.current) return;
+    const delay = prefersReducedMotion() ? 0 : motionDurationMs('--oi-motion-duration-short');
+    peekOpenTimer.current = setTimeout(() => {
+      peekOpenTimer.current = null;
+      setPeeking(true);
+    }, delay);
   };
   const endPeek = () => {
     suppressPeekUntilLeave.current = false;
+    if (peekOpenTimer.current) {
+      clearTimeout(peekOpenTimer.current);
+      peekOpenTimer.current = null;
+    }
     if (peekCloseTimer.current) clearTimeout(peekCloseTimer.current);
-    peekCloseTimer.current = setTimeout(() => setPeeking(false), 150);
+    peekCloseTimer.current = setTimeout(() => {
+      peekCloseTimer.current = null;
+      setPeeking(false);
+    }, 150);
   };
   const handleToggleClick = () => {
     // Cancel any pending peek-close and force-close peek immediately.
+    if (peekOpenTimer.current) {
+      clearTimeout(peekOpenTimer.current);
+      peekOpenTimer.current = null;
+    }
     if (peekCloseTimer.current) {
       clearTimeout(peekCloseTimer.current);
       peekCloseTimer.current = null;
@@ -266,6 +284,7 @@ export function AppShell({
   };
   useEffect(
     () => () => {
+      if (peekOpenTimer.current) clearTimeout(peekOpenTimer.current);
       if (peekCloseTimer.current) clearTimeout(peekCloseTimer.current);
       dragCleanupRef.current?.();
       directoryDragCleanupRef.current?.();
@@ -295,6 +314,10 @@ export function AppShell({
         !isTypingTarget(e.target)
       ) {
         e.preventDefault();
+        if (peekOpenTimer.current) {
+          clearTimeout(peekOpenTimer.current);
+          peekOpenTimer.current = null;
+        }
         if (peekCloseTimer.current) {
           clearTimeout(peekCloseTimer.current);
           peekCloseTimer.current = null;
