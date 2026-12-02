@@ -22,8 +22,8 @@ Each rule has an ID, what it says, where it comes from and where it is built. Wh
 - Applies to every New object form, New User and New Group.
 - Source: designer, 17 Nov 2026. Built: kit `ARSNewObjectContent` (the form column's right padding).
 
-**MOD-4. User Properties edits in a side sheet keep the sheet full size under confirmations.** The Users row's Properties action opens the existing General Properties form in a full-height side sheet, with Delete available in the form. Cancel, the close button, Escape or a click outside with unsaved edits opens the existing Unsaved changes dialog centered above the unchanged sheet; Cancel keeps the edit, Confirm discards and closes it. Delete opens the existing Delete User dialog centered above the unchanged sheet; cancel returns to the edit, and successful deletion closes the sheet.
-- Source: designer, 2 Dec 2026. Built: `views/UsersPage/UserEditSheet.tsx`, `views/ObjectPage/UserPropertiesForm.tsx`, `components/SideSheet/`, `views/ModalOverlay/` and `views/ObjectModals/`.
+**MOD-4. User Properties confirmations replace the form content inside the full-size side sheet.** The Users row's Properties action opens the existing General Properties form in a full-height side sheet, with Delete available in the form. Cancel, the close button, Escape or a click outside with unsaved edits replaces the form content with the Unsaved changes confirmation; Cancel keeps the edit and its values, while Confirm discards and closes the sheet. Delete replaces the form content with the Delete User confirmation; cancel returns to the edit and its values, and successful deletion closes the sheet. The sheet remains full size throughout.
+- Source: designer, 2 Dec 2026 (clarified in follow-up). Built: `views/UsersPage/UserEditSheet.tsx`, `views/ObjectPage/UserPropertiesForm.tsx`, `components/SideSheet/` and `views/ObjectModals/`.
 
 ## Buttons
 
