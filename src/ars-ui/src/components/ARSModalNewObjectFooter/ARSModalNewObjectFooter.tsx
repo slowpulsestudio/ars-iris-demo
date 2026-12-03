@@ -53,7 +53,7 @@ export function ARSModalNewObjectFooter({
             <IconButton icon="ArrowLeft" ariaLabel="Back" variant="ghost" disabled={variant !== '2'} onClick={onBack} />
           ) : (
             <Button iconLead="ArrowLeft" variant="secondary" disabled={variant !== '2'} onClick={onBack}>
-              Back
+              Go back
             </Button>
           )}
           {step && <span className={styles.step}>{step}</span>}
