@@ -161,6 +161,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .peekBlanket,
   .sidebarResizeHandle,
   .sidebarResizeHandleGrip {
     transition: none;

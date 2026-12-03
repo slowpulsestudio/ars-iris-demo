@@ -13,6 +13,7 @@ import { useAppShell } from '../../lib/appShellContext.js';
 import { useVertical } from '../../lib/verticals.js';
 import { IDENTITY_ROLES, filterIdentityGroups } from '../../lib/identityNav.js';
 import { isTypingTarget } from '../../lib/keyboard.js';
+import { motionDurationMs } from '../../lib/motion.js';
 import { useCurrentUser } from '../../lib/currentUser.js';
 import { useDockPanel } from '../../lib/dockPanelStore.js';
 import styles from './AppShell.module.css';
@@ -237,24 +238,40 @@ export function AppShell({
   // Debounce closing the peek so quickly moving cursor between the toggle
   // and the sidebar panel doesn't cause the panel to disappear.
   const peekCloseTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const peekOpenTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   // After clicking the toggle, the cursor is still over it — suppress peek
   // until the user actually leaves and re-enters the toggle.
   const suppressPeekUntilLeave = useRef(false);
 
-  const startPeek = () => {
-    if (suppressPeekUntilLeave.current) return;
+  const keepPeekOpen = () => {
     if (peekCloseTimer.current) {
       clearTimeout(peekCloseTimer.current);
       peekCloseTimer.current = null;
     }
-    setPeeking(true);
+  };
+  const cancelPeekOpen = () => {
+    if (peekOpenTimer.current) {
+      clearTimeout(peekOpenTimer.current);
+      peekOpenTimer.current = null;
+    }
+  };
+  const startPeek = () => {
+    if (pinned || suppressPeekUntilLeave.current) return;
+    keepPeekOpen();
+    if (peeking || peekOpenTimer.current) return;
+    peekOpenTimer.current = setTimeout(() => {
+      peekOpenTimer.current = null;
+      setPeeking(true);
+    }, motionDurationMs('--oi-motion-duration-xl'));
   };
   const endPeek = () => {
+    cancelPeekOpen();
     suppressPeekUntilLeave.current = false;
     if (peekCloseTimer.current) clearTimeout(peekCloseTimer.current);
     peekCloseTimer.current = setTimeout(() => setPeeking(false), 150);
   };
   const handleToggleClick = () => {
+    cancelPeekOpen();
     // Cancel any pending peek-close and force-close peek immediately.
     if (peekCloseTimer.current) {
       clearTimeout(peekCloseTimer.current);
@@ -266,6 +283,7 @@ export function AppShell({
   };
   useEffect(
     () => () => {
+      if (peekOpenTimer.current) clearTimeout(peekOpenTimer.current);
       if (peekCloseTimer.current) clearTimeout(peekCloseTimer.current);
       dragCleanupRef.current?.();
       directoryDragCleanupRef.current?.();
@@ -295,6 +313,7 @@ export function AppShell({
         !isTypingTarget(e.target)
       ) {
         e.preventDefault();
+        cancelPeekOpen();
         if (peekCloseTimer.current) {
           clearTimeout(peekCloseTimer.current);
           peekCloseTimer.current = null;
@@ -566,7 +585,7 @@ export function AppShell({
         activeItem={activeGlobalItem}
         navGroups={sidebarGroups}
         onItemChange={handleGlobalNavChange}
-        onPeekStart={startPeek}
+        onPeekStart={keepPeekOpen}
         onPeekEnd={endPeek}
       />
 

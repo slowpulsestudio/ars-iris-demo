@@ -21,6 +21,7 @@ Everything this prototype has been told and has learned about motion, in one pla
 | `--oi-motion-duration-short` | 120ms | hover and press feedback, small state changes |
 | `--oi-motion-duration-default` | 200ms | exits, panels opening or closing a row |
 | `--oi-motion-duration-long` | 280ms | entries of sheets, toasts and the action bar |
+| `--oi-motion-duration-xl` | 400ms | intentional hover delay; resolves to the `--oi-motion-duration-400` primitive |
 | `--oi-motion-duration-loop` | 1000ms | loops such as spinners |
 | `--oi-motion-ease-default`, `-enter`, `-exit` | `cubic-bezier(0.23, 1, 0.32, 1)` | all resolve to the emphasized curve |
 | `--oi-motion-ease-emphasized` | `cubic-bezier(0.23, 1, 0.32, 1)` | the strong ease-out used for UI |

@@ -83,6 +83,7 @@ body.theme-hc-light {
   --oi-motion-duration-short: 120ms;
   --oi-motion-duration-default: 200ms;
   --oi-motion-duration-long: 280ms;
+  --oi-motion-duration-xl: var(--oi-motion-duration-400);
   --oi-motion-duration-loop: 1000ms;
   --oi-motion-ease-default: cubic-bezier(0.23, 1, 0.32, 1);
   --oi-motion-ease-enter: cubic-bezier(0.23, 1, 0.32, 1);

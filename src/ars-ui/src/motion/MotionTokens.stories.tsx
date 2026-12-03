@@ -24,6 +24,7 @@ export const Durations: Story = {
         '--oi-motion-duration-short',
         '--oi-motion-duration-default',
         '--oi-motion-duration-long',
+        '--oi-motion-duration-xl',
         '--oi-motion-duration-loop',
       ]}
     />

@@ -257,6 +257,10 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .rootPeek {
+    transition: none;
+  }
+
   .groupCaret {
     transition: none;
   }

@@ -21,6 +21,14 @@ export interface DesignUpdateEntry {
  */
 export const DESIGN_UPDATES: DesignUpdateEntry[] = [
   {
+    title: 'Navigation hover delay',
+    file: 'primary',
+    figmaNodeId: '2385:56389',
+    note: 'At the designer’s request, the hidden navigation waits for the 400ms xl token before opening on hover, so passing over the icon does not open it.',
+    recommendation: 'Document the hover delay for the collapsed navigation.',
+    prototype: '#/users',
+  },
+  {
     title: 'Stepper Back button',
     file: 'primary',
     figmaNodeId: '3321:20516',
