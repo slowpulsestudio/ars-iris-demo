@@ -18,7 +18,7 @@ export interface ARSAddMemberRow {
 }
 
 export interface ARSAddMemberModalProps {
-  /** Defaults to Add Member; the manager picker reuses the modal. */
+  /** Defaults to Add members; the manager picker reuses the modal. */
   title?: string;
   /** Defaults to Save. */
   saveLabel?: string;
@@ -47,11 +47,11 @@ export interface ARSAddMemberModalProps {
 }
 
 /**
- * Add Member modal: find objects, tick the ones to add, see them below and
+ * Add members modal: find objects, tick the ones to add, see them below and
  * Save. Figma: Modal 215:7485 in ARS_WebUI2_Groups (not in ARS - Primary).
  */
 export function ARSAddMemberModal({
-  title = 'Add Member',
+  title = 'Add members',
   saveLabel = 'Save',
   found,
   rows,

@@ -35,7 +35,7 @@ export interface ARSSubTabsTemplateProps {
 
 /**
  * ARS_Sub_Tabs_Template — a group page on its Memberships tab: header, tabs,
- * sub-tabs with search and Add member, then the content. Figma: 4503:19905.
+ * sub-tabs with search and Add members, then the content. Figma: 4503:19905.
  */
 export function ARSSubTabsTemplate({ onAddMember, onSearchChange, children, className }: ARSSubTabsTemplateProps) {
   return (
@@ -51,7 +51,7 @@ export function ARSSubTabsTemplate({ onAddMember, onSearchChange, children, clas
               <SearchInput placeholder="Search all members of ..." onChange={onSearchChange} className={styles.search} />
             </div>
             <Button iconLead="Plus" onClick={onAddMember}>
-              Add member
+              Add members
             </Button>
           </div>
           {children ?? <ARSMainContentPlaceholder className={styles.placeholder} />}

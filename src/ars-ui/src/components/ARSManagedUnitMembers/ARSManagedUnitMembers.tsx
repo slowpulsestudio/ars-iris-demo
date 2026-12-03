@@ -114,7 +114,7 @@ export function ARSManagedUnitMembers({
         onFilter={onFilter}
         filterCount={filterCount}
         filterPressed={filterPressed}
-        searchPlaceholder={`Search all members of ${unitName}`}
+        searchPlaceholder="Search all members of ..."
       />
       {empty ?? (
         <>
