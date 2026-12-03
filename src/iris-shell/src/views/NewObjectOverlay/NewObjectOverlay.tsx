@@ -9,8 +9,6 @@ export interface NewObjectOverlayProps {
   /** A text field has a value, so closing asks first. */
   filledIn: boolean;
   onClose: () => void;
-  /** Something over the form (the Select folder sheet) handles Escape and outside clicks itself. */
-  covered?: boolean;
   /** The form, given the close that asks first, for its close and Discard buttons. */
   children: (requestClose: () => void) => ReactNode;
 }
@@ -21,7 +19,7 @@ export interface NewObjectOverlayProps {
  * the same modal, which resizes to it: one floating layer at a time. The form stays mounted underneath, so Keep my
  * progress brings it back as it was. An empty form closes straight away.
  */
-export function NewObjectOverlay({ open, label, filledIn, onClose, covered = false, children }: NewObjectOverlayProps) {
+export function NewObjectOverlay({ open, label, filledIn, onClose, children }: NewObjectOverlayProps) {
   const [confirming, setConfirming] = useState(false);
 
   useEffect(() => {
@@ -39,7 +37,6 @@ export function NewObjectOverlay({ open, label, filledIn, onClose, covered = fal
       label={confirming ? 'Unsaved changes' : label}
       panelKey={confirming ? 'unsaved' : 'form'}
       onClose={() => {
-        if (covered) return;
         if (confirming) setConfirming(false);
         else requestClose();
       }}

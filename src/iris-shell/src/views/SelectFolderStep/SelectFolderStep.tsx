@@ -1,6 +1,5 @@
-import { useId, useState } from 'react';
+import { useId } from 'react';
 import { FolderArrowRightIcon } from '@ars';
-import { Button } from '../../components/Button/Button.js';
 import type { StepperStepItem } from '../../components/Stepper/Stepper.js';
 import { FolderTree } from '../FolderTree/FolderTree.js';
 import styles from './SelectFolderStep.module.css';
@@ -13,20 +12,18 @@ export interface SelectFolderStepProps {
   objectName: string;
   /** Where the object goes now (the location under the modal title); the tree opens at it. */
   destinationId: string | null;
-  /** Called with the ticked folder on Select. */
+  /** Called when a folder is selected. */
   onSelect: (id: string) => void;
+  /** Limit the tree to Active Directory. */
+  activeDirectoryOnly?: boolean;
 }
 
 /**
- * SelectFolderStep — the Select folder step of New AD User and New AD Group (ARS_WebUI2_CRUD 3651:20393): the
- * Select folder sheet's content as the last step. Tick a folder in Active Directory; Select makes it the
- * destination and Cancel clears the tick.
+ * SelectFolderStep — the Select folder step of New object forms (ARS_WebUI2_CRUD 3651:20393): the
+ * Select folder sheet's content as the last step. Selecting a folder makes it the destination.
  */
-export function SelectFolderStep({ objectName, destinationId, onSelect }: SelectFolderStepProps) {
+export function SelectFolderStep({ objectName, destinationId, onSelect, activeDirectoryOnly = true }: SelectFolderStepProps) {
   const titleId = useId();
-  // Figma draws the tree with nothing ticked and Select disabled.
-  const [choice, setChoice] = useState<string | null>(null);
-
   return (
     <section className={styles.root} aria-labelledby={titleId}>
       <div className={styles.header}>
@@ -41,15 +38,7 @@ export function SelectFolderStep({ objectName, destinationId, onSelect }: Select
         </div>
       </div>
       <div className={styles.folders}>
-        <FolderTree selectedId={choice} onSelect={setChoice} openAtId={destinationId} activeDirectoryOnly flush />
-      </div>
-      <div className={styles.actions}>
-        <Button variant="secondary" onClick={() => setChoice(null)}>
-          Cancel
-        </Button>
-        <Button disabled={!choice || choice === destinationId} onClick={() => choice && onSelect(choice)}>
-          Select
-        </Button>
+        <FolderTree selectedId={destinationId} onSelect={onSelect} activeDirectoryOnly={activeDirectoryOnly} flush />
       </div>
     </section>
   );

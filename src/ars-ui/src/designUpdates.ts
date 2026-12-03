@@ -21,6 +21,14 @@ export interface DesignUpdateEntry {
  */
 export const DESIGN_UPDATES: DesignUpdateEntry[] = [
   {
+    title: 'Select a destination folder in one click',
+    file: 'crud',
+    figmaNodeId: '3651:20393',
+    note: 'Figma draws Cancel and Select below the folder tree and uses a side sheet for other New object types. At the designer’s request, all New object wizards with a destination use a final folder step; selecting a folder updates the destination immediately. The separate Create action remains.',
+    recommendation: 'Show the final folder step for each New object wizard, without Cancel and Select, and document immediate selection.',
+    prototype: '#/users?dialog=create&type=AD+User',
+  },
+  {
     title: 'Blue primary links',
     file: 'managedUnits',
     figmaNodeId: '7058:6179',
@@ -164,7 +172,7 @@ export const DESIGN_UPDATES: DesignUpdateEntry[] = [
     title: 'Select folder step in New AD Group',
     file: 'groups',
     figmaNodeId: '2109:10097',
-    note: 'Figma puts a "Select destination folder" button on New AD Group\'s General step, which opens the Select folder side sheet. At the designer\'s request the folder is picked in a last step instead, Select folder, drawn as the CRUD file\'s New User step (3651:20393): General, Exchange options, Select folder. The tree of Managed directories and Active Directory opens at the destination, and Select makes the ticked folder the destination. Entra groups have no location, so they have no folder step.',
+    note: 'Figma puts a "Select destination folder" button on New AD Group\'s General step, which opens the Select folder side sheet. At the designer\'s request the folder is picked in a last step instead, Select folder, based on the CRUD file\'s New User step (3651:20393): General, Exchange options, Select folder. The tree opens at the destination and selecting a folder updates it immediately, without Cancel or Select buttons. Entra groups have no location, so they have no folder step.',
     recommendation: 'Draw the Select folder step in the Groups file and take the folder button off General.',
     prototype: '#/groups?dialog=new-group',
   },

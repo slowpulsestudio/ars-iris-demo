@@ -9,7 +9,6 @@ import { useDirectory } from '../../../lib/directoryStore.js';
 import { useStepFlow } from '../../../lib/useStepFlow.js';
 import type { StepperStepItem } from '../../../components/Stepper/Stepper.js';
 import { NewObjectOverlay } from '../../NewObjectOverlay/NewObjectOverlay.js';
-import { SelectFolderSheet } from '../../SelectFolderSheet/SelectFolderSheet.js';
 import { SELECT_FOLDER_STEP, SelectFolderStep } from '../../SelectFolderStep/SelectFolderStep.js';
 import type { CreateObjectResult } from './createdObject.js';
 
@@ -39,8 +38,8 @@ const STEPS: StepperStepItem[] = [
 
 /**
  * CreateObjectModal — the "New object" flow (ARS_New_Object_Template): General collects identity fields,
- * Account the password and account options. A new AD user then picks its folder in a Select folder step
- * (Figma 3651:20393); other objects open the Select folder side sheet from "Select destination folder".
+ * Account the password and account options. Objects with a location pick a folder in the Select folder step
+ * (Figma 3651:20393).
  */
 export function CreateObjectModal({
   open,
@@ -53,15 +52,13 @@ export function CreateObjectModal({
   onCreate,
 }: CreateObjectModalProps) {
   const { getPath } = useDirectory();
-  // You asked for the folder as a step for new AD users; Entra objects have no location.
-  const folderStep = !entra && objectType === 'AD User';
+  const folderStep = !entra;
   const stepItems = folderStep ? [...STEPS, SELECT_FOLDER_STEP] : STEPS;
   const [values, setValues] = useState<ARSNewObjectValues>(ARS_EMPTY_NEW_OBJECT_VALUES);
   const [accountOptions, setAccountOptions] = useState<ReadonlySet<string>>(
     () => new Set(['User must change password at next login']),
   );
   const [destinationId, setDestinationId] = useState<string | null>(locationId);
-  const [sheetOpen, setSheetOpen] = useState(false);
 
   // The fields Figma marks Required; step 1 is complete once all have a value.
   const generalComplete = [
@@ -80,7 +77,6 @@ export function CreateObjectModal({
       reset();
       setValues(ARS_EMPTY_NEW_OBJECT_VALUES);
       setDestinationId(locationId);
-      setSheetOpen(false);
     }
   }, [open, locationId, reset]);
 
@@ -104,14 +100,18 @@ export function CreateObjectModal({
     <ARSNewObjectContent
       key="general"
       {...formProps}
-      showFolderButton={!entra && !folderStep}
-      onSelectFolder={() => setSheetOpen(true)}
+      showFolderButton={false}
     />,
     <ARSNewObjectContent key="account" variant="Variant2" {...formProps} />,
     ...(folderStep
       ? [
           <ARSNewObjectContent key={SELECT_FOLDER_STEP.id} panel>
-            <SelectFolderStep objectName={objectName} destinationId={destinationId} onSelect={setDestinationId} />
+            <SelectFolderStep
+              objectName={objectName}
+              destinationId={destinationId}
+              onSelect={setDestinationId}
+              activeDirectoryOnly={objectType === 'AD User'}
+            />
           </ARSNewObjectContent>,
         ]
       : []),
@@ -124,8 +124,6 @@ export function CreateObjectModal({
         label={`New ${objectType}`}
         filledIn={filledIn}
         onClose={onClose}
-        // The side sheet handles its own Escape; the modal must not close underneath it.
-        covered={sheetOpen}
       >
         {(requestClose) => (
           <ARSNewObjectTemplate
@@ -148,16 +146,6 @@ export function CreateObjectModal({
           />
         )}
       </NewObjectOverlay>
-
-      {!entra && !folderStep && (
-        <SelectFolderSheet
-          open={sheetOpen}
-          onClose={() => setSheetOpen(false)}
-          objectName={objectName}
-          initialId={destinationId}
-          onSelect={setDestinationId}
-        />
-      )}
     </>
   );
 }
