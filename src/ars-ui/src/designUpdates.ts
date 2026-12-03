@@ -21,6 +21,14 @@ export interface DesignUpdateEntry {
  */
 export const DESIGN_UPDATES: DesignUpdateEntry[] = [
   {
+    title: 'Stepper Back button',
+    file: 'primary',
+    figmaNodeId: '3321:20516',
+    note: 'Figma draws a ghost arrow-only Back button. At the designer’s request, forms with a stepper use a secondary button with the arrow and the label “Back”.',
+    recommendation: 'Show the secondary Back button with its arrow and label on stepper forms.',
+    prototype: '#/users?dialog=create&type=AD+User',
+  },
+  {
     title: 'Group type as normal text',
     file: 'groups',
     figmaNodeId: '158:33464',

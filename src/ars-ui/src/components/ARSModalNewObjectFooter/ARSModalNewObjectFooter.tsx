@@ -49,7 +49,13 @@ export function ARSModalNewObjectFooter({
       <div className={styles.divider} aria-hidden="true" />
       <div className={styles.content}>
         <div className={styles.actions}>
-          <IconButton icon="ArrowLeft" ariaLabel="Back" variant="ghost" disabled={variant !== '2'} onClick={onBack} />
+          {stepLabel === null ? (
+            <IconButton icon="ArrowLeft" ariaLabel="Back" variant="ghost" disabled={variant !== '2'} onClick={onBack} />
+          ) : (
+            <Button iconLead="ArrowLeft" variant="secondary" disabled={variant !== '2'} onClick={onBack}>
+              Back
+            </Button>
+          )}
           {step && <span className={styles.step}>{step}</span>}
         </div>
         <div className={styles.end}>

@@ -8,7 +8,7 @@ const meta = {
     docs: {
       description: {
         component:
-          'Figma: ARS_.Modal_New_Object_Footer · ARS - Primary · 3321:20516. Back is the Iris ghost icon button (disabled on step 1); the main action is the Iris primary button (disabled until step 1 is complete).',
+          'Figma: ARS_.Modal_New_Object_Footer · ARS - Primary · 3321:20516. At the designer’s request, stepper forms use a secondary Back button with an arrow and label instead of Figma’s ghost icon button. Back is disabled on step 1; the main action is disabled until step 1 is complete.',
       },
     },
   },
