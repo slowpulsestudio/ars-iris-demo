@@ -20,13 +20,10 @@ export const Split: Story = { args: { variant: 'Split' } };
 /** Figma "Vartiant=Basic" (2613:23295). */
 export const Basic: Story = { args: { variant: 'Basic' } };
 
-/**
- * Not in Figma: Basic whose Create opens a menu, so it is a split button (decided UI rule BTN-1), as on the Users
- * list (ARS_Flat View_User_Content 3423:30755).
- */
+/** The Users list's Create opens the New User menu. */
 export const BasicWithMenu: Story = {
   name: 'Basic, with a menu',
-  args: { variant: 'Basic', actionLabel: 'Create', onAction: () => {}, onActionMenu: () => {} },
+  args: { variant: 'Basic', actionLabel: 'Create', onAction: () => {} },
 };
 
 /** Figma "Vartiant=No create" (3306:19725). */

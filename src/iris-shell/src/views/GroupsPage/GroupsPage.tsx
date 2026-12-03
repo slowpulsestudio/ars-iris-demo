@@ -192,9 +192,7 @@ export function GroupsPage() {
         header={{ title: 'Groups', icon: 'UsersThree' }}
         empty={directories.size === 0 ? <NoDirectoriesSelected /> : gf.emptyWhen(rows.length)}
         toolbar={{
-          // A split Create, as the designer asked (Figma draws a plain "+ Create", 160:9037); both halves open the
-          // AD group or Entra group choice.
-          variant: 'Split',
+          variant: 'Basic',
           search: query,
           onSearchChange: (value) => {
             setQuery(value);
@@ -202,7 +200,6 @@ export function GroupsPage() {
           },
           actionLabel: 'Create',
           onAction: createMenu.openAt,
-          onActionMenu: createMenu.openAt,
           onFilter: gf.onFilter,
           filterCount: gf.filterCount,
           filterPressed: gf.filterPressed,

@@ -91,20 +91,12 @@ export const DESIGN_UPDATES: DesignUpdateEntry[] = [
     prototype: '#/users?dialog=deactivate&target=liam-bennett',
   },
   {
-    title: 'Split Create on Groups: AD group or Entra group',
+    title: 'Create on Groups: AD group or Entra group',
     file: 'groups',
     figmaNodeId: '160:9037',
-    note: 'Figma draws a plain "+ Create" on the Groups list. At the designer\'s request it is a split button, and either half opens a menu with AD group and Entra group, each opening its own form.',
-    recommendation: 'Draw the split Create and its menu with the two options.',
+    note: 'The Groups list\'s Create opens a menu with AD group and Entra group, each opening its own form. Figma does not draw the menu.',
+    recommendation: 'Draw the Create menu with the two options.',
     prototype: '#/groups',
-  },
-  {
-    title: 'Split Create on the Users list',
-    file: 'primary',
-    figmaNodeId: '3422:16062',
-    note: 'Figma\'s Users list toolbar (ARS_Table_Toolbar, Basic, in ARS_Flat View_User_Content 3423:30755) draws a plain "+ Create", which opens the New User menu (New Entra User, New AD User, Add User). By the designer\'s rule BTN-1 a Create that opens a menu is a split button, as on the Groups list and the Tree view; either half opens the menu. The toolbar keeps the Basic spacing.',
-    recommendation: 'Draw the Users list\'s Create as a split button, and note on the toolbar that a Create opening a menu is split.',
-    prototype: '#/users',
   },
   {
     title: 'New Entra Distribution Group form',

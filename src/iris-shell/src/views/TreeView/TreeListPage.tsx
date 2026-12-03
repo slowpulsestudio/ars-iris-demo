@@ -329,7 +329,7 @@ export function TreeListPage({ nodeId, inFavorites = false }: TreeListPageProps)
       }
     : { title: nodeName ?? 'Directory', icon: getNodeIcon(nodeId), onMore: pageMenu.openAt };
   const toolbar = {
-    variant: 'Split' as const,
+    variant: 'Basic' as const,
     search: query,
     onSearchChange: (value: string) => {
       setQuery(value);
@@ -338,8 +338,8 @@ export function TreeListPage({ nodeId, inFavorites = false }: TreeListPageProps)
     onFilter: lf.onFilter,
     filterCount: lf.filterCount,
     filterPressed: lf.filterPressed,
+    actionLabel: 'Create',
     onAction: createMenu.openAt,
-    onActionMenu: createMenu.openAt,
   };
 
   return (
