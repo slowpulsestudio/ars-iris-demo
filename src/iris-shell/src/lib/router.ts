@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { findPersona } from './personas.js';
+import { trackBlockedBreadcrumbNavigation, trackBreadcrumbNavigation, trackBreadcrumbReplacement } from './navigationBreadcrumb.js';
 
 /**
  * Tiny hash-based router for the PoC. No deps.
@@ -161,7 +162,8 @@ const HASH_STATE_EVENT = 'ars-hash-state';
  */
 export function replaceHash(next: string): void {
   if (typeof window === 'undefined' || window.location.hash === next) return;
-  window.history.replaceState(null, '', next);
+  window.history.replaceState(window.history.state, '', next);
+  trackBreadcrumbReplacement(next);
   lastHash = next;
   window.dispatchEvent(new Event(HASH_STATE_EVENT));
 }
@@ -192,10 +194,12 @@ if (typeof window !== 'undefined') {
     const next = window.location.hash;
     if (guard && next !== lastHash && !guard(next)) {
       e.stopImmediatePropagation();
-      window.history.replaceState(null, '', lastHash || DEFAULT);
+      window.history.replaceState(window.history.state, '', lastHash || DEFAULT);
+      trackBlockedBreadcrumbNavigation();
       return;
     }
     lastHash = next;
+    trackBreadcrumbNavigation();
   });
 }
 

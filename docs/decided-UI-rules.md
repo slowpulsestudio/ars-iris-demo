@@ -4,6 +4,11 @@ The UI rules the designer has decided for this prototype: how screens and compon
 
 Each rule has an ID, what it says, where it comes from and where it is built. When the designer decides a new rule, add it here in the same commit as the change.
 
+## Navigation
+
+**NAV-1. Breadcrumbs follow the route the user took.** Show visited pages rather than the current object's directory hierarchy; breadcrumb links return to the visited page and its address state. Browser Back and Forward restore their trails.
+- Source: designer. Built: `lib/navigationBreadcrumb.ts`, `lib/router.ts`, `views/AppShell/AppShell.tsx`; Figma's breadcrumb: ARS_WebUI2_Groups 167:6106.
+
 ## Forms
 
 **FORM-1. A new AD group's Pre-Windows 2000 name follows its Group name until edited.** Once the Pre-Windows field is edited, it stays independent for the rest of that form, even if cleared or changed back. Opening a new form restores inheritance.

@@ -21,6 +21,14 @@ export interface DesignUpdateEntry {
  */
 export const DESIGN_UPDATES: DesignUpdateEntry[] = [
   {
+    title: 'Breadcrumbs follow the route taken',
+    file: 'groups',
+    figmaNodeId: '167:6106',
+    note: 'At the designer’s request, breadcrumbs show the pages actually visited rather than the current object’s directory hierarchy.',
+    recommendation: 'Document route-based breadcrumb navigation and returning to a visited page.',
+    prototype: '#/users',
+  },
+  {
     title: 'Select a destination folder in one click',
     file: 'crud',
     figmaNodeId: '3651:20393',
@@ -67,11 +75,11 @@ export const DESIGN_UPDATES: DesignUpdateEntry[] = [
     prototype: '#/users',
   },
   {
-    title: 'Stepper Back button',
+    title: 'Stepper Go back button',
     file: 'primary',
     figmaNodeId: '3321:20516',
-    note: 'Figma draws a ghost arrow-only Back button. At the designer’s request, forms with a stepper use a secondary button with the arrow and the label “Back”.',
-    recommendation: 'Show the secondary Back button with its arrow and label on stepper forms.',
+    note: 'Figma draws a ghost arrow-only Back button. At the designer’s request, forms with a stepper use a secondary button with the arrow and the label “Go back”.',
+    recommendation: 'Show the secondary Go back button with its arrow and label on stepper forms.',
     prototype: '#/users?dialog=create&type=AD+User',
   },
   {

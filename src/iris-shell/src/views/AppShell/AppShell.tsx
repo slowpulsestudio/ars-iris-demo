@@ -14,6 +14,7 @@ import { useVertical } from '../../lib/verticals.js';
 import { IDENTITY_ROLES, filterIdentityGroups } from '../../lib/identityNav.js';
 import { isTypingTarget } from '../../lib/keyboard.js';
 import { motionDurationMs } from '../../lib/motion.js';
+import { useNavigationBreadcrumb } from '../../lib/navigationBreadcrumb.js';
 import { useCurrentUser } from '../../lib/currentUser.js';
 import { useDockPanel } from '../../lib/dockPanelStore.js';
 import styles from './AppShell.module.css';
@@ -221,6 +222,7 @@ export function AppShell({
   const [directorySidebarDragging, setDirectorySidebarDragging] = useState(false);
   const vertical = useVertical();
   const route = useRoute();
+  const navigationBreadcrumb = useNavigationBreadcrumb(breadcrumb, navigate);
   const secondarySidebar = vertical.secondarySidebar;
   const dragCleanupRef = useRef<(() => void) | null>(null);
   const directoryDragCleanupRef = useRef<(() => void) | null>(null);
@@ -623,7 +625,7 @@ export function AppShell({
         )}
 
         <AppHeader
-          breadcrumb={breadcrumb}
+          breadcrumb={navigationBreadcrumb}
           user={user ?? currentUser}
           onSignOut={handleSignOut}
           onToggleSidebar={handleToggleClick}
