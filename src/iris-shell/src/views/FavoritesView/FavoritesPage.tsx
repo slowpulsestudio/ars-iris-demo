@@ -124,7 +124,8 @@ export function FavoritesPage() {
         empty={empty}
       />
       <ListBulkBar
-        rows={rows.map((f) => ({ id: f.id, href: hrefFor(f) }))}
+        rows={rows.map((f) => ({ id: f.id, href: hrefFor(f), type: f.type }))}
+        pageRows={sort.sorted.slice((safePage - 1) * pageSize, safePage * pageSize).map((f) => ({ id: f.id, href: hrefFor(f), type: f.type }))}
         selectedIds={[...selected]}
         onSelectedIdsChange={(ids) => setSelected(new Set(ids))}
       />

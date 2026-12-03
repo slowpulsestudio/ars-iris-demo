@@ -156,7 +156,12 @@ export function UserMembershipsTab({ userId, userName }: UserMembershipsTabProps
           <div className={styles.pagination}>
             <Pagination page={safePage} pageCount={pageCount} onPageChange={setPage} ariaLabel="Memberships pages" />
           </div>
-          <ListBulkBar rows={rows} selectedIds={selected} onSelectedIdsChange={(ids) => setSelectedSet(new Set(ids))} />
+          <ListBulkBar
+            rows={rows.map((row) => ({ ...row, objectType: row.objectType }))}
+            pageRows={sort.sorted.slice((safePage - 1) * MEMBERSHIPS_PAGE_SIZE, safePage * MEMBERSHIPS_PAGE_SIZE).map((row) => ({ ...row, objectType: row.objectType }))}
+            selectedIds={selected}
+            onSelectedIdsChange={(ids) => setSelectedSet(new Set(ids))}
+          />
         </>
       )}
       <ModalOverlay open={addOpen} onClose={closeAdd} label="Add groups">

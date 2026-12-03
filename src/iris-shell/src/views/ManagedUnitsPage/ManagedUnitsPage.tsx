@@ -74,7 +74,6 @@ export function ManagedUnitsPage() {
   const columns = useColumnSettings(UNIT_EXTRA_COLUMNS);
   const pageCount = Math.max(1, Math.ceil(rows.length / pageSize));
   const safePage = Math.min(page, pageCount);
-
   return (
     <AppShell breadcrumb={[{ label: 'Directory Management' }, { label: 'Managed Units' }]}>
       <ARSManagedUsersContent
@@ -122,9 +121,7 @@ export function ManagedUnitsPage() {
         showTotal
         layout="inline"
         onAction={(label) => {
-          const picked = units.filter((u) => selected.has(u.id));
-          if (label === 'Select all') setSelected(new Set(rows.map((u) => u.id)));
-          if (label === 'Properties' && picked.length === 1) navigate(`#/management-units/${picked[0].id}`);
+          if (label === 'Select page') setSelected(new Set(sort.sorted.slice((safePage - 1) * pageSize, safePage * pageSize).map((u) => u.id)));
           if (label === 'Ask AI') setAiOpen(true);
         }}
         onDismiss={() => setSelected(new Set())}
@@ -176,6 +173,9 @@ export function ManagedUnitMembersPage({ unitId }: ManagedUnitMembersPageProps) 
   const next = MANAGED_UNITS[index + 1];
   const pageCount = Math.max(1, Math.ceil(rows.length / pageSize));
   const safePage = Math.min(page, pageCount);
+  const mixedSelectedTypes = new Set(
+    rows.filter((row) => selected.has(row.id)).map((row) => row.type),
+  ).size > 1;
 
   return (
     <AppShell
@@ -226,7 +226,7 @@ export function ManagedUnitMembersPage({ unitId }: ManagedUnitMembersPageProps) 
         showTotal
         layout="inline"
         onAction={(label) => {
-          if (label === 'Select all') setSelected(new Set(rows.map((m) => m.id)));
+          if (label === 'Select page') setSelected(new Set(sort.sorted.slice((safePage - 1) * pageSize, safePage * pageSize).map((m) => m.id)));
         }}
         onDismiss={() => setSelected(new Set())}
       />

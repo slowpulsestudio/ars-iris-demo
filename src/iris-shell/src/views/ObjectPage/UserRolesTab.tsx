@@ -82,7 +82,12 @@ export function UserRolesTab({ userId }: UserRolesTabProps) {
               setPage(1);
             }}
           />
-          <ListBulkBar rows={rows} selectedIds={selected} onSelectedIdsChange={(ids) => setSelectedSet(new Set(ids))} />
+          <ListBulkBar
+            rows={rows.map((row) => ({ ...row, objectType: row.objectType }))}
+            pageRows={rows.slice((safePage - 1) * pageSize, safePage * pageSize).map((row) => ({ ...row, objectType: row.objectType }))}
+            selectedIds={selected}
+            onSelectedIdsChange={(ids) => setSelectedSet(new Set(ids))}
+          />
         </>
       )}
     </div>

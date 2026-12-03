@@ -189,7 +189,7 @@ export function UsersPage() {
   const selectedUsers = users.filter((u) => selected.has(u.id));
   const onBarAction = (label: string, e: MouseEvent<HTMLButtonElement>) => {
     const only = selectedUsers.length === 1 ? selectedUsers[0] : null;
-    if (label === 'Select all') setSelected(new Set(users.map((u) => u.id)));
+    if (label === 'Select page') setSelected(new Set(pageRows.map((u) => u.id)));
     if (label === 'Reset password' && only) openDialog('reset-password', [only.id]);
     if (label === 'Delete' && only) openDialog('delete', [only.id]);
     if (label === 'Move') openDialog('move', selectedUsers.map((u) => u.id));

@@ -380,13 +380,13 @@ export function ApprovalsPage() {
         />
       </div>
 
-      {/* Figma ARS_Approvals_Action_bar (10320:4472): Select all, then Deny, Escalate and Approve. */}
+      {/* Figma ARS_Approvals_Action_bar (10320:4472): Select page, then Deny, Escalate and Approve. */}
       <ActionBar
         open={selected.size > 0}
         selectedCount={selected.size}
         onDismiss={() => setSelected(new Set())}
         groups={[
-          [{ icon: 'SelectionAll', label: 'Select all', iconOnly: false, onClick: () => setSelected(new Set(shown.map((r) => r.id))) }],
+          [{ icon: 'SelectionAll', label: 'Select page', iconOnly: false, onClick: () => setSelected(new Set(shown.slice((safePage - 1) * pageSize, safePage * pageSize).map((r) => r.id))) }],
           [
             { label: 'Deny', iconOnly: false, disabled: selectedPending.length === 0, onClick: () => startAction('deny', selectedPending.map((r) => r.id)) },
             { label: 'Escalate', iconOnly: false, disabled: selectedPending.length === 0, onClick: () => startAction('escalate', selectedPending.map((r) => r.id)) },

@@ -7,7 +7,7 @@ import { Pagination } from '@iris/components/Pagination/Pagination.js';
 // Bulk actions from the Users page.
 const USER_ACTIONS: ActionItem[][] = [
   [
-    { icon: 'SelectionAll', label: 'Select all' },
+    { icon: 'SelectionAll', label: 'Select page' },
     { icon: 'Copy', label: 'Copy' },
     { icon: 'Folder', label: 'Move' },
     { icon: 'UserList', label: 'Properties' },
@@ -20,10 +20,10 @@ const USER_ACTIONS: ActionItem[][] = [
 function ActionBarDemo(args: ActionBarProps) {
   const [open, setOpen] = useState(args.open);
   const [selectedCount, setSelectedCount] = useState(args.selectedCount);
-  // Select all selects every row, as on the Users page.
+  // Select page selects only the current page.
   const groups = args.groups.map((group) =>
     group.map((item) =>
-      item.label === 'Select all' ? { ...item, onClick: () => setSelectedCount(args.totalCount) } : item,
+      item.label === 'Select page' ? { ...item, onClick: () => setSelectedCount(args.totalCount) } : item,
     ),
   );
   return (
@@ -86,7 +86,7 @@ type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {
   parameters: {
-    docs: { description: { story: 'Users page bulk actions with 2 of 95 users selected. Select all selects every user. Close the bar with its X button or Esc; Show action bar brings it back.' } },
+    docs: { description: { story: 'Users page bulk actions with 2 of 95 users selected. Select page selects only the current page. Close the bar with its X button or Esc; Show action bar brings it back.' } },
   },
 };
 
@@ -125,7 +125,7 @@ export const TextOnly: Story = {
     selectedCount: 2,
     totalCount: 5,
     groups: [
-      [{ icon: 'SelectionAll', label: 'Select all', iconOnly: false }],
+      [{ icon: 'SelectionAll', label: 'Select page', iconOnly: false }],
       [
         { label: 'Deny', iconOnly: false },
         { label: 'Escalate', iconOnly: false },

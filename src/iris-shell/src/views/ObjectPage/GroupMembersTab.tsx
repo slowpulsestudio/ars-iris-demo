@@ -212,7 +212,12 @@ export function GroupMembersTab({ group, nodeId }: GroupMembersTabProps) {
           <div className={styles.pagination}>
             <Pagination page={safePage} pageCount={pageCount} onPageChange={setPage} ariaLabel={`${TABLE_LABEL[view]} pages`} />
           </div>
-          <ListBulkBar rows={rows} selectedIds={selected} onSelectedIdsChange={setSelected} />
+          <ListBulkBar
+            rows={rows.map((row) => ({ ...row, objectType: row.objectType }))}
+            pageRows={pageRows.map((row) => ({ ...row, objectType: row.objectType }))}
+            selectedIds={selected}
+            onSelectedIdsChange={setSelected}
+          />
         </>
       )}
       <ModalOverlay open={addOpen} onClose={closeAdd} label="Add members">

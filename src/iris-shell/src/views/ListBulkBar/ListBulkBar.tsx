@@ -1,21 +1,24 @@
 import { ARSActionBar } from '@ars';
 import { useAppShell } from '../../lib/appShellContext.js';
-import { navigate } from '../../lib/router.js';
 
 export interface ListBulkBarProps {
   /** Every row the list shows, across its pages. */
-  rows: { id: string; href?: string }[];
+  rows: { id: string; href?: string; objectType?: string; type?: string }[];
+  pageRows: { id: string; href?: string; objectType?: string; type?: string }[];
   selectedIds: string[];
   onSelectedIdsChange: (ids: string[]) => void;
 }
 
 /**
  * ListBulkBar — the ARS bulk action bar (ARS_Action_bar 2385:59821) for a list whose rows can be ticked, the
- * same bar as the Managed Units pages. Select all, Properties (one row: opens it) and Ask AI work; Copy, Move and
- * Delete have no flow on these lists yet.
+ * same bar as the Managed Units pages. Select page and Ask AI work; Move and Delete have no flow on these
+ * lists yet. Copy and Properties are omitted from the action bar.
  */
-export function ListBulkBar({ rows, selectedIds, onSelectedIdsChange }: ListBulkBarProps) {
+export function ListBulkBar({ rows, pageRows, selectedIds, onSelectedIdsChange }: ListBulkBarProps) {
   const { setAiOpen } = useAppShell();
+  const selectedRows = rows.filter((row) => selectedIds.includes(row.id));
+  const selectedTypes = new Set(selectedRows.map((row) => row.objectType ?? row.type).filter(Boolean));
+  const mixedTypes = selectedTypes.size > 1;
   return (
     <ARSActionBar
       open={selectedIds.length > 0}
@@ -23,10 +26,9 @@ export function ListBulkBar({ rows, selectedIds, onSelectedIdsChange }: ListBulk
       totalCount={rows.length}
       showTotal
       layout="inline"
+      hiddenActions={mixedTypes ? ['Copy', 'Properties'] : undefined}
       onAction={(label) => {
-        const only = selectedIds.length === 1 ? rows.find((r) => r.id === selectedIds[0]) : undefined;
-        if (label === 'Select all') onSelectedIdsChange(rows.map((r) => r.id));
-        if (label === 'Properties' && only?.href) navigate(only.href);
+        if (label === 'Select page') onSelectedIdsChange(pageRows.map((r) => r.id));
         if (label === 'Ask AI') setAiOpen(true);
       }}
       onDismiss={() => onSelectedIdsChange([])}

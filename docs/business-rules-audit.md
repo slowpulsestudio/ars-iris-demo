@@ -58,11 +58,11 @@ Since the previous pass, New AD Group and New Entra Distribution Group flows are
 |---|---|---|---|
 | 30 | Memberships: Search, Add (primary button), table | Match ("Add groups" on users, "Add members" on groups) | ✅ |
 | 31 | Memberships: Filter | Hidden on both user and group Memberships | ❌ |
-| 32 | Remove: a secondary button, disabled | No Remove in the toolbar; each row has a working remove with Undo. The new selection bar offers Properties and Ask AI, but no Remove | ❌ |
+| 32 | Remove: a secondary button, disabled | No Remove in the toolbar; each row has a working remove with Undo. The new selection bar offers Ask AI, but no Remove or Properties | ❌ |
 | 33 | Temporary access and Set primary group: disabled buttons | Not shown | ❌ |
 | 34 | Entra group Members (Add, Bulk Import, Bulk Remove, Bulk Download) and Owners (Add owner) | AD-style Members and Members of instead | ❌ |
-| 35 | Managed Units and Roles tabs are placeholders; invent nothing | Group and OU ones are Coming soon; user Roles is built with sample roles and has a selection bar for Properties and Ask AI | ❌ |
-| 36 | Managed Units are view only; no changes allowed | Read-only, but both selection bars (list and members) show Copy, Move and Delete, which do nothing | ❌ |
+| 35 | Managed Units and Roles tabs are placeholders; invent nothing | Group and OU ones are Coming soon; user Roles is built with sample roles and has a selection bar for Ask AI | ❌ |
+| 36 | Managed Units are view only; no changes allowed | Read-only, but both selection bars (list and members) show Move and Delete, which do nothing; Copy and Properties are omitted | ❌ |
 
 **Creating objects**
 
