@@ -174,7 +174,7 @@ export function ManagedUnitMembersPage({ unitId }: ManagedUnitMembersPageProps) 
   const pageCount = Math.max(1, Math.ceil(rows.length / pageSize));
   const safePage = Math.min(page, pageCount);
   const mixedSelectedTypes = new Set(
-    rows.filter((row) => selected.has(row.id)).map((row) => row.type),
+    members.filter((member) => selected.has(member.id)).map((member) => member.type),
   ).size > 1;
 
   return (
@@ -225,6 +225,7 @@ export function ManagedUnitMembersPage({ unitId }: ManagedUnitMembersPageProps) 
         totalCount={rows.length}
         showTotal
         layout="inline"
+        hiddenActions={mixedSelectedTypes ? ['Copy', 'Properties'] : undefined}
         onAction={(label) => {
           if (label === 'Select page') setSelected(new Set(sort.sorted.slice((safePage - 1) * pageSize, safePage * pageSize).map((m) => m.id)));
         }}
