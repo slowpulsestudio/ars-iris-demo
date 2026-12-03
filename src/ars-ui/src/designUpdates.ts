@@ -21,6 +21,14 @@ export interface DesignUpdateEntry {
  */
 export const DESIGN_UPDATES: DesignUpdateEntry[] = [
   {
+    title: 'Group type as normal text',
+    file: 'groups',
+    figmaNodeId: '158:33464',
+    note: 'Figma draws group types as coloured badges. At the designer’s request the Groups list shows them as normal table text instead.',
+    recommendation: 'Replace the group type badges with normal table text.',
+    prototype: '#/groups',
+  },
+  {
     title: 'Resizable directory panel',
     file: 'primary',
     figmaNodeId: '2385:54213',

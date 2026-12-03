@@ -124,7 +124,7 @@ export const MISSING_FROM_FIGMA: MissingFromFigmaEntry[] = [
     figmaName: 'ARS_Table_Groups',
     figmaNodeId: '158:33464',
     file: 'groups',
-    note: 'The Groups list: Name, Group type badge, Description, removable Tags and Directory. ARS - Primary has ARS_Group_Table, whose columns are Object Type and Object ID instead.',
+    note: 'The Groups list: Name, Group type, Description, removable Tags and Directory. Group type uses normal text instead of Figma’s badge, as requested. ARS - Primary has ARS_Group_Table, whose columns are Object Type and Object ID instead.',
   },
   {
     component: 'ARSGroupOverview',

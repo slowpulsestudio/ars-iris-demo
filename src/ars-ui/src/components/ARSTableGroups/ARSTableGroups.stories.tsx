@@ -5,8 +5,8 @@ import { ARSTableGroups, type ARSTableGroupsRow } from './ARSTableGroups.js';
 const ROWS: ARSTableGroupsRow[] = [
   { id: '1', name: 'All Company', groupType: 'O365Group', description: 'This group focuses on managing and enhancing the security of our enterprise platform.', tags: ['Security', 'Compliance'], directory: 'Entra1' },
   { id: '2', name: 'Marketing Team', groupType: 'O365Group', description: 'Ensuring that all initiatives align with industry standards and best practices.', tags: ['Marketing', 'Strategy'], directory: 'Entra1' },
-  { id: '3', name: 'Development Crew', groupType: 'O365Group', groupTypeTone: 'error', description: 'This group focuses on managing and enhancing the security and compliance operations.', tags: ['Engineering', 'DevOps'], directory: 'Entra1' },
-  { id: '4', name: 'Security Users', groupType: 'SecurityGroup', groupTypeTone: 'warning', description: 'Managing the security and compliance of our enterprise platform infrastructure.', tags: ['Security', 'Administrator'], directory: 'AD1\\Groups' },
+  { id: '3', name: 'Development Crew', groupType: 'O365Group', description: 'This group focuses on managing and enhancing the security and compliance operations.', tags: ['Engineering', 'DevOps'], directory: 'Entra1' },
+  { id: '4', name: 'Security Users', groupType: 'SecurityGroup', description: 'Managing the security and compliance of our enterprise platform infrastructure.', tags: ['Security', 'Administrator'], directory: 'AD1\\Groups' },
   { id: '5', name: 'Executive Staff', groupType: 'SecurityGroup', description: 'Senior leadership group with elevated access to strategic planning resources.', tags: ['Leadership', 'Strategy'], directory: 'AD2\\OU1' },
 ];
 
@@ -35,7 +35,7 @@ const meta = {
     docs: {
       description: {
         component:
-          'Missing from Figma: not in ARS - Primary. Figma: ARS_Table_Groups · ARS_WebUI2_Groups · 158:33464. Name, Group type (badge in the Code style), Description, removable Tags and Directory, with ARS_Pagination. Rows from Figma; the badge colours vary in Figma without a stated meaning.',
+          'Missing from Figma: not in ARS - Primary. Figma: ARS_Table_Groups · ARS_WebUI2_Groups · 158:33464. Name, Group type, Description, removable Tags and Directory, with ARS_Pagination. Group type uses normal text instead of Figma’s badge, as requested.',
       },
     },
   },

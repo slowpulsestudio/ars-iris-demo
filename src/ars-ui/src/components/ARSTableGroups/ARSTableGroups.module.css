@@ -66,11 +66,6 @@
   font-weight: var(--oi-text-body-s-strong-font-weight);
 }
 
-/* Figma sets the group type in the Code style. */
-.badge {
-  font-family: var(--oi-font-family-code);
-}
-
 .pagination {
   flex: none;
   padding-block: var(--oi-spacing-s);

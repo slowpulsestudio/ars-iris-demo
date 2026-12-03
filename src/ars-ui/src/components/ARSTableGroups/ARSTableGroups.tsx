@@ -1,5 +1,4 @@
 import type { MouseEvent, ReactNode } from 'react';
-import { Badge, type BadgeTone } from '@iris/components/Badge/Badge.js';
 import { Checkbox } from '@iris/components/Checkbox/Checkbox.js';
 import { Icon } from '@iris/components/Icon/Icon.js';
 import { IconButton } from '@iris/components/IconButton/IconButton.js';
@@ -25,7 +24,6 @@ export interface ARSTableGroupsRow {
   href?: string;
   /** e.g. O365Group or SecurityGroup. */
   groupType: string;
-  groupTypeTone?: BadgeTone;
   description: string;
   tags: string[];
   /** e.g. Entra1 or AD1\Groups. */
@@ -52,7 +50,7 @@ export interface ARSTableGroupsProps {
 }
 
 /**
- * ARS_Table_Groups — the Groups list: name, group type badge, description,
+ * ARS_Table_Groups — the Groups list: name, group type, description,
  * removable tags and directory. Figma: ARS_WebUI2_Groups 158:33464.
  */
 export function ARSTableGroups({
@@ -117,9 +115,7 @@ export function ARSTableGroups({
               </Link>
             </TableCell>
             <TableCell className={styles.type}>
-              <Badge tone={row.groupTypeTone ?? 'success'} className={styles.badge}>
-                {row.groupType}
-              </Badge>
+              <CellText>{row.groupType}</CellText>
             </TableCell>
             <TableCell className={styles.fill}>
               <CellText>{row.description}</CellText>
