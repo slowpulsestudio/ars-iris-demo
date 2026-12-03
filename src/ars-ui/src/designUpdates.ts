@@ -21,6 +21,36 @@ export interface DesignUpdateEntry {
  */
 export const DESIGN_UPDATES: DesignUpdateEntry[] = [
   {
+    title: 'Blue primary links',
+    file: 'managedUnits',
+    figmaNodeId: '7058:6179',
+    note: 'Figma shows Managed Unit names in primary text. At the designer’s request, clickable primary names are blue by default.',
+    recommendation: 'Show clickable primary names in blue.',
+    prototype: '#/management-units',
+  },
+  {
+    title: 'Clickable table rows',
+    file: 'primary',
+    figmaNodeId: '111:29461',
+    note: 'At the designer’s request, Users, Groups, Tree, Favourites and Managed Units rows with a linked primary name open the same item from anywhere on the row, with a hover state. Selection and row actions remain separate.',
+    recommendation: 'Document clickable rows and their hover and focus states.',
+    prototype: '#/users',
+  },
+  {
+    title: 'Clickable membership and role rows',
+    file: 'groups',
+    figmaNodeId: '167:8089',
+    note: 'At the designer’s request, the whole linked row opens the same destination as its blue name. Figma draws membership names in primary text. Selection and remove actions remain separate.',
+    recommendation: 'Document clickable membership and role rows and show their names in blue.',
+    prototype: '#/users/isabella-clark?tab=memberships',
+  },
+  {
+    title: 'Clickable Insights rows',
+    note: 'The prototype’s Recent Users and navigation coverage tables open the primary link’s destination from the whole row, at the designer’s request.',
+    recommendation: 'Document clickable Insights rows.',
+    prototype: '#/insights',
+  },
+  {
     title: 'Navigation hover delay',
     file: 'primary',
     figmaNodeId: '2385:56389',

@@ -6,6 +6,7 @@ import { IconButton } from '@iris/components/IconButton/IconButton.js';
 import { Link } from '@iris/components/Link/Link.js';
 import { CellText, TableCell } from '@iris/components/TableCell/TableCell.js';
 import { TagList } from '../../parts/TagList/TagList.js';
+import { rowLinkProps } from '../../parts/TableHeadRow/rowLink.js';
 import styles from './ARSRow.module.css';
 
 export interface ARSRowProps {
@@ -56,15 +57,16 @@ export function ARSRow({
   className,
 }: ARSRowProps) {
   const isUser = variant === 'User';
+  const { className: clickable, ...linkProps } = rowLinkProps(href);
   return (
-    <div role="row" className={cx(styles.row, className)}>
+    <div role="row" className={cx(styles.row, clickable, className)} {...linkProps}>
       <TableCell inset="s" className={styles.check}>
         <Checkbox checked={selected} onChange={onSelectedChange} ariaLabel={`Select ${name}`} />
       </TableCell>
       <TableCell className={styles.name}>
         <IconButton icon={icon} ariaLabel={`Open ${name}`} onClick={onOpen} />
         {href ? (
-          <Link href={href} className={styles.nameLink}>
+          <Link href={href} className={styles.nameLink} data-row-link>
             {name}
           </Link>
         ) : (

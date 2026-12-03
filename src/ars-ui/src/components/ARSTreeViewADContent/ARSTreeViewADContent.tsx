@@ -14,6 +14,8 @@ import { ContentScreen } from '../../parts/ContentScreen/ContentScreen.js';
 import styles from './ARSTreeViewADContent.module.css';
 import type { ARSColumnSettings } from '../../parts/TableHeadRow/columnSettings.js';
 import { ExtraCells } from '../../parts/TableHeadRow/ExtraCells.js';
+import { rowLinkProps } from '../../parts/TableHeadRow/rowLink.js';
+import { cx } from '@iris/lib/cx.js';
 
 export interface ARSTreeViewADRow {
   /** Text for the columns added from the table settings menu, by column. */
@@ -112,11 +114,14 @@ export function ARSTreeViewADContent({
           sorting={sorting}
           columnSettings={columnSettings}
         />
-        <TableRows>{rows.map((row) => (
+        <TableRows>{rows.map((row) => {
+          const { className: clickable, ...linkProps } = rowLinkProps(row.href);
+          return (
           <div
             key={row.id}
             role="row"
-            className={styles.row}
+            className={cx(styles.row, clickable)}
+            {...linkProps}
             draggable={!!onRowDragStart}
             onDragStart={onRowDragStart && ((e) => onRowDragStart(row.id, e))}
             onDragEnd={onRowDragEnd}
@@ -130,7 +135,7 @@ export function ARSTreeViewADContent({
             </TableCell>
             <TableCell gap="s" className={styles.name}>
               <Icon name={row.icon} size="20px" className={styles.icon} />
-              <Link href={row.href ?? '#'} className={styles.nameLink}>
+              <Link href={row.href ?? '#'} className={styles.nameLink} data-row-link>
                 {row.name}
               </Link>
             </TableCell>
@@ -145,7 +150,7 @@ export function ARSTreeViewADContent({
               <IconButton icon="DotsThree" ariaLabel={`More actions for ${row.name}`} onClick={(e) => onMore?.(row.id, e)} />
             </TableCell>
           </div>
-        ))}</TableRows>
+        ); })}</TableRows>
         <ARSPagination className={styles.pagination} {...pagination} />
       </div>
     </ContentScreen>

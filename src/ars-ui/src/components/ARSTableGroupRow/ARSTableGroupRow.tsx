@@ -5,6 +5,7 @@ import { Icon } from '@iris/components/Icon/Icon.js';
 import { IconButton } from '@iris/components/IconButton/IconButton.js';
 import { Link } from '@iris/components/Link/Link.js';
 import { CellText, TableCell } from '@iris/components/TableCell/TableCell.js';
+import { rowLinkProps } from '../../parts/TableHeadRow/rowLink.js';
 import styles from './ARSTableGroupRow.module.css';
 
 export interface ARSTableGroupRowProps {
@@ -51,8 +52,9 @@ export function ARSTableGroupRow({
   className,
 }: ARSTableGroupRowProps) {
   const memberships = variant === 'Memberships';
+  const { className: clickable, ...linkProps } = rowLinkProps(href);
   return (
-    <div role="row" className={cx(styles.row, memberships && styles.memberships, selected && styles.selected, className)}>
+    <div role="row" className={cx(styles.row, memberships && styles.memberships, selected && styles.selected, clickable, className)} {...linkProps}>
       <TableCell inset="s" className={styles.check}>
         <Checkbox checked={selected} onChange={onSelectedChange} ariaLabel={`Select ${name}`} />
       </TableCell>
@@ -62,7 +64,7 @@ export function ARSTableGroupRow({
             <Icon name={icon} size="20px" />
           </span>
         )}
-        <Link href={href} className={styles.nameLink}>
+        <Link href={href} className={styles.nameLink} data-row-link>
           {name}
         </Link>
       </TableCell>

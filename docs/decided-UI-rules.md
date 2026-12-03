@@ -51,3 +51,6 @@ Each rule has an ID, what it says, where it comes from and where it is built. Wh
 
 **TBL-4. Table headings stay in place while the rows scroll.** The headings are fixed outside the row scroller, rather than sticky inside the scrolling content.
 - Source: designer. Built: kit `TableHeadRow` and `TableRows`, Iris `DataTable`, and the table page layouts.
+
+**TBL-5. A row whose primary field links to a destination opens that same destination.** The primary link is blue by default. The whole row is clickable and shows a hover state; checkboxes, menus, tag actions and dragging keep their own behaviour. Placeholder links are excluded from row navigation.
+- Source: designer. Built: Users, Groups, Tree view, Favourites and Managed Units lists; group members and memberships; user Memberships and Roles; Insights tables.

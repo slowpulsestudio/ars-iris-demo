@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type CSSProperties, type KeyboardEvent, type ReactNode } from 'react';
+import { useEffect, useRef, useState, type CSSProperties, type KeyboardEvent, type MouseEvent, type ReactNode } from 'react';
 import { cx } from '../../lib/cx.js';
 import { Checkbox } from '../Checkbox/Checkbox.js';
 import { IconButton } from '../IconButton/IconButton.js';
@@ -236,7 +236,11 @@ export function DataTable<TRow extends DataTableRow>({
               className={cx(styles.row, isSelected && styles.rowSelected, onRowClick && styles.rowClickable)}
               {...(onRowClick && {
                 tabIndex: 0,
-                onClick: () => onRowClick(row),
+                onClick: (e: MouseEvent<HTMLDivElement>) => {
+                  if (e.defaultPrevented) return;
+                  if (e.target instanceof Element && e.target.closest('a, button, input, select, textarea, label, [role="button"], [role="link"], [contenteditable="true"]')) return;
+                  onRowClick(row);
+                },
                 onKeyDown: (e: KeyboardEvent<HTMLDivElement>) => {
                   if (e.target !== e.currentTarget || (e.key !== 'Enter' && e.key !== ' ')) return;
                   e.preventDefault();

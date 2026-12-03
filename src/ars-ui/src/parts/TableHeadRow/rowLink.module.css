@@ -1,0 +1,13 @@
+.clickable {
+  cursor: pointer;
+}
+
+.clickable:hover,
+.clickable:hover > [role='cell'] {
+  background-color: var(--oi-background-color-secondary);
+}
+
+.clickable:focus-visible {
+  outline: var(--oi-border-width-l) var(--oi-border-style-solid) var(--oi-border-color-focus);
+  outline-offset: calc(-1 * var(--oi-border-width-l));
+}

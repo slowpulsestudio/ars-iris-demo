@@ -169,7 +169,7 @@ export function IdentityInsightsPage() {
             <h2 className={styles.tableTitle}>Coverage by area</h2>
             <p className={styles.tableHelper}>Modernization breakdown per group</p>
           </header>
-          <DataTable rows={byGroup} columns={COVERAGE_COLUMNS} ariaLabel="Navigation coverage by area" />
+          <DataTable rows={byGroup} columns={COVERAGE_COLUMNS} ariaLabel="Navigation coverage by area" onRowClick={(group) => navigate(group.route)} />
         </section>
 
         {/* Per-area breakdown charts — uniform 3-column grid */}

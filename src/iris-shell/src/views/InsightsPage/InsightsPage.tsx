@@ -209,7 +209,7 @@ export function InsightsPage() {
                 <h2 className={styles.recentTitle}>Recent Users</h2>
                 <p className={styles.recentHelper}>Most recent identity activity</p>
               </header>
-              <DataTable rows={recentRows} columns={RECENT_COLUMNS} ariaLabel="Recent users" />
+              <DataTable rows={recentRows} columns={RECENT_COLUMNS} ariaLabel="Recent users" onRowClick={(user) => navigate(`#/users/${user.id}`)} />
             </section>
           </>
         )}

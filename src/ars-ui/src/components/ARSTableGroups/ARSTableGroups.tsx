@@ -15,6 +15,8 @@ import { ContentScreen } from '../../parts/ContentScreen/ContentScreen.js';
 import styles from './ARSTableGroups.module.css';
 import type { ARSColumnSettings } from '../../parts/TableHeadRow/columnSettings.js';
 import { ExtraCells } from '../../parts/TableHeadRow/ExtraCells.js';
+import { rowLinkProps } from '../../parts/TableHeadRow/rowLink.js';
+import { cx } from '@iris/lib/cx.js';
 
 export interface ARSTableGroupsRow {
   /** Text for the columns added from the table settings menu, by column. */
@@ -103,14 +105,16 @@ export function ARSTableGroups({
           sorting={sorting}
           columnSettings={columnSettings}
         />
-        <TableRows>{rows.map((row) => (
-          <div key={row.id} role="row" className={styles.row}>
+        <TableRows>{rows.map((row) => {
+          const { className: clickable, ...linkProps } = rowLinkProps(row.href);
+          return (
+          <div key={row.id} role="row" className={cx(styles.row, clickable)} {...linkProps}>
             <TableCell inset="s" className={styles.check}>
               <Checkbox checked={selected.has(row.id)} onChange={(on) => toggle(row.id, on)} ariaLabel={`Select ${row.name}`} />
             </TableCell>
             <TableCell gap="s" className={styles.name}>
               <Icon name="UsersThree" size="20px" className={styles.icon} />
-              <Link href={row.href ?? '#'} className={styles.nameLink}>
+              <Link href={row.href ?? '#'} className={styles.nameLink} data-row-link>
                 {row.name}
               </Link>
             </TableCell>
@@ -139,7 +143,7 @@ export function ARSTableGroups({
               <IconButton icon="DotsThree" ariaLabel={`More actions for ${row.name}`} onClick={(e) => onMore?.(row.id, e)} />
             </TableCell>
           </div>
-        ))}</TableRows>
+        ); })}</TableRows>
         <ARSPagination className={styles.pagination} {...pagination} />
       </div>
     </ContentScreen>
