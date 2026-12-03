@@ -39,6 +39,7 @@ const LEAVE_TIP = { on: 'Anyone can leave this group without owner approval', of
 interface Form {
   name: string;
   groupName: string;
+  groupNameEdited: boolean;
   displayName: string;
   description: string;
   scope: string;
@@ -54,6 +55,7 @@ interface Form {
 const EMPTY: Form = {
   name: '',
   groupName: '',
+  groupNameEdited: false,
   displayName: '',
   description: '',
   // Figma's dropdowns show Global and Distribution (2109:10097).
@@ -157,8 +159,19 @@ export function CreateGroupModal({ open, onClose, kind, locationId }: CreateGrou
   const fields: Record<string, ReactNode> = {
     general: ad ? (
       <>
-        <FormInput label="Group name" required value={form.name} onChange={set('name')} />
-        <FormInput label="Group name (Pre-Windows 2000)" required info={INFO} value={form.groupName} onChange={set('groupName')} />
+        <FormInput
+          label="Group name"
+          required
+          value={form.name}
+          onChange={(value) => setForm((f) => ({ ...f, name: value, ...(!f.groupNameEdited && { groupName: value }) }))}
+        />
+        <FormInput
+          label="Group name (Pre-Windows 2000)"
+          required
+          info={INFO}
+          value={form.groupName}
+          onChange={(value) => setForm((f) => ({ ...f, groupName: value, groupNameEdited: true }))}
+        />
         <FormInput
           label="Group description"
           info={INFO}

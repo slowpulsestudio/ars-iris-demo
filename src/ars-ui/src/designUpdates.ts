@@ -99,6 +99,14 @@ export const DESIGN_UPDATES: DesignUpdateEntry[] = [
     prototype: '#/groups',
   },
   {
+    title: 'AD group name inheritance',
+    file: 'groups',
+    figmaNodeId: '2109:10097',
+    note: 'In New AD Group, Group name (Pre-Windows 2000) follows Group name until the field is edited. It then stays independent until a new form is opened, as requested.',
+    recommendation: 'Document how the Pre-Windows 2000 name follows Group name and when editing breaks that link.',
+    prototype: '#/groups?dialog=new-group',
+  },
+  {
     title: 'New Entra Distribution Group form',
     file: 'groups',
     figmaNodeId: '2109:11016',

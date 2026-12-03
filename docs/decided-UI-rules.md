@@ -4,6 +4,11 @@ The UI rules the designer has decided for this prototype: how screens and compon
 
 Each rule has an ID, what it says, where it comes from and where it is built. When the designer decides a new rule, add it here in the same commit as the change.
 
+## Forms
+
+**FORM-1. A new AD group's Pre-Windows 2000 name follows its Group name until edited.** Once the Pre-Windows field is edited, it stays independent for the rest of that form, even if cleared or changed back. Opening a new form restores inheritance.
+- Source: designer, 3 Dec 2026. Built: `views/GroupsPage/CreateGroupModal.tsx`; Figma's form: ARS_WebUI2_Groups 2109:10097.
+
 ## Modals
 
 **MOD-1. A modal with steps is as tall as its tallest step, on every step.** It hugs the full height of the tallest step's content and keeps that height on shorter steps, so the layout doesn't jump between steps and the footer buttons stay in one place, which also helps accessibility.
