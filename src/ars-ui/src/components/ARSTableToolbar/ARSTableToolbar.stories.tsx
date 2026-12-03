@@ -50,7 +50,6 @@ export const Memberships: Story = {
             value={view}
             onChange={setView}
             items={[
-              { value: 'all', label: 'All', icon: 'UsersFour' },
               { value: 'members', label: 'Members', icon: 'Users' },
               { value: 'members-of', label: 'Members Of', icon: 'UserGear' },
             ]}

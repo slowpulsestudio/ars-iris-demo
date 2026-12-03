@@ -103,3 +103,20 @@ export function saveGroupProps(id: string, patch: Partial<GroupProps>): void {
   saved.set(id, { ...(saved.get(id) ?? {}), ...patch });
   listeners.forEach((l) => l());
 }
+
+/** Remove memberships from one view and return an undo for this removal. */
+export function removeGroupMemberships(
+  group: DirectoryObject,
+  view: 'members' | 'members-of',
+  ids: string[],
+): () => void {
+  const field = view === 'members' ? 'removedMembers' : 'leftGroups';
+  const current = getGroupProps(group)[field];
+  const alreadyRemoved = new Set(current);
+  const removed = new Set(ids.filter((id) => !alreadyRemoved.has(id)));
+  saveGroupProps(group.id, { [field]: [...current, ...removed] });
+  return () => {
+    const remaining = getGroupProps(group)[field].filter((id) => !removed.has(id));
+    saveGroupProps(group.id, { [field]: remaining });
+  };
+}

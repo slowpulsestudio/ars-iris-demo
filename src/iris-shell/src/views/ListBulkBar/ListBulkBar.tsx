@@ -7,14 +7,15 @@ export interface ListBulkBarProps {
   pageRows: { id: string; href?: string; objectType?: string; type?: string }[];
   selectedIds: string[];
   onSelectedIdsChange: (ids: string[]) => void;
+  deleteLabel?: 'Delete' | 'Remove';
+  onRemove?: () => void;
 }
 
 /**
  * ListBulkBar — the ARS bulk action bar (ARS_Action_bar 2385:59821) for a list whose rows can be ticked, the
- * same bar as the Managed Units pages. Select page and Ask AI work; Move and Delete have no flow on these
- * lists yet. Copy and Properties are omitted from the action bar.
+ * same bar as the Managed Units pages. Select page and Ask AI work; a list can also provide a Remove action.
  */
-export function ListBulkBar({ rows, pageRows, selectedIds, onSelectedIdsChange }: ListBulkBarProps) {
+export function ListBulkBar({ rows, pageRows, selectedIds, onSelectedIdsChange, deleteLabel, onRemove }: ListBulkBarProps) {
   const { setAiOpen } = useAppShell();
   const selectedRows = rows.filter((row) => selectedIds.includes(row.id));
   const selectedTypes = new Set(selectedRows.map((row) => row.objectType ?? row.type).filter(Boolean));
@@ -26,10 +27,12 @@ export function ListBulkBar({ rows, pageRows, selectedIds, onSelectedIdsChange }
       totalCount={rows.length}
       showTotal
       layout="inline"
+      deleteLabel={deleteLabel}
       hiddenActions={mixedTypes ? ['Copy', 'Properties'] : undefined}
       onAction={(label) => {
         if (label === 'Select page') onSelectedIdsChange(pageRows.map((r) => r.id));
         if (label === 'Ask AI') setAiOpen(true);
+        if (label === 'Remove') onRemove?.();
       }}
       onDismiss={() => onSelectedIdsChange([])}
     />

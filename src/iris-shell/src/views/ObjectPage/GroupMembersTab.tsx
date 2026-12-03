@@ -7,7 +7,7 @@ import { useDirectory } from '../../lib/directoryStore.js';
 import { cx } from '../../lib/cx.js';
 import { setHashParams, useHashParam, useHashSelection } from '../../lib/hashState.js';
 import { OBJECT_TYPE_META, type DirectoryObject } from '../../lib/directoryData.js';
-import { getGroupProps, saveGroupProps, useGroupProps } from '../../lib/groupDetailsStore.js';
+import { getGroupProps, removeGroupMemberships, saveGroupProps, useGroupProps } from '../../lib/groupDetailsStore.js';
 import { groupMemberOf, groupMembers, nearbyObjects } from '../../lib/groupMembers.js';
 import { showToast } from '../../lib/toastStore.js';
 import { ModalOverlay } from '../ModalOverlay/ModalOverlay.js';
@@ -23,19 +23,17 @@ import styles from './GroupMembersTab.module.css';
 
 const MODAL_PAGE_SIZE = 10;
 
-type View = 'all' | 'members' | 'members-of';
+type View = 'members' | 'members-of';
 
 /** The view switch (Segmented control 167:8053). Figma shows Members selected, so the tab opens on it. */
 const VIEWS: SegmentedItem[] = [
-  { value: 'all', label: 'All', icon: 'UsersFour' },
   { value: 'members', label: 'Members', icon: 'Users' },
   { value: 'members-of', label: 'Members Of', icon: 'UserGear' },
 ];
 
-const TABLE_LABEL: Record<View, string> = { all: 'Memberships', members: 'Members', 'members-of': 'Members of' };
+const TABLE_LABEL: Record<View, string> = { members: 'Members', 'members-of': 'Members of' };
 
 const EMPTY_MESSAGE: Record<View, string> = {
-  all: 'This group has no members and is not a member of any group.',
   members: 'This group has no members.',
   'members-of': 'This group is not a member of any group.',
 };
@@ -57,7 +55,7 @@ export interface GroupMembersTabProps {
 }
 
 /**
- * GroupMembersTab — the Memberships tab (ARS_Group_Members_Content, ARS_WebUI2_Groups 167:7662): All, Members
+ * GroupMembersTab — the Memberships tab (ARS_Group_Members_Content, ARS_WebUI2_Groups 167:7662): Members
  * and Members Of, a search, the memberships table with a remove button on each row, paging and the Add Member
  * modal. The directory data has no memberships, so they are picked from the objects near the group.
  */
@@ -67,7 +65,7 @@ export function GroupMembersTab({ group, nodeId }: GroupMembersTabProps) {
   // The view, the ticked rows, the Add Member dialog and its chosen objects live in the address
   // (?tab=memberships&view=members-of&select=a,b&dialog=add-member&pick=c).
   const [viewParam, setViewParam] = useHashParam('view');
-  const view: View = viewParam === 'all' || viewParam === 'members-of' ? viewParam : 'members';
+  const view: View = viewParam === 'members-of' ? 'members-of' : 'members';
   const [query, setQuery] = useState('');
   const [page, setPage] = useState(1);
   const [selectedSet, setSelectedSet] = useHashSelection();
@@ -87,7 +85,7 @@ export function GroupMembersTab({ group, nodeId }: GroupMembersTabProps) {
   const memberIds = useMemo(() => new Set(members.map((o) => o.id)), [members]);
 
   const rows = useMemo(() => {
-    const list = view === 'members' ? members : view === 'members-of' ? memberOf : [...members, ...memberOf];
+    const list = view === 'members' ? members : memberOf;
     const q = query.trim().toLowerCase();
     return list.filter((o) => !q || [o.name, o.description, o.id].some((v) => v.toLowerCase().includes(q))).map(toRow);
   }, [view, members, memberOf, query]);
@@ -134,22 +132,22 @@ export function GroupMembersTab({ group, nodeId }: GroupMembersTabProps) {
     );
   };
 
-  // Figma's remove button on each row (167:8103) doesn't say what it does: it takes the member out of the
-  // group (or the group out of the other group in Members Of), with Undo on the toast.
-  const remove = (row: ARSGroupTableRow) => {
-    setSelected(selected.filter((id) => id !== row.id));
-    if (memberIds.has(row.id)) {
-      saveGroupProps(group.id, { removedMembers: [...getGroupProps(group).removedMembers, row.id] });
-      showToast(`${row.name} removed from ${group.name}.`, {
-        onUndo: () =>
-          saveGroupProps(group.id, { removedMembers: getGroupProps(group).removedMembers.filter((id) => id !== row.id) }),
-      });
+  const remove = (targets: ARSGroupTableRow[]) => {
+    if (targets.length === 0) {
+      showToast('No selected memberships found.');
       return;
     }
-    saveGroupProps(group.id, { leftGroups: [...getGroupProps(group).leftGroups, row.id] });
-    showToast(`${group.name} removed from ${row.name}.`, {
-      onUndo: () => saveGroupProps(group.id, { leftGroups: getGroupProps(group).leftGroups.filter((id) => id !== row.id) }),
-    });
+    const ids = targets.map((row) => row.id);
+    setSelected(selected.filter((id) => !ids.includes(id)));
+    const undo = removeGroupMemberships(group, view, ids);
+    const message = targets.length === 1
+      ? view === 'members'
+        ? `${targets[0].name} removed from ${group.name}.`
+        : `${group.name} removed from ${targets[0].name}.`
+      : view === 'members'
+        ? `${targets.length} members removed from ${group.name}.`
+        : `${group.name} removed from ${targets.length} groups.`;
+    showToast(message, { onUndo: undo });
   };
 
   const switchView = (next: string) => {
@@ -205,7 +203,7 @@ export function GroupMembersTab({ group, nodeId }: GroupMembersTabProps) {
             rows={pageRows}
             selectedIds={selected}
             onSelectedIdsChange={setSelected}
-            onRemove={remove}
+            onRemove={(row) => remove([row])}
             columnSettings={columns.settings}
             sorting={sort.sorting}
           />
@@ -217,6 +215,8 @@ export function GroupMembersTab({ group, nodeId }: GroupMembersTabProps) {
             pageRows={pageRows.map((row) => ({ ...row, objectType: row.objectType }))}
             selectedIds={selected}
             onSelectedIdsChange={setSelected}
+            deleteLabel="Remove"
+            onRemove={() => remove((view === 'members' ? members : memberOf).filter((o) => selectedSet.has(o.id)).map(toRow))}
           />
         </>
       )}
