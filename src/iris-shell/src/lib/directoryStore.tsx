@@ -91,3 +91,15 @@ export function useDirectory(): DirectoryContextValue {
   }
   return ctx;
 }
+
+/** Groups in managed directories, shared by the Groups list and membership pickers. */
+export function useDirectoryGroups(): DirectoryObject[] {
+  const directory = useDirectory();
+  return useMemo(() => {
+    const nodeIds = (nodes: DirectoryNodeView[]): string[] =>
+      nodes.flatMap((node) => [node.id, ...nodeIds(node.children)]);
+    return nodeIds(directory.nodeTree)
+      .filter((id) => directory.getPath(id)[0]?.id === 'managed-directories')
+      .flatMap((id) => directory.getSiblings(id).filter((object) => object.type === 'group'));
+  }, [directory]);
+}

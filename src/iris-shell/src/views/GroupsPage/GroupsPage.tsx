@@ -3,9 +3,9 @@ import { ARSActionBar, ARSGroupActions, ARSTableGroups } from '@ars';
 import { AppShell } from '../AppShell/AppShell.js';
 import { useAppShell } from '../../lib/appShellContext.js';
 import { cx } from '../../lib/cx.js';
-import { useDirectory } from '../../lib/directoryStore.js';
+import { useDirectory, useDirectoryGroups } from '../../lib/directoryStore.js';
 import { setHashParams, useHashParam, useHashSelection } from '../../lib/hashState.js';
-import type { DirectoryNodeView, DirectoryObject } from '../../lib/directoryData.js';
+import type { DirectoryObject } from '../../lib/directoryData.js';
 import { DEPARTMENT_NAMES, ENTRA_TENANTS } from '../../lib/directoryData.js';
 import { inDirectories, useDirectoryFilter } from '../../lib/directoryFilter.js';
 import type { FilterFieldDef } from '../../lib/advancedFilter.js';
@@ -47,10 +47,6 @@ const TAG_PAIRS = [
   ['Legal', 'Compliance'],
 ];
 
-function nodeIds(nodes: DirectoryNodeView[]): string[] {
-  return nodes.flatMap((n) => [n.id, ...nodeIds(n.children)]);
-}
-
 /** What the table settings menu adds on the Groups list: every column is already a filter field, so these are the group's other properties. */
 const GROUP_EXTRA_COLUMNS: ExtraColumn<DirectoryObject>[] = [
   { label: 'Email', value: (g) => getGroupProps(g).email },
@@ -83,13 +79,7 @@ export function GroupsPage() {
   const { setAiOpen, setAiContext } = useAppShell();
 
   // Only groups inside a directory (under Managed Directories); the Access Templates and Managed Units folders aren't directories.
-  const groups = useMemo<DirectoryObject[]>(
-    () =>
-      nodeIds(directory.nodeTree)
-        .filter((id) => directory.getPath(id)[0]?.id === 'managed-directories')
-        .flatMap((id) => directory.getSiblings(id).filter((o) => o.type === 'group')),
-    [directory],
-  );
+  const groups = useDirectoryGroups();
   const tagsFor = useMemo(() => {
     const index = new Map(groups.map((g, i) => [g.id, i]));
     const byId = new Map(groups.map((g) => [g.id, g]));

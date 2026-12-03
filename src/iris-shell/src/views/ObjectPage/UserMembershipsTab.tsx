@@ -4,7 +4,8 @@ import { ARSAddMemberModal, ARSFilterArea, ARSGroupTable, ARSTableToolbar, Empty
 import { Pagination } from '../../components/Pagination/Pagination.js';
 import { cx } from '../../lib/cx.js';
 import { setHashParams, useHashParam, useHashSelection } from '../../lib/hashState.js';
-import { addUserMemberships, removeUserMembership, SAMPLE_GROUPS, useUserMemberships } from '../../lib/userMemberships.js';
+import { addUserMemberships, removeUserMembership, useUserMemberships } from '../../lib/userMemberships.js';
+import { useDirectoryGroups } from '../../lib/directoryStore.js';
 import { showToast } from '../../lib/toastStore.js';
 import { ModalOverlay } from '../ModalOverlay/ModalOverlay.js';
 import { useAdvancedFilter } from '../ListFilters/useAdvancedFilter.js';
@@ -32,6 +33,7 @@ export interface UserMembershipsTabProps {
  */
 export function UserMembershipsTab({ userId, userName }: UserMembershipsTabProps) {
   const groups = useUserMemberships(userId);
+  const directoryGroups = useDirectoryGroups();
   const [query, setQuery] = useState('');
   const [page, setPage] = useState(1);
   // The ticked rows, the Add Member dialog and its chosen groups live in the address
@@ -48,15 +50,14 @@ export function UserMembershipsTab({ userId, userName }: UserMembershipsTabProps
   const rows = useMemo<ARSGroupTableRow[]>(() => {
     const q = query.trim().toLowerCase();
     return groups
-      .filter((g) => !q || [g.name, g.description, g.objectId].some((v) => v.toLowerCase().includes(q)))
+      .filter((g) => !q || [g.name, g.description, g.id].some((v) => v.toLowerCase().includes(q)))
       .map((g) => ({
         id: g.id,
         name: g.name,
         objectType: 'Group',
         description: g.description,
-        objectId: g.objectId,
-        // The sample groups have no pages of their own, so a name opens the Groups list.
-        href: '#/groups',
+        objectId: g.id,
+        href: `#/tree/${g.parentId}/${g.id}`,
         icon: 'UsersThree',
       }));
   }, [groups, query]);
@@ -69,8 +70,8 @@ export function UserMembershipsTab({ userId, userName }: UserMembershipsTabProps
 
   const available = useMemo(() => {
     const have = new Set(groups.map((g) => g.id));
-    return SAMPLE_GROUPS.filter((g) => !have.has(g.id));
-  }, [groups]);
+    return directoryGroups.filter((g) => !have.has(g.id)).map((g) => ({ ...g, objectId: g.id }));
+  }, [directoryGroups, groups]);
   // The modal's filter is the ARS filter area (Figma Modal 4145:59111).
   const af = useAdvancedFilter(available, NAMED_OBJECT_FIELDS, 'bar', { renderPill: renderArsFilterTag, inlinePills: true });
   const candidates = useMemo(() => {
@@ -176,7 +177,7 @@ export function UserMembershipsTab({ userId, userName }: UserMembershipsTabProps
           }))}
           selectedIds={addSelected}
           onSelectedIdsChange={(ids) => setPickParam(ids.length ? ids.join(',') : null)}
-          selectedItems={addSelected.map((id) => ({ id, label: SAMPLE_GROUPS.find((g) => g.id === id)?.name ?? id }))}
+          selectedItems={addSelected.map((id) => ({ id, label: directoryGroups.find((g) => g.id === id)?.name ?? id }))}
           search={addQuery}
           onSearchChange={(value) => {
             setAddQuery(value);
