@@ -31,6 +31,8 @@ export interface ARSAddMemberModalProps {
   selectedItems: ARSSelectedObjectsBlockItem[];
   search?: string;
   onSearchChange?: (value: string) => void;
+  /** The search's placeholder; defaults to Figma's "Search by name, email, object ID etc." (215:7485). */
+  searchPlaceholder?: string;
   /** The filter button beside the search. */
   onFilter?: MouseEventHandler<HTMLElement>;
   /** How many conditions are applied; shown as a badge on the filter button. */
@@ -60,6 +62,7 @@ export function ARSAddMemberModal({
   selectedItems,
   search,
   onSearchChange,
+  searchPlaceholder,
   onFilter,
   filterCount,
   filters,
@@ -91,7 +94,14 @@ export function ARSAddMemberModal({
         </>
       }
     >
-      <ARSTableToolbar variant="4" search={search} onSearchChange={onSearchChange} onFilter={onFilter} filterCount={filterCount} />
+      <ARSTableToolbar
+        variant="4"
+        search={search}
+        onSearchChange={onSearchChange}
+        searchPlaceholder={searchPlaceholder}
+        onFilter={onFilter}
+        filterCount={filterCount}
+      />
       {filters}
       {empty ?? (
         <>

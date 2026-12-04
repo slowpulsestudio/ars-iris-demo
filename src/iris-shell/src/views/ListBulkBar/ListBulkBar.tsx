@@ -28,7 +28,7 @@ export function ListBulkBar({ rows, pageRows, selectedIds, onSelectedIdsChange, 
       showTotal
       layout="inline"
       deleteLabel={deleteLabel}
-      hiddenActions={mixedTypes ? ['Copy', 'Properties'] : undefined}
+      hiddenActions={mixedTypes ? ['Copy'] : undefined}
       onAction={(label) => {
         if (label === 'Select page') onSelectedIdsChange(pageRows.map((r) => r.id));
         if (label === 'Ask AI') setAiOpen(true);

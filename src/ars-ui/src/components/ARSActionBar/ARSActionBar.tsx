@@ -7,15 +7,14 @@ export type ARSActionBarVariant = 'Default' | '2' | 'Variant3';
 const SELECT_PAGE: ActionItem = { icon: 'SelectionAll', label: 'Select page' };
 const MOVE: ActionItem = { icon: <FolderArrowRightIcon />, label: 'Move' };
 const COPY: ActionItem = { icon: 'Copy', label: 'Copy' };
-const PROPERTIES: ActionItem = { icon: 'UserList', label: 'Properties' };
 const ASK_AI: ActionItem = { icon: 'Sparkle', label: 'Ask AI', tone: 'brand', beam: true };
 const MORE: ActionItem = { icon: 'DotsThree', label: 'More actions', iconOnly: true };
 const DELETE: ActionItem = { icon: 'Trash', label: 'Delete', tone: 'danger' };
 
 const GROUPS: Record<ARSActionBarVariant, ActionItem[][]> = {
-  Default: [[SELECT_PAGE, COPY, MOVE, PROPERTIES, ASK_AI], [DELETE]],
-  '2': [[SELECT_PAGE, { icon: 'Password', label: 'Reset password' }, MOVE, PROPERTIES, MORE], [DELETE]],
-  Variant3: [[SELECT_PAGE, MOVE, PROPERTIES, ASK_AI, MORE], [DELETE]],
+  Default: [[SELECT_PAGE, COPY, MOVE, ASK_AI], [DELETE]],
+  '2': [[SELECT_PAGE, { icon: 'Password', label: 'Reset password' }, MOVE, MORE], [DELETE]],
+  Variant3: [[SELECT_PAGE, MOVE, ASK_AI, MORE], [DELETE]],
 };
 
 export interface ARSActionBarProps {

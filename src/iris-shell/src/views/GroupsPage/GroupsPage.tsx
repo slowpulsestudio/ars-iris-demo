@@ -254,7 +254,7 @@ export function GroupsPage() {
         hiddenActions={[
           ...(selectedGroups.some(isEntra) ? ['Move'] : []),
           'Reset password',
-          ...(mixedSelectedTypes ? ['Copy', 'Properties'] : []),
+          ...(mixedSelectedTypes ? ['Copy'] : []),
         ].filter((action, index, actions) => actions.indexOf(action) === index)}
         open={selected.size > 0}
         selectedCount={selected.size}

@@ -37,7 +37,7 @@ export const Four: Story = { name: '4', args: { variant: '4' } };
  * search, which fills the row, no filter button, and a primary "Add members" (Figma writes "Add member").
  */
 export const Memberships: Story = {
-  args: { variant: 'Basic', hideFilter: true, actionLabel: 'Add members', searchPlaceholder: 'Search all members of ...' },
+  args: { variant: 'Basic', hideFilter: true, actionLabel: 'Add members', searchPlaceholder: 'Search members....' },
   render: function Render(args) {
     const [view, setView] = useState('members');
     return (

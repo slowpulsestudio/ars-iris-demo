@@ -49,6 +49,9 @@ Each rule has an ID, what it says, where it comes from and where it is built. Wh
 **LST-6. The directory panel starts closed for David and Werner, open for Lisa.** Each persona remembers its own choice.
 - Source: designer.
 
+**LST-7. No action bar shows Properties.** Every action bar leaves Properties out, whatever is selected: one row or several, one object type or mixed. Copy is hidden only when the selection mixes object types. Figma draws Properties in every ARS_Action_bar variant (ARS - Primary 2385:59821).
+- Source: designer, 3 Dec 2026. Built: kit `ARSActionBar` (no variant has Properties); `views/ListBulkBar/`, `views/GroupsPage/`, `views/TreeView/TreeListPage.tsx` and `views/ManagedUnitsPage/` (Copy for mixed types).
+
 ## Counts and tabs
 
 **CNT-1. One count for a thing, wherever it shows.** A user's Group memberships and Assigned roles tile, the tab label ("Memberships (2)") and the list under the tab show the same number. The tile is a button that opens the tab.

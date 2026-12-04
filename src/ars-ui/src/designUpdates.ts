@@ -209,6 +209,22 @@ export const DESIGN_UPDATES: DesignUpdateEntry[] = [
     prototype: '#/users?select=liam-bennett',
   },
   {
+    title: 'Action bar: no Properties',
+    file: 'primary',
+    figmaNodeId: '2385:59821',
+    note: 'Figma draws Properties in every ARS_Action_bar variant (Default, 2 and Variant3). At the designer\'s request no action bar shows it, whatever is selected. Copy is hidden only when the selection mixes object types.',
+    recommendation: 'Take Properties out of the ARS_Action_bar variants.',
+    prototype: '#/users?select=isabella-clark,liam-bennett',
+  },
+  {
+    title: 'Add members modal: member search wording',
+    file: 'groups',
+    figmaNodeId: '215:7485',
+    note: 'Figma\'s Add Member modal searches with "Search by name, email, object ID etc.". At the designer\'s request a group\'s Add members modal reads "Search members....", the Memberships search wording (167:7972). A user\'s Add groups modal and the manager and owner pickers keep Figma\'s text.',
+    recommendation: 'Use "Search members...." in the modal when it adds members to a group.',
+    prototype: '#/tree/o1d-builtin/o1d-builtin-o23?tab=memberships&dialog=add-member',
+  },
+  {
     title: 'One floating layer at a time',
     file: 'primary',
     figmaNodeId: '2385:59821',
@@ -244,8 +260,8 @@ export const DESIGN_UPDATES: DesignUpdateEntry[] = [
     title: 'Bulk action bar wherever rows can be ticked',
     file: 'primary',
     figmaNodeId: '2385:59821',
-    note: 'Figma draws the bar on the Users and Tree view lists and a managed unit\'s members. At the designer\'s request the same bar shows on the Groups and Managed Units lists, the Memberships and Roles tabs and Favourites. On a managed unit\'s members, Copy and Properties are hidden for mixed user and group selections. Select page and Ask AI work everywhere, and on the Groups list Move and More actions work too; Move and Delete do nothing where there is no flow for them. On a group\'s Memberships tab Remove removes the selected memberships with Undo.',
-    recommendation: 'Draw the bar on these screens and decide which actions each needs (for example Remove on Memberships).',
+    note: 'Figma draws the bar on the Users and Tree view lists and a managed unit\'s members. At the designer\'s request the same bar shows on the Groups and Managed Units lists, the Memberships and Roles tabs and Favourites. Properties is omitted from every action bar, and Copy is hidden for mixed object types. Select page and Ask AI work everywhere, and on the Groups list Move and More actions work too; Move and Delete do nothing where there is no flow for them. On a group\'s Memberships tab Remove removes the selected memberships with Undo.',
+    recommendation: 'Draw the bar on these screens without Properties and decide which other actions each needs (for example Remove on Memberships).',
     prototype: '#/tree/o1d-builtin/o1d-builtin-o1?tab=memberships&select=o1d-test-ou-o2261,o1d-test-ou-o2266',
   },
   {

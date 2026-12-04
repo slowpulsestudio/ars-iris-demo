@@ -34,6 +34,8 @@ export interface ARSManagedUnitMembersProps {
   location: string;
   search?: string;
   onSearchChange?: (value: string) => void;
+  /** The search's placeholder; defaults to Figma's "Search all members of ..." (7074:5172). */
+  searchPlaceholder?: string;
   /** The filter button beside the search. */
   onFilter?: MouseEventHandler<HTMLElement>;
   /** How many conditions are applied; shown as a badge on the filter button. */
@@ -70,6 +72,7 @@ export function ARSManagedUnitMembers({
   location,
   search,
   onSearchChange,
+  searchPlaceholder = 'Search all members of ...',
   onFilter,
   filterCount,
   filterPressed,
@@ -114,7 +117,7 @@ export function ARSManagedUnitMembers({
         onFilter={onFilter}
         filterCount={filterCount}
         filterPressed={filterPressed}
-        searchPlaceholder="Search all members of ..."
+        searchPlaceholder={searchPlaceholder}
       />
       {empty ?? (
         <>

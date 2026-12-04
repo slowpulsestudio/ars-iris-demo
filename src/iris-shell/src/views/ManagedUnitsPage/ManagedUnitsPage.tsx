@@ -13,6 +13,7 @@ import { fieldColumns, useColumnSettings } from '../ListFilters/useColumnSetting
 import { useColumnSort, type SortColumn } from '../ListFilters/useColumnSort.js';
 import { rowFields, type FilterFieldDef } from '../../lib/advancedFilter.js';
 import { NoDirectoriesSelected } from '../NoDirectoriesSelected/NoDirectoriesSelected.js';
+import { MEMBERSHIPS_SEARCH } from '../ObjectPage/membershipsTab.js';
 import { Button } from '../../components/Button/Button.js';
 import screen from '../ARSScreen/ARSScreen.module.css';
 import styles from '../UserDetailPage/UserDetailPage.module.css';
@@ -195,6 +196,8 @@ export function ManagedUnitMembersPage({ unitId }: ManagedUnitMembersPageProps) 
           setQuery(value);
           setPage(1);
         }}
+        // The Memberships wording (ARS_WebUI2_Groups 167:7972); Figma's 7074:5172 wasn't updated.
+        searchPlaceholder={MEMBERSHIPS_SEARCH}
         onFilter={mf.onFilter}
         filterCount={mf.filterCount}
         filterPressed={mf.filterPressed}
@@ -225,7 +228,7 @@ export function ManagedUnitMembersPage({ unitId }: ManagedUnitMembersPageProps) 
         totalCount={rows.length}
         showTotal
         layout="inline"
-        hiddenActions={mixedSelectedTypes ? ['Copy', 'Properties'] : undefined}
+        hiddenActions={mixedSelectedTypes ? ['Copy'] : undefined}
         onAction={(label) => {
           if (label === 'Select page') setSelected(new Set(sort.sorted.slice((safePage - 1) * pageSize, safePage * pageSize).map((m) => m.id)));
         }}

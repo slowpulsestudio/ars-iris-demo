@@ -420,7 +420,7 @@ export function TreeListPage({ nodeId, inFavorites = false }: TreeListPageProps)
         showDelete={selectedObjects.length !== 1}
         hiddenActions={[
           ...(inEntra ? ['Move'] : []),
-          ...(mixedSelectedTypes ? ['Copy', 'Properties'] : []),
+          ...(mixedSelectedTypes ? ['Copy'] : []),
         ].filter((action, index, actions) => actions.indexOf(action) === index)}
         open={selected.size > 0}
         selectedCount={selected.size}

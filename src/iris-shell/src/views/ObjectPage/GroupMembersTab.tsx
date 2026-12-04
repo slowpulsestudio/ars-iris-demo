@@ -223,6 +223,7 @@ export function GroupMembersTab({ group, nodeId }: GroupMembersTabProps) {
       <ModalOverlay open={addOpen} onClose={closeAdd} label="Add members">
         <ARSAddMemberModal
           title="Add members"
+          searchPlaceholder={MEMBERSHIPS_SEARCH}
           found={candidates.length}
           rows={candidates.slice((addSafePage - 1) * MODAL_PAGE_SIZE, addSafePage * MODAL_PAGE_SIZE).map((o) => ({
             id: o.id,
