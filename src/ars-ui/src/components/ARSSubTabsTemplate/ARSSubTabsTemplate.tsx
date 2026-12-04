@@ -48,7 +48,8 @@ export function ARSSubTabsTemplate({ onAddMember, onSearchChange, children, clas
             <div className={styles.lhs}>
               <SubTabs tabs={MEMBER_TABS} defaultValue="Active Tab" ariaLabel="Members" />
               <span className={styles.divider} aria-hidden="true" />
-              <SearchInput placeholder="Search all members of ..." onChange={onSearchChange} className={styles.search} />
+              {/* The Memberships wording (ARS_WebUI2_Groups 167:7972); Figma's 4503:19313 wasn't updated. */}
+              <SearchInput placeholder="Search members...." onChange={onSearchChange} className={styles.search} />
             </div>
             <Button iconLead="Plus" onClick={onAddMember}>
               Add members
