@@ -42,3 +42,20 @@ Other projects on this machine run on the same local address (localhost:5173), s
 - Never edit anything in `Injest/`, and never build, run, or import code from it — it isn't on GitHub, so the published site would break.
 - Only look in it when the Designer asks you to.
 - It's gitignored — never commit it.
+
+## Tables for Confluence
+
+When the Designer asks for a table to paste into Confluence (a review list, a post-update list), give it as one code block containing a valid markdown table:
+
+- A header row, then the `|---|---|---|` line, then one row per line. No blank lines between rows.
+- Links are `[text](url)` with the full production address, `https://ars-iris-demo.vercel.app/#/admin-user/...`, so they work for any reader.
+- Check the latest Vercel deploy succeeded before giving production links.
+- Put the table in the chat reply, never in a question form.
+
+Example:
+
+```
+| # | Update | Review in prototype |
+|---|---|---|
+| 1 | Properties removed from every action bar | [Users, one row ticked](https://ars-iris-demo.vercel.app/#/admin-user/users?select=isabella-clark) |
+```
