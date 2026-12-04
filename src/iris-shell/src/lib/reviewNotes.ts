@@ -47,7 +47,7 @@ const LOCAL_KEY = 'ars.reviewTasks';
 const TASK = /^- \[( |x)\] (.*)$/;
 
 /** The persona a flow's prototype links sign in as, unless its "Persona:" line says otherwise. */
-const DEFAULT_REVIEW_PERSONA = 'admin-user';
+export const DEFAULT_REVIEW_PERSONA = 'admin-user';
 
 /** Turns the markdown into flows (## headings), groups (### headings) and tasks. */
 export function parseReviewNotes(markdown: string): ReviewFlow[] {

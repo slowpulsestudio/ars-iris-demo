@@ -16,14 +16,15 @@ import {
 import { useFixedTheme } from '../../lib/useTheme.js';
 import styles from './ReviewTasksPage.module.css';
 
-/** `persona` makes in-app links (`#/users`) open as that persona: `#/admin-user/users`. */
-function Inline({ markdown, persona }: { markdown: string; persona: string }) {
+/** `persona` makes in-app links (`#/users`) open as that persona: `#/admin-user/users`. Other relative links show as plain text. */
+export function Inline({ markdown, persona }: { markdown: string; persona: string }) {
   return (
     <>
       {parseInline(markdown).map((part, i) => {
         if (part.kind === 'bold') return <strong key={i}>{part.text}</strong>;
         if (part.kind === 'code') return <code key={i} className={styles.code}>{part.text}</code>;
         if (part.kind === 'link') {
+          if (!part.href.startsWith('#/') && !part.href.startsWith('http')) return <span key={i}>{part.text}</span>;
           const href = part.href.startsWith('#/') ? personaHash(persona, part.href) : part.href;
           return (
             <Link key={i} href={href} target="_blank" rel="noopener noreferrer">

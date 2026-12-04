@@ -33,6 +33,7 @@ import { ComponentsReviewPage } from './views/ComponentsReviewPage/ComponentsRev
 import { DesignUpdatesPage } from './views/DesignUpdatesPage/DesignUpdatesPage.js';
 import { ReviewHubPage } from './views/ReviewHubPage/ReviewHubPage.js';
 import { ReviewTasksPage } from './views/ReviewTasksPage/ReviewTasksPage.js';
+import { BusinessRulesPage } from './views/BusinessRulesPage/BusinessRulesPage.js';
 import { ARSDirectoryPanel } from './views/ARSDirectoryPanel/ARSDirectoryPanel.js';
 
 function renderRoute(route: Route) {
@@ -125,6 +126,7 @@ function RoutedPage() {
   if (route.name === 'componentsReviewMissing') return <ComponentsReviewPage />;
   if (route.name === 'componentsReviewTasks') return <ReviewTasksPage />;
   if (route.name === 'componentsReviewTidyUp') return <ReviewTasksPage source="tidy-up" />;
+  if (route.name === 'componentsReviewRules') return <BusinessRulesPage />;
   if (route.name === 'componentsReviewRecommendations') return <DesignUpdatesPage />;
   return persona ? renderRoute(route) : <WelcomePage />;
 }

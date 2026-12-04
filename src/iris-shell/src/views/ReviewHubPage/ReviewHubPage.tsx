@@ -1,9 +1,12 @@
 import { DESIGN_UPDATES, MISSING_FROM_FIGMA } from '@ars';
 import { Button } from '../../components/Button/Button.js';
 import { Icon } from '../../components/Icon/Icon.js';
+import { countRules } from '../../lib/businessRules.js';
 import { navigate } from '../../lib/router.js';
 import { ChoiceCard, ChoicePage } from '../ChoicePage/ChoicePage.js';
 import styles from './ReviewHubPage.module.css';
+
+const RULE_COUNT = countRules();
 
 /** ReviewHubPage — opened from the welcome page: the design review pages, like the Storybooks page. */
 export function ReviewHubPage() {
@@ -48,6 +51,14 @@ export function ReviewHubPage() {
         description="Spelling, quote style and places where the Figma files disagree, for you to fix in Figma. Ticking an item updates docs/figma-tidy-up.md."
         cta="Open the list"
         onClick={() => navigate('#/components-to-review/tidy-up')}
+      />
+      <ChoiceCard
+        visual={<Icon name="Scales" size="32px" className={styles.visual} />}
+        title="Business rules"
+        subtitle={`${RULE_COUNT} decided`}
+        description="The business rules and UI rules decided for this prototype, each with a link to the page that shows it."
+        cta="Open the list"
+        onClick={() => navigate('#/components-to-review/rules')}
       />
     </ChoicePage>
   );
