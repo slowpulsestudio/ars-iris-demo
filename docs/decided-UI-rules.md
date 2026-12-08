@@ -11,6 +11,11 @@ Each rule has an ID, what it says, where it comes from, where it is built and an
 - Source: designer. Built: `lib/navigationBreadcrumb.ts`, `lib/router.ts`, `views/AppShell/AppShell.tsx`; Figma's breadcrumb: ARS_WebUI2_Groups 167:6106.
 - Example: [Isabella Clark, Memberships (breadcrumb follows the route taken)](#/users/isabella-clark?tab=memberships), [Compliance members](#/management-units/compliance)
 
+**NAV-2. Customization is only visible to the Infrastructure Admin.**
+- Detail: Other personas do not see Customization in the navigation and cannot open its pages directly in the prototype.
+- Source: designer. Built: `lib/personas/`, `lib/verticals.ts`, `views/Customization/CustomizationPage.tsx`.
+- Example: [Customization as Infrastructure Admin](#/admin-user/customization)
+
 ## Forms
 
 **FORM-1. A new AD group's Pre-Windows 2000 name follows its Group name until edited.**

@@ -30,6 +30,7 @@ pnpm preview    # serve the production build
 - Ask AI panel with streamed replies, attach current selection, and per-vertical chat history.
 - Command palette on ⌘K for search, navigation, and actions.
 - Advanced filter bar with chip-based filters on the Users page.
+- Customization prototype for the administrator persona at `#/admin-user/customization`: object entry editing and branding drafts use browser-local mock data. Publishing does not change a real site. Forms and objects follows the Figma MVP variant (flat object list); Navigation, Commands, and Search and filtering have no designs and are not built.
 - App-wide keyboard shortcuts with full focus management.
 - 13 themes with dark as the default, persisted across reloads.
 

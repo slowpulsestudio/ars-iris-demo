@@ -33,6 +33,9 @@ export type Route =
   | { name: 'managedUnitMembers'; params: { id: string } }
   | { name: 'insights'; params: Record<string, never> }
   | { name: 'services'; params: Record<string, never> }
+  | { name: 'customization'; params: Record<string, never> }
+  | { name: 'customizationSettings'; params: Record<string, never> }
+  | { name: 'customizationObject'; params: { id: string } }
   | { name: 'identityHome'; params: Record<string, never> }
   | { name: 'identityInsights'; params: Record<string, never> }
   | { name: 'identitySettings'; params: Record<string, never> }
@@ -77,6 +80,9 @@ const ROUTES: RouteDef[] = [
   { name: 'managedUnitMembers', pattern: /^#\/management-units\/([^/]+)$/, keys: ['id'] },
   { name: 'insights', pattern: /^#\/insights$/, keys: [] },
   { name: 'services', pattern: /^#\/services$/, keys: [] },
+  { name: 'customization', pattern: /^#\/customization$/, keys: [] },
+  { name: 'customizationSettings', pattern: /^#\/customization\/settings$/, keys: [] },
+  { name: 'customizationObject', pattern: /^#\/customization\/objects\/([^/]+)$/, keys: ['id'] },
   { name: 'identityInsights', pattern: /^#\/identity\/insights$/, keys: [] },
   { name: 'identitySettings', pattern: /^#\/identity\/settings$/, keys: [] },
   { name: 'identityHelp', pattern: /^#\/identity\/help$/, keys: [] },

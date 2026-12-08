@@ -35,6 +35,7 @@ import { ReviewHubPage } from './views/ReviewHubPage/ReviewHubPage.js';
 import { ReviewTasksPage } from './views/ReviewTasksPage/ReviewTasksPage.js';
 import { BusinessRulesPage } from './views/BusinessRulesPage/BusinessRulesPage.js';
 import { ARSDirectoryPanel } from './views/ARSDirectoryPanel/ARSDirectoryPanel.js';
+import { CustomizationPage } from './views/Customization/CustomizationPage.js';
 
 function renderRoute(route: Route) {
   switch (route.name) {
@@ -75,6 +76,10 @@ function renderRoute(route: Route) {
       return <InsightsPage />;
     case 'services':
       return <ServicesPage />;
+    case 'customization':
+    case 'customizationSettings':
+    case 'customizationObject':
+      return <CustomizationPage route={route} />;
     case 'identityHome':
       return <IdentityManagerPage />;
     case 'identityInsights':

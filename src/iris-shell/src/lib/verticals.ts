@@ -100,20 +100,33 @@ const ACTIVE_ROLES_DIRECTORY_PANEL: VerticalSecondarySidebar = {
  * (src/lib/personas/*.json), so each persona sees its own menu.
  */
 function activeRolesVerticalFor(nav: PersonaNavigation): Vertical {
+  const canCustomize = nav.mainNav.some((item) => item.value === 'customization' && !item.disabled);
   return {
     id: 'active-roles',
     label: 'Active Roles',
     productIcon: 'active-roles',
     defaultRoute: nav.defaultRoute,
     aiTitle: 'Active Roles AI',
-    mainNav: nav.mainNav,
+    mainNav: canCustomize ? nav.mainNav.filter((item) => item.value !== 'customization') : nav.mainNav,
+    navGroups: canCustomize ? [{
+      id: 'customization',
+      label: 'Customization',
+      icon: 'Wrench',
+      items: [
+        { value: 'forms', label: 'Forms and objects', icon: 'FileText', route: '#/customization' },
+        { value: 'branding', label: 'Branding and appearance', icon: 'PaintBrush', route: '#/customization/settings' },
+      ],
+    }] : undefined,
     otherNav: nav.otherNav,
     secondarySidebar: nav.showDirectoryPanel ? ACTIVE_ROLES_DIRECTORY_PANEL : undefined,
   };
 }
 
-/** Active Roles before anyone is picked (uses the default persona's navigation). */
-export const ACTIVE_ROLES_VERTICAL: Vertical = activeRolesVerticalFor(DEFAULT_PERSONA.navigation);
+/** Active Roles before anyone is picked, without persona-restricted navigation. */
+export const ACTIVE_ROLES_VERTICAL: Vertical = activeRolesVerticalFor({
+  ...DEFAULT_PERSONA.navigation,
+  mainNav: DEFAULT_PERSONA.navigation.mainNav.filter((item) => item.value !== 'customization'),
+});
 
 export const SERVICES_VERTICAL: Vertical = {
   id: 'services',
