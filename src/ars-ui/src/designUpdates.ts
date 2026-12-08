@@ -260,7 +260,7 @@ export const DESIGN_UPDATES: DesignUpdateEntry[] = [
     title: 'Bulk action bar wherever rows can be ticked',
     file: 'primary',
     figmaNodeId: '2385:59821',
-    note: 'Figma draws the bar on the Users and Tree view lists and a managed unit\'s members. At the designer\'s request the same bar shows on the Groups and Managed Units lists, the Memberships and Roles tabs and Favourites. Properties is omitted from every action bar, and Copy is hidden for mixed object types. Select page and Ask AI work everywhere, and on the Groups list Move and More actions work too; Move and Delete do nothing where there is no flow for them. On a group\'s Memberships tab Remove removes the selected memberships with Undo.',
+    note: 'Figma draws the bar on the Users and Tree view lists and a managed unit\'s members. At the designer\'s request the same bar shows on the Groups and Managed Units lists, the Memberships and Roles tabs and Favourites. Properties is omitted from every action bar, and Copy is hidden when more than one row is selected. Select page and Ask AI work everywhere, and on the Groups list Move and More actions work too; Move and Delete do nothing where there is no flow for them. On a group\'s Memberships tab Remove removes the selected memberships with Undo.',
     recommendation: 'Draw the bar on these screens without Properties and decide which other actions each needs (for example Remove on Memberships).',
     prototype: '#/tree/o1d-builtin/o1d-builtin-o1?tab=memberships&select=o1d-test-ou-o2261,o1d-test-ou-o2266',
   },

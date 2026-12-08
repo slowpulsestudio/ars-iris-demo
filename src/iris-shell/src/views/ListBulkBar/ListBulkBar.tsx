@@ -17,9 +17,6 @@ export interface ListBulkBarProps {
  */
 export function ListBulkBar({ rows, pageRows, selectedIds, onSelectedIdsChange, deleteLabel, onRemove }: ListBulkBarProps) {
   const { setAiOpen } = useAppShell();
-  const selectedRows = rows.filter((row) => selectedIds.includes(row.id));
-  const selectedTypes = new Set(selectedRows.map((row) => row.objectType ?? row.type).filter(Boolean));
-  const mixedTypes = selectedTypes.size > 1;
   return (
     <ARSActionBar
       open={selectedIds.length > 0}
@@ -28,7 +25,6 @@ export function ListBulkBar({ rows, pageRows, selectedIds, onSelectedIdsChange, 
       showTotal
       layout="inline"
       deleteLabel={deleteLabel}
-      hiddenActions={mixedTypes ? ['Copy'] : undefined}
       onAction={(label) => {
         if (label === 'Select page') onSelectedIdsChange(pageRows.map((r) => r.id));
         if (label === 'Ask AI') setAiOpen(true);

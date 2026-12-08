@@ -160,7 +160,6 @@ export function GroupsPage() {
 
   // The bulk action bar, wired as on the Users list.
   const selectedGroups = groups.filter((g) => selected.has(g.id));
-  const mixedSelectedTypes = new Set(selectedGroups.map((g) => describe(g).groupType)).size > 1;
   const onBarAction = (label: string, e: MouseEvent<HTMLButtonElement>) => {
     const only = selectedGroups.length === 1 ? selectedGroups[0] : null;
     if (label === 'Select page') setSelected(new Set(pageRows.map((g) => g.id)));
@@ -251,11 +250,7 @@ export function GroupsPage() {
         variant={selectedGroups.length === 1 ? '2' : 'Default'}
         showDelete={selectedGroups.length !== 1}
         // Groups have no password; Entra groups have no Move (requirements board 531:1408).
-        hiddenActions={[
-          ...(selectedGroups.some(isEntra) ? ['Move'] : []),
-          'Reset password',
-          ...(mixedSelectedTypes ? ['Copy'] : []),
-        ].filter((action, index, actions) => actions.indexOf(action) === index)}
+        hiddenActions={[...(selectedGroups.some(isEntra) ? ['Move'] : []), 'Reset password']}
         open={selected.size > 0}
         selectedCount={selected.size}
         totalCount={inScope.length}

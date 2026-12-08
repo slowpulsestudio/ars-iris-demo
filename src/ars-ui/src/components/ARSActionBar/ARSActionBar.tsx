@@ -35,7 +35,7 @@ export interface ARSActionBarProps {
   showDelete?: boolean;
   /** Label for the destructive action. */
   deleteLabel?: 'Delete' | 'Remove';
-  /** Labels of actions to leave out, e.g. Move when an Entra user is selected (Entra users can't be moved). */
+  /** Labels of actions to leave out (Copy is always left out when several are selected), e.g. Move when an Entra user is selected (Entra users can't be moved). */
   hiddenActions?: string[];
   /** Where the bar sits; Figma: 21px above the page bottom, centred in the content area. */
   layout?: 'floating' | 'inline';
@@ -68,7 +68,7 @@ export function ARSActionBar({
   const groups = GROUPS[variant]
     .filter((group) => showDelete || group[0] !== DELETE)
     .map((group) => group.map((item) => item === DELETE ? { ...item, label: deleteLabel } : item))
-    .map((group) => group.filter((item) => !hiddenActions?.includes(item.label)))
+    .map((group) => group.filter((item) => !hiddenActions?.includes(item.label) && !(item === COPY && selectedCount > 1)))
     .filter((group) => group.length > 0)
     .map((group) =>
       group.map((item) => ({ ...item, onClick: (e: MouseEvent<HTMLButtonElement>) => onAction?.(item.label, e) })),

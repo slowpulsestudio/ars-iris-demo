@@ -236,7 +236,6 @@ export function TreeListPage({ nodeId, inFavorites = false }: TreeListPageProps)
   };
 
   const selectedObjects = pool.filter((o) => selected.has(o.id));
-  const mixedSelectedTypes = new Set(selectedObjects.map((o) => o.type)).size > 1;
   const onBarAction = (label: string, e: MouseEvent<HTMLButtonElement>) => {
     const only = selectedObjects.length === 1 ? selectedObjects[0] : null;
     if (label === 'Select page') setSelected(new Set(pageRows.map((o) => o.id)));
@@ -418,10 +417,7 @@ export function TreeListPage({ nodeId, inFavorites = false }: TreeListPageProps)
       <ARSActionBar
         variant={selectedObjects.length === 1 ? '2' : 'Default'}
         showDelete={selectedObjects.length !== 1}
-        hiddenActions={[
-          ...(inEntra ? ['Move'] : []),
-          ...(mixedSelectedTypes ? ['Copy'] : []),
-        ].filter((action, index, actions) => actions.indexOf(action) === index)}
+        hiddenActions={inEntra ? ['Move'] : undefined}
         open={selected.size > 0}
         selectedCount={selected.size}
         totalCount={allRows.length}

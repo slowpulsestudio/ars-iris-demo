@@ -64,10 +64,10 @@ Each rule has an ID, what it says, where it comes from, where it is built and an
 - Source: designer.
 - Example: [Users, as David](#/users)
 
-**LST-7. No action bar shows Properties.** Copy hides only for mixed object types.
-- Detail: Every action bar leaves Properties out, whatever is selected: one row or several, one object type or mixed. Copy is hidden only when the selection mixes object types. Figma draws Properties in every ARS_Action_bar variant (ARS - Primary 2385:59821).
-- Source: designer, 3 Dec 2026. Built: kit `ARSActionBar` (no variant has Properties); `views/ListBulkBar/`, `views/GroupsPage/`, `views/TreeView/TreeListPage.tsx` and `views/ManagedUnitsPage/` (Copy for mixed types).
-- Example: [Users, one row ticked](#/users?select=isabella-clark), [two rows ticked](#/users?select=isabella-clark,liam-bennett), [mixed users and groups](#/management-units/compliance?select=compliance-m0,compliance-m2)
+**LST-7. No action bar shows Properties, and Copy shows only for a single object.**
+- Detail: Every action bar leaves Properties out, whatever is selected: one row or several, one object type or mixed. Copy applies to one object, so it is hidden whenever more than one row is selected. Figma draws Properties in every ARS_Action_bar variant (ARS - Primary 2385:59821).
+- Source: designer, 3 Dec 2026. Built: kit `ARSActionBar` (no variant has Properties; Copy is left out when `selectedCount > 1`).
+- Example: [Users, one row ticked](#/users?select=isabella-clark), [two rows ticked](#/users?select=isabella-clark,liam-bennett), [mixed users and groups, no Copy](#/management-units/compliance?select=compliance-m0,compliance-m2)
 
 ## Counts and tabs
 
