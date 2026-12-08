@@ -6,6 +6,7 @@ import { Tooltip } from '../../components/Tooltip/Tooltip.js';
 import type { StepperStepItem } from '../../components/Stepper/Stepper.js';
 import { addObject, ENTRA_TENANTS, OBJECT_TYPE_META, type DirectoryObject } from '../../lib/directoryData.js';
 import { useDirectory } from '../../lib/directoryStore.js';
+import { useGroupHref } from '../../lib/groupLinks.js';
 import { GROUP_SCOPES, GROUP_TYPES, saveGroupProps } from '../../lib/groupDetailsStore.js';
 import { showToast } from '../../lib/toastStore.js';
 import { useStepFlow } from '../../lib/useStepFlow.js';
@@ -88,6 +89,7 @@ export interface CreateGroupModalProps {
  */
 export function CreateGroupModal({ open, onClose, kind, locationId }: CreateGroupModalProps) {
   const { getPath } = useDirectory();
+  const groupHrefFor = useGroupHref();
   const ad = kind === 'AD';
   const home = ad ? locationId : entraHome(locationId);
   const [form, setForm] = useState<Form>(EMPTY);
@@ -138,7 +140,7 @@ export function CreateGroupModal({ open, onClose, kind, locationId }: CreateGrou
     });
     showToast(`${display} successfully created`, {
       supportingText: `${OBJECT_TYPE_META.group.label} created${ad ? ` in ${locationLabel}` : ''}. To open it, click View.`,
-      viewHref: `#/tree/${destinationId}/${id}`,
+      viewHref: groupHrefFor(destinationId, id),
     });
     onClose();
   };

@@ -20,6 +20,7 @@ import { IdentityManagerPage } from './views/IdentityManagerPage/IdentityManager
 import { IdentityInsightsPage } from './views/IdentityManagerPage/IdentityInsightsPage.js';
 import { IdentityPlaceholder } from './views/IdentityManagerPage/IdentityPlaceholder.js';
 import { GroupsPage } from './views/GroupsPage/GroupsPage.js';
+import { GroupDetailPage } from './views/GroupsPage/GroupDetailPage.js';
 import { ManagedUnitMembersPage, ManagedUnitsPage } from './views/ManagedUnitsPage/ManagedUnitsPage.js';
 import { IdentitySectionPage } from './views/IdentityManagerPage/IdentitySectionPage.js';
 import { SafeguardPage } from './views/SafeguardPage/SafeguardPage.js';
@@ -60,6 +61,8 @@ function renderRoute(route: Route) {
       return <TreeListPage nodeId={route.params.nodeId} inFavorites />;
     case 'groups':
       return <GroupsPage />;
+    case 'groupDetail':
+      return <GroupDetailPage groupId={route.params.id} />;
     case 'devices':
       return <WipPage title="Devices" icon="Devices" />;
     case 'agents':

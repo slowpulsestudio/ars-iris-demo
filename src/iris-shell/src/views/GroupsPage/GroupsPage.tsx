@@ -4,6 +4,7 @@ import { AppShell } from '../AppShell/AppShell.js';
 import { useAppShell } from '../../lib/appShellContext.js';
 import { cx } from '../../lib/cx.js';
 import { useDirectory, useDirectoryGroups } from '../../lib/directoryStore.js';
+import { groupHref } from '../../lib/groupLinks.js';
 import { setHashParams, useHashParam, useHashSelection } from '../../lib/hashState.js';
 import type { DirectoryObject } from '../../lib/directoryData.js';
 import { DEPARTMENT_NAMES, ENTRA_TENANTS } from '../../lib/directoryData.js';
@@ -140,7 +141,7 @@ export function GroupsPage() {
   const safePage = Math.min(page, pageCount);
   const pageRows = sort.sorted.slice((safePage - 1) * pageSize, safePage * pageSize);
 
-  const hrefFor = (g: DirectoryObject) => `#/tree/${g.parentId}/${g.id}`;
+  const hrefFor = (g: DirectoryObject) => groupHref(true, g.parentId, g.id);
   const moveItemFor = (g: DirectoryObject): MoveItem => ({ id: g.id, nodeId: g.parentId, isContainer: false });
   const targetIds = targetParam ? targetParam.split(',') : [];
   const targets = groups.filter((g) => targetIds.includes(g.id));
@@ -196,7 +197,7 @@ export function GroupsPage() {
         rows={pageRows.map((g) => ({
           id: g.id,
           name: g.name,
-          href: `#/tree/${g.parentId}/${g.id}`,
+          href: hrefFor(g),
           description: g.description,
           tags: tagsFor(g.id),
           ...describe(g),

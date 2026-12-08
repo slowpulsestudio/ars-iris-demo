@@ -2,7 +2,8 @@ import { useEffect, useMemo, useState } from 'react';
 import { AppShell } from '../AppShell/AppShell.js';
 import { navigate } from '../../lib/router.js';
 import { isTypingTarget } from '../../lib/keyboard.js';
-import { useDirectory } from '../../lib/directoryStore.js';
+import { useDirectory, useDirectoryGroups } from '../../lib/directoryStore.js';
+import { groupHref } from '../../lib/groupLinks.js';
 import { OBJECT_TYPE_META, type DirectoryObject } from '../../lib/directoryData.js';
 import { useFavorites } from '../../lib/useFavorites.js';
 import { announceMoved, canMoveItem, moveEntries, moveItems } from '../../lib/moveObjects.js';
@@ -61,16 +62,21 @@ function userDataFor(object: DirectoryObject, location: string): UserObjectData 
 export interface TreeDetailPageProps {
   nodeId: string;
   objectId: string;
+  /** Opened from the Flat view's Groups list: the group's own routes and list stand in for the tree's. */
+  flat?: boolean;
 }
 
 /**
  * TreeDetailPage — a directory object's detail, reusing the UserDetailPage
  * scaffold with a type-driven tab set + an Object Management side panel.
  */
-export function TreeDetailPage({ nodeId, objectId }: TreeDetailPageProps) {
+export function TreeDetailPage({ nodeId, objectId, flat = false }: TreeDetailPageProps) {
   const { getObject, getSiblings, getPath, getNodeName, updateObject, removeObject } = useDirectory();
   const object = getObject(nodeId, objectId);
   const { isFavorite, toggle: toggleFavorite } = useFavorites();
+  const flatGroups = useDirectoryGroups();
+  const listHref = flat ? '#/groups' : `#/tree/${nodeId}`;
+  const itemHref = (inNodeId: string, id: string) => groupHref(flat, inNodeId, id);
 
   const [tab, setTab] = useState(PRIMARY_TAB);
   const [resetOpen, setResetOpen] = useState(false);
@@ -84,7 +90,7 @@ export function TreeDetailPage({ nodeId, objectId }: TreeDetailPageProps) {
     setTab(PRIMARY_TAB);
   }, [objectId]);
 
-  const siblings = getSiblings(nodeId);
+  const siblings = flat ? flatGroups : getSiblings(nodeId);
   const idx = siblings.findIndex((s) => s.id === objectId);
   const prev = idx > 0 ? siblings[idx - 1] : null;
   const next = idx >= 0 && idx < siblings.length - 1 ? siblings[idx + 1] : null;
@@ -101,19 +107,20 @@ export function TreeDetailPage({ nodeId, objectId }: TreeDetailPageProps) {
       const target = key === 'j' ? next : prev;
       if (target) {
         e.preventDefault();
-        navigate(`#/tree/${nodeId}/${target.id}`);
+        navigate(itemHref(nodeId, target.id));
       }
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [nodeId, prev, next]);
+  }, [nodeId, prev, next, flat]);
 
   const breadcrumb = useMemo<Crumb[]>(() => {
+    if (flat) return [{ label: 'Directory Management' }, { label: 'Groups', onClick: () => navigate('#/groups') }, { label: object?.name ?? 'Group' }];
     // The full path to the object, each folder opening its list (no "…").
     const folders: Crumb[] = getPath(nodeId).map((n) => ({ label: n.name, onClick: () => navigate(`#/tree/${n.id}`) }));
-    if (folders.length === 0) folders.push({ label: getNodeName(nodeId) ?? 'Directory', onClick: () => navigate(`#/tree/${nodeId}`) });
+    if (folders.length === 0) folders.push({ label: getNodeName(nodeId) ?? 'Directory', onClick: () => navigate(listHref) });
     return [{ label: 'Directory Management' }, ...folders, { label: object?.name ?? 'Object' }];
-  }, [getPath, getNodeName, nodeId, object]);
+  }, [getPath, getNodeName, nodeId, object, flat]);
 
   if (!object) {
     return (
@@ -123,8 +130,8 @@ export function TreeDetailPage({ nodeId, objectId }: TreeDetailPageProps) {
           <p className={styles.missingBody}>
             We couldn’t find an object <code>{objectId}</code> in this directory.
           </p>
-          <Button variant="secondary" onClick={() => navigate(`#/tree/${nodeId}`)}>
-            Back to Directory
+          <Button variant="secondary" onClick={() => navigate(listHref)}>
+            {flat ? 'Back to Groups' : 'Back to Directory'}
           </Button>
         </div>
       </AppShell>
@@ -140,7 +147,7 @@ export function TreeDetailPage({ nodeId, objectId }: TreeDetailPageProps) {
   const onMoveObject = (destId: string) => {
     const { moved, undo } = moveItems([moveItem], destId);
     if (moved.length === 0) return;
-    const href = `#/tree/${destId}/${object.id}`;
+    const href = itemHref(destId, object.id);
     navigate(href);
     announceMoved({
       names: [object.name],
@@ -148,7 +155,7 @@ export function TreeDetailPage({ nodeId, objectId }: TreeDetailPageProps) {
       destName: getNodeName(destId) ?? 'the folder',
       undo: () => {
         undo();
-        navigate(`#/tree/${nodeId}/${object.id}`);
+        navigate(itemHref(nodeId, object.id));
       },
       viewHref: href,
     });
@@ -181,13 +188,13 @@ export function TreeDetailPage({ nodeId, objectId }: TreeDetailPageProps) {
             },
           })
         }
-        onBack={() => navigate(`#/tree/${nodeId}`)}
+        onBack={() => navigate(listHref)}
         onDeleted={() => {
-          navigate(`#/tree/${nodeId}`);
+          navigate(listHref);
           removeObject(nodeId, object.id);
         }}
-        onPrevious={prev ? () => navigate(`#/tree/${nodeId}/${prev.id}`) : undefined}
-        onNext={next ? () => navigate(`#/tree/${nodeId}/${next.id}`) : undefined}
+        onPrevious={prev ? () => navigate(itemHref(nodeId, prev.id)) : undefined}
+        onNext={next ? () => navigate(itemHref(nodeId, next.id)) : undefined}
         isFavorite={isFavorite(object.id)}
         currentNodeId={nodeId}
         canMoveTo={(destId) => canMoveItem(moveItem, destId)}
@@ -198,7 +205,7 @@ export function TreeDetailPage({ nodeId, objectId }: TreeDetailPageProps) {
             name: object.name,
             type: meta.label,
             description: object.description,
-            href: `#/tree/${nodeId}/${object.id}`,
+            href: itemHref(nodeId, object.id),
           })
         }
       />
@@ -211,14 +218,14 @@ export function TreeDetailPage({ nodeId, objectId }: TreeDetailPageProps) {
         breadcrumb={breadcrumb}
         ou={object}
         onSave={({ name, description }) => updateObject(nodeId, object.id, { ...object, name, description })}
-        onBack={() => navigate(`#/tree/${nodeId}`)}
+        onBack={() => navigate(listHref)}
         onMoved={(destId) => {
           const entry = { item: { id: object.id, nodeId, isContainer: true }, name: object.name, typeLabel: meta.label };
           if (moveEntries([entry], destId, getNodeName(destId) ?? 'the folder').length > 0) {
-            navigate(`#/tree/${destId}/${object.id}`);
+            navigate(itemHref(destId, object.id));
           }
         }}
-        onDeleted={() => navigate(`#/tree/${nodeId}`)}
+        onDeleted={() => navigate(listHref)}
         isFavorite={isFavorite(object.id)}
         onToggleFavorite={() =>
           toggleFavorite({
@@ -226,7 +233,7 @@ export function TreeDetailPage({ nodeId, objectId }: TreeDetailPageProps) {
             name: object.name,
             type: meta.label,
             description: object.description,
-            href: `#/tree/${nodeId}/${object.id}`,
+            href: itemHref(nodeId, object.id),
           })
         }
       />
@@ -248,13 +255,13 @@ export function TreeDetailPage({ nodeId, objectId }: TreeDetailPageProps) {
             details: { ...object.details, displayName: name, description },
           })
         }
-        onBack={() => navigate(`#/tree/${nodeId}`)}
+        onBack={() => navigate(listHref)}
         onDeleted={() => {
-          navigate(`#/tree/${nodeId}`);
+          navigate(listHref);
           removeObject(nodeId, object.id);
         }}
-        onPrevious={prev ? () => navigate(`#/tree/${nodeId}/${prev.id}`) : undefined}
-        onNext={next ? () => navigate(`#/tree/${nodeId}/${next.id}`) : undefined}
+        onPrevious={prev ? () => navigate(itemHref(nodeId, prev.id)) : undefined}
+        onNext={next ? () => navigate(itemHref(nodeId, next.id)) : undefined}
         isFavorite={isFavorite(object.id)}
         onToggleFavorite={() =>
           toggleFavorite({
@@ -262,7 +269,7 @@ export function TreeDetailPage({ nodeId, objectId }: TreeDetailPageProps) {
             name: object.name,
             type: meta.label,
             description: object.description,
-            href: `#/tree/${nodeId}/${object.id}`,
+            href: itemHref(nodeId, object.id),
           })
         }
         currentNodeId={nodeId}
@@ -285,7 +292,7 @@ export function TreeDetailPage({ nodeId, objectId }: TreeDetailPageProps) {
             {pathTail ? ` · ${pathTail}` : ''}
           </>
         }
-        onBack={() => navigate(`#/tree/${nodeId}`)}
+        onBack={() => navigate(listHref)}
         backLabel="Back to directory"
         actions={
           <>
@@ -293,7 +300,7 @@ export function TreeDetailPage({ nodeId, objectId }: TreeDetailPageProps) {
               <IconButton
                 icon="CaretDown"
                 ariaLabel="Previous object"
-                onClick={() => prev && navigate(`#/tree/${nodeId}/${prev.id}`)}
+                onClick={() => prev && navigate(itemHref(nodeId, prev.id))}
                 disabled={!prev}
               />
             </Tooltip>
@@ -301,7 +308,7 @@ export function TreeDetailPage({ nodeId, objectId }: TreeDetailPageProps) {
               <IconButton
                 icon="CaretUp"
                 ariaLabel="Next object"
-                onClick={() => next && navigate(`#/tree/${nodeId}/${next.id}`)}
+                onClick={() => next && navigate(itemHref(nodeId, next.id))}
                 disabled={!next}
               />
             </Tooltip>
@@ -323,7 +330,7 @@ export function TreeDetailPage({ nodeId, objectId }: TreeDetailPageProps) {
                       name: object.name,
                       type: meta.label,
                       description: object.description,
-                      href: `#/tree/${nodeId}/${object.id}`,
+                      href: itemHref(nodeId, object.id),
                     }),
                 },
                 { kind: 'item', label: 'Delete', icon: 'Trash', danger: true, onSelect: () => setDeleteOpen(true) },
@@ -374,7 +381,7 @@ export function TreeDetailPage({ nodeId, objectId }: TreeDetailPageProps) {
           name={object.name}
           location={pathTail}
           onDeleted={() => {
-            navigate(`#/tree/${nodeId}`);
+            navigate(listHref);
             removeObject(nodeId, object.id);
           }}
         />

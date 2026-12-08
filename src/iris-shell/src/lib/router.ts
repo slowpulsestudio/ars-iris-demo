@@ -25,6 +25,7 @@ export type Route =
   | { name: 'favoritesList'; params: Record<string, never> }
   | { name: 'favoritesFolder'; params: { nodeId: string } }
   | { name: 'groups'; params: Record<string, never> }
+  | { name: 'groupDetail'; params: { id: string } }
   | { name: 'devices'; params: Record<string, never> }
   | { name: 'agents'; params: Record<string, never> }
   | { name: 'applications'; params: Record<string, never> }
@@ -72,6 +73,7 @@ const ROUTES: RouteDef[] = [
   { name: 'favoritesList', pattern: /^#\/favorites$/, keys: [] },
   { name: 'favoritesFolder', pattern: /^#\/favorites\/([^/]+)$/, keys: ['nodeId'] },
   { name: 'groups', pattern: /^#\/groups$/, keys: [] },
+  { name: 'groupDetail', pattern: /^#\/groups\/([^/]+)$/, keys: ['id'] },
   { name: 'devices', pattern: /^#\/devices$/, keys: [] },
   { name: 'agents', pattern: /^#\/agents$/, keys: [] },
   { name: 'applications', pattern: /^#\/applications$/, keys: [] },

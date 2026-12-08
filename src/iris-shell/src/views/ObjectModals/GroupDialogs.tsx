@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { ARSDeprovisionGroup, ARSRenameGroup } from '@ars';
 import { OBJECT_TYPE_META, type DirectoryObject } from '../../lib/directoryData.js';
 import { useDirectory } from '../../lib/directoryStore.js';
+import { useGroupHref } from '../../lib/groupLinks.js';
 import { saveGroupProps, useGroupProps } from '../../lib/groupDetailsStore.js';
 import { copyObject } from '../../lib/copyObject.js';
 import { showToast } from '../../lib/toastStore.js';
@@ -26,6 +27,7 @@ export interface GroupDialogsProps {
 export function GroupDialogs({ dialog, group, nodeId, onClose, onRename }: GroupDialogsProps) {
   const p = useGroupProps(group);
   const { getNodeName } = useDirectory();
+  const groupHrefFor = useGroupHref();
   const renameOpen = dialog === 'rename';
   const [draft, setDraft] = useState({ name: '', groupName: '' });
   const [errors, setErrors] = useState({ name: '', groupName: '' });
@@ -66,7 +68,7 @@ export function GroupDialogs({ dialog, group, nodeId, onClose, onRename }: Group
     saveGroupProps(result.copy.id, { ...p, groupName: result.copy.name });
     showToast(`Group ${group.name} copied to ${getNodeName(destId) ?? 'the folder'} successfully.`, {
       onUndo: result.undo,
-      viewHref: `#/tree/${destId}/${result.copy.id}`,
+      viewHref: groupHrefFor(destId, result.copy.id),
       viewLabel: 'View object',
     });
   };

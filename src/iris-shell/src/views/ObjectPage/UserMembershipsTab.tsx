@@ -6,13 +6,14 @@ import { cx } from '../../lib/cx.js';
 import { setHashParams, useHashParam, useHashSelection } from '../../lib/hashState.js';
 import { addUserMemberships, removeUserMembership, useUserMemberships } from '../../lib/userMemberships.js';
 import { useDirectoryGroups } from '../../lib/directoryStore.js';
+import { useGroupHref } from '../../lib/groupLinks.js';
 import { showToast } from '../../lib/toastStore.js';
 import { ModalOverlay } from '../ModalOverlay/ModalOverlay.js';
 import { useAdvancedFilter } from '../ListFilters/useAdvancedFilter.js';
 import { renderArsFilterTag } from '../ListFilters/arsFilterTag.js';
 import { ListBulkBar } from '../ListBulkBar/ListBulkBar.js';
 import { NAMED_OBJECT_FIELDS } from './namedObjectFields.js';
-import { MEMBERSHIPS_PAGE_SIZE, MEMBERSHIPS_SEARCH, MEMBERSHIPS_SORT_COLUMNS } from './membershipsTab.js';
+import { MEMBERSHIPS_PAGE_SIZE, MEMBERSHIPS_SORT_COLUMNS, USER_MEMBERSHIPS_SEARCH } from './membershipsTab.js';
 import { useColumnSettings } from '../ListFilters/useColumnSettings.js';
 import { useColumnSort } from '../ListFilters/useColumnSort.js';
 import screen from '../ARSScreen/ARSScreen.module.css';
@@ -34,6 +35,7 @@ export interface UserMembershipsTabProps {
 export function UserMembershipsTab({ userId, userName }: UserMembershipsTabProps) {
   const groups = useUserMemberships(userId);
   const directoryGroups = useDirectoryGroups();
+  const groupHrefFor = useGroupHref();
   const [query, setQuery] = useState('');
   const [page, setPage] = useState(1);
   // The ticked rows, the Add Member dialog and its chosen groups live in the address
@@ -57,10 +59,10 @@ export function UserMembershipsTab({ userId, userName }: UserMembershipsTabProps
         objectType: 'Group',
         description: g.description,
         objectId: g.id,
-        href: `#/tree/${g.parentId}/${g.id}`,
+        href: groupHrefFor(g.parentId, g.id),
         icon: 'UsersThree',
       }));
-  }, [groups, query]);
+  }, [groups, query, groupHrefFor]);
 
   const pageCount = Math.max(1, Math.ceil(rows.length / MEMBERSHIPS_PAGE_SIZE));
   const safePage = Math.min(page, pageCount);
@@ -133,7 +135,7 @@ export function UserMembershipsTab({ userId, userName }: UserMembershipsTabProps
       <ARSTableToolbar
         variant="Basic"
         hideFilter
-        searchPlaceholder={MEMBERSHIPS_SEARCH}
+        searchPlaceholder={USER_MEMBERSHIPS_SEARCH}
         actionLabel="Add groups"
         onAction={openAdd}
         search={query}

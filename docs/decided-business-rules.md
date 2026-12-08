@@ -69,6 +69,11 @@ Each rule has an ID, what it says, where it comes from, where it is built and an
 - Source: designer, 3 Dec 2026. Built: kit `ARSActionBar` (no variant has Properties; Copy is left out when `selectedCount > 1`).
 - Example: [Users, one row ticked](#/users?select=isabella-clark), [two rows ticked](#/users?select=isabella-clark,liam-bennett), [mixed users and groups, no Copy](#/management-units/compliance?select=compliance-m0,compliance-m2)
 
+**LST-8. A group opens in the view you came from.** From the Flat view a group opens at its own address under Groups and the Flat view stays selected; from the Tree view it opens in its folder and the Tree view stays selected.
+- Detail: Groups list rows, a user's Memberships tab and the groups in a group's Memberships tab open `#/groups/<id>` while the Flat view is showing. Back, Previous, Next and J/K walk the Groups list, and the breadcrumb reads Directory Management / Groups / the group. The Tree view's group addresses (`#/tree/<folder>/<id>`) work as before.
+- Source: designer, 8 Dec 2026. Built: route `groupDetail` in `lib/router.ts`, `views/GroupsPage/GroupDetailPage.tsx` (the Tree detail page with `flat`), `lib/groupLinks.ts`.
+- Example: [Isabella Clark, Memberships](#/users/isabella-clark?tab=memberships), [a group from the Flat view](#/groups/o1d-test-ou-o1444), [the same group in the Tree view](#/tree/o1d-test-ou/o1d-test-ou-o1444)
+
 ## Counts and tabs
 
 **CNT-1. One count for a thing, wherever it shows.**

@@ -1,10 +1,11 @@
-import { useMemo, useState } from 'react';
+import { useCallback, useMemo, useState } from 'react';
 import { Hub, Loupe } from '@lucasmarkes/hairline/react';
 import { ARSAddMemberModal, ARSFilterArea, ARSGroupTable, ARSTableToolbar, EmptyState, type ARSGroupTableRow } from '@ars';
 import { Pagination } from '../../components/Pagination/Pagination.js';
 import { SegmentedControl, type SegmentedItem } from '../../components/SegmentedControl/SegmentedControl.js';
 import { useDirectory } from '../../lib/directoryStore.js';
 import { cx } from '../../lib/cx.js';
+import { useGroupHref } from '../../lib/groupLinks.js';
 import { setHashParams, useHashParam, useHashSelection } from '../../lib/hashState.js';
 import { OBJECT_TYPE_META, type DirectoryObject } from '../../lib/directoryData.js';
 import { getGroupProps, removeGroupMemberships, saveGroupProps, useGroupProps } from '../../lib/groupDetailsStore.js';
@@ -38,13 +39,13 @@ const EMPTY_MESSAGE: Record<View, string> = {
   'members-of': 'This group is not a member of any group.',
 };
 
-const toRow = (o: DirectoryObject): ARSGroupTableRow => ({
+const toRow = (o: DirectoryObject, groupHrefFor: (parentId: string, id: string) => string): ARSGroupTableRow => ({
   id: o.id,
   name: o.name,
   objectType: OBJECT_TYPE_META[o.type].label,
   description: o.description,
   objectId: o.id,
-  href: `#/tree/${o.parentId}/${o.id}`,
+  href: o.type === 'group' ? groupHrefFor(o.parentId, o.id) : `#/tree/${o.parentId}/${o.id}`,
   icon: OBJECT_TYPE_META[o.type].icon,
 });
 
@@ -62,6 +63,8 @@ export interface GroupMembersTabProps {
 export function GroupMembersTab({ group, nodeId }: GroupMembersTabProps) {
   const { getSiblings } = useDirectory();
   const props = useGroupProps(group);
+  const groupHrefFor = useGroupHref();
+  const toRowFor = useCallback((o: DirectoryObject) => toRow(o, groupHrefFor), [groupHrefFor]);
   // The view, the ticked rows, the Add Member dialog and its chosen objects live in the address
   // (?tab=memberships&view=members-of&select=a,b&dialog=add-member&pick=c).
   const [viewParam, setViewParam] = useHashParam('view');
@@ -87,8 +90,8 @@ export function GroupMembersTab({ group, nodeId }: GroupMembersTabProps) {
   const rows = useMemo(() => {
     const list = view === 'members' ? members : memberOf;
     const q = query.trim().toLowerCase();
-    return list.filter((o) => !q || [o.name, o.description, o.id].some((v) => v.toLowerCase().includes(q))).map(toRow);
-  }, [view, members, memberOf, query]);
+    return list.filter((o) => !q || [o.name, o.description, o.id].some((v) => v.toLowerCase().includes(q))).map(toRowFor);
+  }, [view, members, memberOf, query, toRowFor]);
 
   const pageCount = Math.max(1, Math.ceil(rows.length / MEMBERSHIPS_PAGE_SIZE));
   const safePage = Math.min(page, pageCount);
@@ -216,7 +219,7 @@ export function GroupMembersTab({ group, nodeId }: GroupMembersTabProps) {
             selectedIds={selected}
             onSelectedIdsChange={setSelected}
             deleteLabel="Remove"
-            onRemove={() => remove((view === 'members' ? members : memberOf).filter((o) => selectedSet.has(o.id)).map(toRow))}
+            onRemove={() => remove((view === 'members' ? members : memberOf).filter((o) => selectedSet.has(o.id)).map(toRowFor))}
           />
         </>
       )}
