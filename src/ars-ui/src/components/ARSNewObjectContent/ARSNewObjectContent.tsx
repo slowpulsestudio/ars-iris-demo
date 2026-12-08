@@ -68,6 +68,8 @@ export interface ARSNewObjectContentProps {
   onSelectFolder?: () => void;
   /** The heading beside the form; Figma's group forms say "Create new AD group" and the like. */
   heading?: string;
+  /** Supporting text beside the form. */
+  description?: string;
   /** Another object's fields in place of the user fields (the group create forms), beside the same heading. */
   children?: ReactNode;
   /** The content is a panel with its own padding, such as the Select folder step: it starts right under the stepper. */
@@ -89,6 +91,7 @@ export function ARSNewObjectContent({
   onAccountOptionsChange,
   onSelectFolder,
   heading = 'Add new object',
+  description,
   children,
   panel = false,
   className,
@@ -181,7 +184,7 @@ export function ARSNewObjectContent({
       <div className={styles.header}>
         <div className={styles.heading}>
           <h3 className={styles.title}>{heading}</h3>
-          <p className={styles.description}>{DESCRIPTION[variant]}</p>
+          <p className={styles.description}>{description ?? DESCRIPTION[variant]}</p>
         </div>
       </div>
     </div>

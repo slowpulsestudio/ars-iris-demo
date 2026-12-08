@@ -88,7 +88,8 @@ export function FormInput({
           label={value ?? ''}
           placeholder={placeholder}
           onClick={onClick}
-          aria-haspopup="listbox"
+          aria-label={label}
+          aria-haspopup="menu"
           aria-expanded={expanded}
         />
       )}

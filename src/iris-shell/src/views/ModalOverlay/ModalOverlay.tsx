@@ -175,6 +175,7 @@ function useFocusTrap(open: boolean, dialogRef: RefObject<HTMLElement | null>, o
 
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
+        if (dialogRef.current?.querySelector('[aria-haspopup="menu"][aria-expanded="true"]') && document.querySelector('[data-oi-menu]')) return;
         e.stopPropagation();
         onCloseRef.current?.();
         return;
@@ -182,6 +183,16 @@ function useFocusTrap(open: boolean, dialogRef: RefObject<HTMLElement | null>, o
       if (e.key !== 'Tab' || !dialogRef.current) return;
       const list = focusables(dialogRef.current);
       if (list.length === 0) return;
+      if (e.target instanceof Element && e.target.closest('[data-oi-menu]')) {
+        const trigger = dialogRef.current.querySelector<HTMLElement>('[aria-haspopup="menu"][aria-expanded="true"]');
+        const index = trigger ? list.indexOf(trigger) : -1;
+        if (trigger && index >= 0) {
+          e.preventDefault();
+          trigger.click();
+          list[(index + (e.shiftKey ? -1 : 1) + list.length) % list.length]?.focus();
+        }
+        return;
+      }
       const first = list[0];
       const last = list[list.length - 1];
       if (e.shiftKey && document.activeElement === first) {

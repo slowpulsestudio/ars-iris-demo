@@ -86,6 +86,7 @@ export function SideSheet({
 
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
+        if (panelRef.current?.querySelector('[aria-haspopup="menu"][aria-expanded="true"]') && document.querySelector('[data-oi-menu]')) return;
         e.stopPropagation();
         onCloseRef.current?.();
         return;
@@ -95,6 +96,16 @@ export function SideSheet({
         panelRef.current.querySelectorAll<HTMLElement>(focusableSelector),
       ).filter((el) => !el.hasAttribute('disabled'));
       if (focusables.length === 0) return;
+      if (e.target instanceof Element && e.target.closest('[data-oi-menu]')) {
+        const trigger = panelRef.current.querySelector<HTMLElement>('[aria-haspopup="menu"][aria-expanded="true"]');
+        const index = trigger ? focusables.indexOf(trigger) : -1;
+        if (trigger && index >= 0) {
+          e.preventDefault();
+          trigger.click();
+          focusables[(index + (e.shiftKey ? -1 : 1) + focusables.length) % focusables.length]?.focus();
+        }
+        return;
+      }
       const first = focusables[0];
       const last = focusables[focusables.length - 1];
       if (e.shiftKey && document.activeElement === first) {

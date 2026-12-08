@@ -77,8 +77,9 @@ export function GlobalSidebar({
   // collapse it). Reset per mount (each navigation remounts the shell).
   const [overriddenGroups, setOverriddenGroups] = useState<Set<string>>(() => new Set());
   const toggleGroup = (id: string) => {
+    const forcedOpen = id === activeGroupId && !overriddenGroups.has(id) && groupState.isCollapsed(id);
     setOverriddenGroups((prev) => new Set(prev).add(id));
-    groupState.toggle(id);
+    if (!forcedOpen) groupState.toggle(id);
   };
 
   const handleSelect = (item: NavEntry) => {

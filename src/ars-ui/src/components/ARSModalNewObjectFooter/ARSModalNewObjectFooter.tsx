@@ -24,6 +24,8 @@ export interface ARSModalNewObjectFooterProps {
   stepLabel?: string | null;
   ctaLabel?: string;
   onBack?: () => void;
+  /** Hides the back control on flows that do not show it on the first step. */
+  showBack?: boolean;
   onCta?: () => void;
   /** A ghost "Discard" before the main action, at the designer's request (not in Figma); shown when set. */
   onDiscard?: () => void;
@@ -39,6 +41,7 @@ export function ARSModalNewObjectFooter({
   stepLabel,
   ctaLabel,
   onBack,
+  showBack = true,
   onCta,
   onDiscard,
   className,
@@ -49,13 +52,13 @@ export function ARSModalNewObjectFooter({
       <div className={styles.divider} aria-hidden="true" />
       <div className={styles.content}>
         <div className={styles.actions}>
-          {stepLabel === null ? (
+          {showBack && (stepLabel === null ? (
             <IconButton icon="ArrowLeft" ariaLabel="Back" variant="ghost" disabled={variant !== '2'} onClick={onBack} />
           ) : (
             <Button iconLead="ArrowLeft" variant="secondary" disabled={variant !== '2'} onClick={onBack}>
               Go back
             </Button>
-          )}
+          ))}
           {step && <span className={styles.step}>{step}</span>}
         </div>
         <div className={styles.end}>

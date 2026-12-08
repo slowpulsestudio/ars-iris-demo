@@ -35,6 +35,8 @@ export interface ARSNewObjectTemplateProps {
   stepContents?: ReactNode[];
   onClose?: () => void;
   onBack?: () => void;
+  /** Show the footer's back control. */
+  showBack?: boolean;
   onContinue?: () => void;
   /** Shows a ghost Discard before the footer's main action (not in Figma). */
   onDiscard?: () => void;
@@ -61,6 +63,7 @@ export function ARSNewObjectTemplate({
   stepContents,
   onClose,
   onBack,
+  showBack,
   onContinue,
   onDiscard,
   className,
@@ -96,6 +99,7 @@ export function ARSNewObjectTemplate({
         stepLabel={!hasSteps ? null : steps ? `Step ${activeIndex + 1} of ${steps.length}` : undefined}
         ctaLabel={ctaLabel}
         onBack={onBack}
+        showBack={showBack}
         onCta={onContinue}
         onDiscard={onDiscard}
       />
