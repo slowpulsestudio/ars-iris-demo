@@ -8,13 +8,30 @@
 
 .field {
   display: inline-flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--oi-spacing-xs);
+  padding: var(--oi-spacing-xs);
+  color: var(--oi-content-color-primary);
+}
+
+.row {
+  display: inline-flex;
   align-items: center;
   gap: var(--oi-spacing-s);
-  padding: var(--oi-spacing-xs);
   font-size: var(--oi-text-body-s-font-size);
   line-height: var(--oi-text-body-s-line-height);
-  color: var(--oi-content-color-primary);
   cursor: pointer;
+}
+
+.field_medium .row {
+  gap: var(--oi-spacing-m);
+  font-size: var(--oi-font-size-m);
+  line-height: var(--oi-line-height-m);
+}
+
+.disabled .row {
+  cursor: not-allowed;
 }
 
 .wrap {
@@ -23,6 +40,22 @@
   flex-shrink: 0;
   width: var(--oi-size-xs);
   height: var(--oi-size-xs);
+}
+
+.field_medium .wrap {
+  width: var(--oi-spacing-20);
+  height: var(--oi-spacing-20);
+}
+
+.supportingText {
+  padding-left: var(--oi-spacing-xl);
+  color: var(--oi-content-color-tertiary);
+  font-size: var(--oi-text-caption-font-size);
+  line-height: var(--oi-text-caption-line-height);
+}
+
+.field_medium .supportingText {
+  padding-left: var(--oi-spacing-xxl);
 }
 
 .input {
@@ -76,6 +109,15 @@
 
 .input:disabled {
   cursor: not-allowed;
+}
+
+.input:disabled + .circle {
+  background-color: var(--oi-button-background-disabled);
+  box-shadow: none;
+}
+
+.input:checked:disabled + .circle {
+  border-color: var(--oi-button-background-disabled);
 }
 
 @media (prefers-reduced-motion: reduce) {
