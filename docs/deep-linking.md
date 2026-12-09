@@ -9,7 +9,7 @@ An address has three parts:
  └ persona ┘└──── page ─────────┘└──── state ────────────┘
 ```
 
-1. **Persona** (optional): `admin-user`, `helpdesk-user` or `self-service-end-user`. The app signs that persona in, then opens the page, in a browser that has never seen the app. `#/admin-user` alone opens the persona's start page. Without a persona, a new browser shows the persona picker first. Code: `splitPersonaHash` in `lib/router.ts`.
+1. **Persona**: `admin-user`, `helpdesk-user` or `self-service-end-user`. The app signs in as the persona in the address, even if a different one is saved in the browser, and keeps it in the address during navigation. `#/admin-user` alone opens the persona's start page. Older addresses without a persona use the saved selection; without one, the persona picker opens first. Signing out returns to `#/welcome`. Favourites and recent items saved with a persona retain it. Code: `splitPersonaHash` and `withCurrentPersona` in `lib/router.ts`.
 2. **Page**: the route, for example `#/users`, `#/users/<id>`, `#/tree/<folder>`, `#/tree/<folder>/<object>`, `#/groups`, `#/management-units/<unit>`, `#/user-view/approvals`.
 3. **State** (optional): `?key=value&key=value`. It is read with `useHashParam` and written with `setHashParams` (`lib/hashState.ts`). Changing it does not add a history entry and does not trigger the unsaved-changes guard, because it is the state of a page, not a move to another page.
 

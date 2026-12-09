@@ -7,7 +7,7 @@ import {
 } from 'react';
 import { createPortal } from 'react-dom';
 import { cx } from '../../lib/cx.js';
-import { navigate } from '../../lib/router.js';
+import { navigate, splitPersonaHash, withCurrentPersona } from '../../lib/router.js';
 import { useUsers } from '../../lib/usersStore.js';
 import { useAppShell } from '../../lib/appShellContext.js';
 import { useVertical } from '../../lib/verticals.js';
@@ -214,7 +214,7 @@ export function CommandPalette() {
           label: item.label,
           icon: item.icon,
           secondary: item.secondary,
-          hash: item.hash,
+          hash: withCurrentPersona(item.hash),
         });
       }
       // A committed theme should persist — don't revert it when the palette closes.
@@ -302,7 +302,7 @@ export function CommandPalette() {
 
     const viewable = recentItems.filter((i) => {
       // Inside IdM, only surface recents that belong to the IdM shell.
-      if (isIdM) return i.hash.startsWith('#/identity');
+      if (isIdM) return splitPersonaHash(i.hash).path.startsWith('#/identity');
       return effScope === 'all' || (effScope === 'users' ? i.kind === 'user' : i.kind === 'page');
     });
     if (viewable.length) {

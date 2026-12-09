@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useSyncExternalStore } from 'react';
 import { findPersona } from './personas.js';
 import { trackBlockedBreadcrumbNavigation, trackBreadcrumbNavigation, trackBreadcrumbReplacement } from './navigationBreadcrumb.js';
 
@@ -133,6 +133,18 @@ export function personaHash(personaId: string, path: string): string {
   return `#/${personaId}${path.replace(/^#/, '')}`;
 }
 
+/** Preserve an explicit persona, otherwise add the given one to an internal page. */
+export function withPersona(path: string, personaId: string | null): string {
+  if (!personaId || !path.startsWith('#/') || splitPersonaHash(path).personaId || splitQuery(path)[0] === DEFAULT) return path;
+  return personaHash(personaId, path);
+}
+
+/** Carry the current persona to an internal page when it has none of its own. */
+export function withCurrentPersona(path: string): string {
+  const personaId = typeof window === 'undefined' ? null : splitPersonaHash(window.location.hash).personaId;
+  return withPersona(path, personaId);
+}
+
 function parseHash(hash: string | null | undefined): Route {
   const [h] = splitQuery(splitPersonaHash(hash).path);
   for (const r of ROUTES) {
@@ -152,16 +164,18 @@ function parseHash(hash: string | null | undefined): Route {
  * Programmatic navigation. Updates the URL hash (and triggers `hashchange`
  * which `useRoute` listens to).
  */
-export function navigate(path: string): void {
+export function navigate(path: string, onNavigate?: () => void): void {
   if (typeof window === 'undefined') return;
-  if (window.location.hash === path) return;
-  if (guard && !guard(path)) return;
-  window.location.hash = path;
+  const next = withCurrentPersona(path);
+  if (window.location.hash === next) return;
+  if (guard && !guard(next, onNavigate)) return;
+  window.location.hash = next;
+  onNavigate?.();
   // Always scroll to top on route change for a real-page-navigation feel.
   window.scrollTo(0, 0);
 }
 
-let guard: ((path: string) => boolean) | null = null;
+let guard: ((path: string, onNavigate?: () => void) => boolean) | null = null;
 let lastHash = typeof window === 'undefined' ? '' : window.location.hash;
 
 const HASH_STATE_EVENT = 'ars-hash-state';
@@ -194,20 +208,21 @@ export function subscribeHash(callback: () => void): () => void {
  * it has cleared its guard. It covers `navigate()`, links and the browser's
  * Back and Forward buttons; a blocked hash change puts the old address back.
  */
-export function setNavigationGuard(next: ((path: string) => boolean) | null): void {
+export function setNavigationGuard(next: ((path: string, onNavigate?: () => void) => boolean) | null): void {
   guard = next;
 }
 
 // Registered when the module loads, so it runs before any `useRoute` listener.
 if (typeof window !== 'undefined') {
   window.addEventListener('hashchange', (e) => {
-    const next = window.location.hash;
+    const next = withPersona(window.location.hash, splitPersonaHash(lastHash).personaId);
     if (guard && next !== lastHash && !guard(next)) {
       e.stopImmediatePropagation();
       window.history.replaceState(window.history.state, '', lastHash || DEFAULT);
       trackBlockedBreadcrumbNavigation();
       return;
     }
+    if (next !== window.location.hash) window.history.replaceState(window.history.state, '', next);
     lastHash = next;
     trackBreadcrumbNavigation();
   });
@@ -224,22 +239,18 @@ function normalizeAddressBar(): void {
 }
 
 export function useRoute(): Route {
-  const [route, setRoute] = useState<Route>(() =>
-    typeof window === 'undefined'
-      ? { name: 'usersList', params: {} }
-      : parseHash(window.location.hash),
+  const hash = useSyncExternalStore(
+    subscribeRoute,
+    () => window.location.hash,
+    () => DEFAULT,
   );
+  useEffect(normalizeAddressBar, []);
+  return useMemo(() => parseHash(hash), [hash]);
+}
 
-  useEffect(() => {
-    const onHashChange = () => {
-      // Re-normalize whenever the hash is cleared (e.g. user edits the URL).
-      normalizeAddressBar();
-      setRoute(parseHash(window.location.hash));
-    };
-    window.addEventListener('hashchange', onHashChange);
+function subscribeRoute(callback: () => void): () => void {
+  return subscribeHash(() => {
     normalizeAddressBar();
-    return () => window.removeEventListener('hashchange', onHashChange);
-  }, []);
-
-  return route;
+    callback();
+  });
 }

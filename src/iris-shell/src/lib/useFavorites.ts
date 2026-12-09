@@ -1,5 +1,6 @@
 import { useCallback, useSyncExternalStore } from 'react';
 import { showToast } from './toastStore.js';
+import { personaHash, splitPersonaHash, withCurrentPersona } from './router.js';
 
 /**
  * useFavorites — a global list of "favorited" directory objects, persisted to
@@ -22,6 +23,14 @@ export interface FavoriteEntry {
   href: string;
   /** A saved view: how many conditions its filter has (the Favourites panel's filter indicator). */
   filterCount?: number;
+}
+
+/** Folders open in the Favourites view, retaining the persona saved with the entry. */
+export function favoriteHref(entry: FavoriteEntry): string {
+  if (entry.type !== 'Folder') return withCurrentPersona(entry.href);
+  const { personaId } = splitPersonaHash(entry.href);
+  const path = `#/favorites/${entry.id}`;
+  return personaId ? personaHash(personaId, path) : withCurrentPersona(path);
 }
 
 function read(): FavoriteEntry[] {
@@ -74,7 +83,7 @@ export function useFavorites(): FavoritesApi {
 
   const toggle = useCallback((entry: FavoriteEntry) => {
     const exists = current.some((e) => e.id === entry.id);
-    current = exists ? current.filter((e) => e.id !== entry.id) : [...current, entry];
+    current = exists ? current.filter((e) => e.id !== entry.id) : [...current, { ...entry, href: withCurrentPersona(entry.href) }];
     persist();
     emit();
     showToast(
@@ -83,6 +92,7 @@ export function useFavorites(): FavoritesApi {
   }, []);
 
   const save = useCallback((entry: FavoriteEntry) => {
+    entry = { ...entry, href: withCurrentPersona(entry.href) };
     const exists = current.some((e) => e.id === entry.id);
     current = exists ? current.map((e) => (e.id === entry.id ? entry : e)) : [...current, entry];
     persist();

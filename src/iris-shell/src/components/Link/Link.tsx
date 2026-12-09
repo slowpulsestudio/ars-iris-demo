@@ -1,5 +1,6 @@
 import type { AnchorHTMLAttributes, ReactNode } from 'react';
 import { cx } from '../../lib/cx.js';
+import { withCurrentPersona } from '../../lib/router.js';
 import styles from './Link.module.css';
 
 export type LinkTone = 'brand' | 'danger';
@@ -19,7 +20,7 @@ export interface LinkProps extends AnchorHTMLAttributes<HTMLAnchorElement> {
 export function Link({ href, tone = 'brand', size, disabled = false, children, className, ...rest }: LinkProps) {
   return (
     <a
-      href={disabled ? undefined : href}
+      href={disabled || href === undefined ? undefined : withCurrentPersona(href)}
       aria-disabled={disabled || undefined}
       className={cx(styles.link, styles[`tone_${tone}`], size && styles[`size_${size}`], className)}
       {...rest}

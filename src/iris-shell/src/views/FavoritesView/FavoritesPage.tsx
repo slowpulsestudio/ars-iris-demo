@@ -9,7 +9,7 @@ import { cx } from '../../lib/cx.js';
 import { isoDaysAgo, type FilterFieldDef } from '../../lib/advancedFilter.js';
 import { sampleDates } from '../../lib/listFilters.js';
 import { useAnchoredMenu } from '../../lib/useAnchoredMenu.js';
-import { useFavorites, type FavoriteEntry } from '../../lib/useFavorites.js';
+import { favoriteHref, useFavorites, type FavoriteEntry } from '../../lib/useFavorites.js';
 import { renderArsFilterTag } from '../ListFilters/arsFilterTag.js';
 import { useAdvancedFilter } from '../ListFilters/useAdvancedFilter.js';
 import { fieldColumns, useColumnSettings } from '../ListFilters/useColumnSettings.js';
@@ -38,7 +38,7 @@ const iconFor = (type: string): string =>
   Object.values(OBJECT_TYPE_META).find((m) => m.label === type)?.icon ?? 'Cube';
 
 /** A favourite folder opens in the Favourites view, anything else on its own page. */
-const hrefFor = (f: FavoriteEntry): string => (f.type === 'Folder' ? `#/favorites/${f.id}` : f.href);
+const hrefFor = favoriteHref;
 
 /**
  * FavoritesPage — the favourited objects as a list: ARS_Header, the toolbar with the Filters button,

@@ -12,6 +12,7 @@ import {
 import type { AiContextItem } from './aiContext.js';
 import { isRoleId, type RoleId } from './identityNav.js';
 import { findPersona, type Persona } from './personas.js';
+import { splitPersonaHash } from './router.js';
 
 const IDENTITY_ROLE_STORAGE_KEY = 'ars.identity.role';
 const PERSONA_STORAGE_KEY = 'ars.persona';
@@ -26,6 +27,10 @@ function readInitialIdentityRole(): RoleId {
 }
 
 function readInitialPersonaId(): string | null {
+  if (typeof window !== 'undefined') {
+    const { personaId } = splitPersonaHash(window.location.hash);
+    if (personaId) return personaId;
+  }
   try {
     const raw = localStorage.getItem(PERSONA_STORAGE_KEY);
     return findPersona(raw) ? raw : null;

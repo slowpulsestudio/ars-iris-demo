@@ -1,5 +1,5 @@
-import { useEffect } from 'react';
-import { useRoute, navigate, splitPersonaHash, type Route } from './lib/router.js';
+import { useEffect, useLayoutEffect } from 'react';
+import { useRoute, navigate, replaceHash, splitPersonaHash, withPersona, type Route } from './lib/router.js';
 import { UsersProvider } from './lib/usersStore.js';
 import { DirectoryProvider } from './lib/directoryStore.js';
 import { AppShellProvider, useAppShell } from './lib/appShellContext.js';
@@ -127,6 +127,12 @@ function RoutedPage() {
   useEffect(() => {
     if (hashPersonaId && persona?.id !== hashPersonaId) setPersonaId(hashPersonaId);
   }, [hashPersonaId, persona?.id, setPersonaId]);
+
+  useLayoutEffect(() => {
+    if (persona && route.name !== 'welcome') {
+      replaceHash(withPersona(window.location.hash, persona.id));
+    }
+  }, [hashPersonaId, persona, route]);
 
   if (switching) return null;
   if (route.name === 'storybooks') return <StorybooksPage />;

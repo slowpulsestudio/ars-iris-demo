@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState, type CSSProperties, type MouseEvent } fro
 import { scaleLinear } from 'd3-scale';
 import { line as d3line, area as d3area, curveMonotoneX } from 'd3-shape';
 import { AppShell } from '../AppShell/AppShell.js';
-import { navigate } from '../../lib/router.js';
+import { navigate, withCurrentPersona } from '../../lib/router.js';
 import { useAppShell } from '../../lib/appShellContext.js';
 import { Icon } from '../../components/Icon/Icon.js';
 import { IconButton } from '../../components/IconButton/IconButton.js';
@@ -88,7 +88,7 @@ export function IdentityManagerPage() {
             {HOME_ACTION_CARDS.map((c, i) => (
               <a
                 key={c.title}
-                href={c.route}
+                href={withCurrentPersona(c.route)}
                 className={`${styles.card} ${styles.reveal}`}
                 style={{ '--i': i } as CSSProperties}
                 onClick={go(c.route)}

@@ -539,8 +539,7 @@ export function AppShell({
 
   // Signing out returns to the welcome page to pick another persona.
   const handleSignOut = () => {
-    setPersonaId(null);
-    navigate('#/welcome');
+    navigate('#/welcome', () => setPersonaId(null));
   };
 
   const activeRoleLabel =

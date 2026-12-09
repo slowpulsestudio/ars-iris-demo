@@ -10,7 +10,7 @@ import { DIRECTORIES, useDirectoryFilter } from '../../lib/directoryFilter.js';
 import { navigate, useRoute } from '../../lib/router.js';
 import { useDirectory } from '../../lib/directoryStore.js';
 import { ALL_NODE_IDS, type DirectoryNodeView } from '../../lib/directoryData.js';
-import { useFavorites } from '../../lib/useFavorites.js';
+import { favoriteHref, useFavorites } from '../../lib/useFavorites.js';
 import { canMoveItem, moveEntries } from '../../lib/moveObjects.js';
 import { OBJECT_DRAG_TYPE, endObjectDrag, getObjectDrag } from '../../lib/objectDrag.js';
 import { useVertical } from '../../lib/verticals.js';
@@ -132,7 +132,7 @@ export function ARSDirectoryPanel() {
         onSelect={(id) => {
           const entry = favorites.find((f) => f.id === id);
           // A favourite folder opens here, in the Favourites view; anything else opens its own page.
-          if (entry) navigate(entry.type === 'Folder' ? `#/favorites/${entry.id}` : entry.href);
+          if (entry) navigate(favoriteHref(entry));
         }}
       />
     ) : (

@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
 import { cx } from '../../lib/cx.js';
+import { withCurrentPersona } from '../../lib/router.js';
 import { Icon } from '../Icon/Icon.js';
 import styles from './NavItem.module.css';
 
@@ -37,7 +38,7 @@ export function NavItem({
   };
   if (href) {
     return (
-      <a href={href} {...commonProps}>
+      <a href={withCurrentPersona(href)} {...commonProps}>
         <span className={styles.iconWrap} aria-hidden="true">
           <Icon name={icon} size="16px" />
         </span>

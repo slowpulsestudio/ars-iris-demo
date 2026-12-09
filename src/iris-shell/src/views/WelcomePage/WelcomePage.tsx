@@ -3,7 +3,7 @@ import { IconButton } from '../../components/IconButton/IconButton.js';
 import { Tooltip } from '../../components/Tooltip/Tooltip.js';
 import { useAppShell } from '../../lib/appShellContext.js';
 import { PERSONAS, type Persona } from '../../lib/personas.js';
-import { navigate, useRoute } from '../../lib/router.js';
+import { navigate, personaHash, splitPersonaHash, useRoute } from '../../lib/router.js';
 import { ChoiceCard, ChoicePage } from '../ChoicePage/ChoicePage.js';
 import styles from './WelcomePage.module.css';
 
@@ -19,7 +19,8 @@ export function WelcomePage() {
 
   const pick = (persona: Persona) => {
     setPersonaId(persona.id);
-    if (route.name === 'welcome') navigate(persona.navigation.defaultRoute);
+    const path = route.name === 'welcome' ? persona.navigation.defaultRoute : splitPersonaHash(window.location.hash).path;
+    navigate(personaHash(persona.id, path));
   };
 
   return (

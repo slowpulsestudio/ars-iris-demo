@@ -17,8 +17,8 @@ export function useLeaveGuard(dirty: boolean, onDiscard: () => void) {
   // Browser navigation (links, Back) is held back too.
   useEffect(() => {
     if (!dirty) return undefined;
-    setNavigationGuard((path) => {
-      setPending({ run: () => navigate(path) });
+    setNavigationGuard((path, onNavigate) => {
+      setPending({ run: () => navigate(path, onNavigate) });
       return false;
     });
     return () => setNavigationGuard(null);
