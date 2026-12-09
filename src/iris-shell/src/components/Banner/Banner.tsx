@@ -8,8 +8,8 @@ export type BannerTone = 'info' | 'warning' | 'error' | 'success';
 
 const TONE_ICONS: Record<BannerTone, string> = {
   info: 'Info',
-  warning: 'Warning',
-  error: 'WarningCircle',
+  warning: 'WarningCircle',
+  error: 'Warning',
   success: 'CheckCircle',
 };
 

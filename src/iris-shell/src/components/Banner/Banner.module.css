@@ -28,6 +28,16 @@
   border-color: var(--oi-color-green-200);
 }
 
+:global(body.theme-dark) .colored.tone_info {
+  border-color: var(--oi-color-blue-700);
+}
+:global(body.theme-dark) .colored.tone_warning {
+  border-color: var(--oi-color-orange-800);
+}
+:global(body.theme-dark) .colored.tone_error {
+  border-color: var(--oi-color-red-800);
+}
+
 /* UI Kit "Featured icon": a 20px slot with the 24px icon overhanging by 2px (no size token for 20). */
 .icon {
   position: relative;
