@@ -22,5 +22,6 @@ export {
 export { FilterValueEditor, type FilterValueEditorProps } from './components/FilterValueEditor/FilterValueEditor.js';
 export { FilterBarGroup, type FilterBarGroupProps } from './components/FilterBarGroup/FilterBarGroup.js';
 export { EmptyFilterGraphic, type EmptyFilterGraphicProps } from './components/EmptyFilterGraphic/EmptyFilterGraphic.js';
+export { Accordion, type AccordionProps, type AccordionItem } from './components/Accordion/Accordion.js';
 export { addFilterMenu } from './lib/addFilterMenu.js';
 export { toLdap, type LdapAttributes } from './lib/toLdap.js';

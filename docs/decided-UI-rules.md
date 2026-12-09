@@ -16,6 +16,12 @@ Each rule has an ID, what it says, where it comes from, where it is built and an
 - Source: designer. Built: `lib/personas/`, `lib/verticals.ts`, `views/Customization/CustomizationPage.tsx`.
 - Example: [Customization as Infrastructure Admin](#/admin-user/customization)
 
+## Accordions
+
+**ACC-1. Accordion sections open independently.** Any number of sections can be open at once.
+- Source: designer, 9 Dec 2026. Built: `iris-new/src/components/Accordion/Accordion.tsx`; Figma: Iris UI Kit 9599:1298.
+- Example: [Iris New Storybook](#/storybooks), open Accordion and expand multiple sections.
+
 ## Forms
 
 **FORM-1. A new AD group's Pre-Windows 2000 name follows its Group name until edited.**
