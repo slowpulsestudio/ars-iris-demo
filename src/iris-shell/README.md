@@ -16,6 +16,10 @@ pnpm build      # production build
 pnpm preview    # serve the production build
 ```
 
+## Maze tracking
+
+Set `VITE_MAZE_API_KEY` in Vercel Project Settings > Environment Variables for Production, then deploy. Leave it unset where tracking is not needed. Vite includes this value in browser code because the Maze loader requires it; it is not private from visitors. Without it, Maze does not load and the browser console shows a warning. Verify the domain in the Maze study and preview a task to confirm tracking.
+
 ## Features
 
 - Unified app shell with header, global sidebar, optional secondary sidebar, and inline AI panel.
