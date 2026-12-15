@@ -16,7 +16,7 @@ import { useAdvancedFilter } from '../ListFilters/useAdvancedFilter.js';
 import { renderArsFilterTag } from '../ListFilters/arsFilterTag.js';
 import { ListBulkBar } from '../ListBulkBar/ListBulkBar.js';
 import { DIRECTORY_OBJECT_FIELDS } from './directoryObjectFields.js';
-import { MEMBERSHIPS_GROUP_SEARCH, MEMBERSHIPS_PAGE_SIZE, MEMBERSHIPS_SEARCH, MEMBERSHIPS_SORT_COLUMNS } from './membershipsTab.js';
+import { GROUPS_MEMBERSHIPS_SEARCH, MEMBERSHIPS_PAGE_SIZE, MEMBERSHIPS_SEARCH, MEMBERSHIPS_SORT_COLUMNS } from './membershipsTab.js';
 import { useColumnSettings } from '../ListFilters/useColumnSettings.js';
 import { useColumnSort } from '../ListFilters/useColumnSort.js';
 import screen from '../ARSScreen/ARSScreen.module.css';
@@ -189,7 +189,7 @@ export function GroupMembersTab({ group, nodeId }: GroupMembersTabProps) {
         leading={
           <SegmentedControl layout="inline" ariaLabel="Memberships view" items={VIEWS} value={view} onChange={switchView} />
         }
-        searchPlaceholder={MEMBERSHIPS_GROUP_SEARCH}
+        searchPlaceholder={view === 'members' ? MEMBERSHIPS_SEARCH : GROUPS_MEMBERSHIPS_SEARCH}
         actionLabel="Add members"
         onAction={openAdd}
         search={query}

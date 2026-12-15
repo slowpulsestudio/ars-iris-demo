@@ -13,7 +13,7 @@ import { useAdvancedFilter } from '../ListFilters/useAdvancedFilter.js';
 import { renderArsFilterTag } from '../ListFilters/arsFilterTag.js';
 import { ListBulkBar } from '../ListBulkBar/ListBulkBar.js';
 import { NAMED_OBJECT_FIELDS } from './namedObjectFields.js';
-import { MEMBERSHIPS_PAGE_SIZE, MEMBERSHIPS_SORT_COLUMNS, USER_MEMBERSHIPS_SEARCH } from './membershipsTab.js';
+import { GROUPS_MEMBERSHIPS_SEARCH, MEMBERSHIPS_PAGE_SIZE, MEMBERSHIPS_SORT_COLUMNS } from './membershipsTab.js';
 import { useColumnSettings } from '../ListFilters/useColumnSettings.js';
 import { useColumnSort } from '../ListFilters/useColumnSort.js';
 import screen from '../ARSScreen/ARSScreen.module.css';
@@ -135,7 +135,7 @@ export function UserMembershipsTab({ userId, userName }: UserMembershipsTabProps
       <ARSTableToolbar
         variant="Basic"
         hideFilter
-        searchPlaceholder={USER_MEMBERSHIPS_SEARCH}
+        searchPlaceholder={GROUPS_MEMBERSHIPS_SEARCH}
         actionLabel="Add groups"
         onAction={openAdd}
         search={query}

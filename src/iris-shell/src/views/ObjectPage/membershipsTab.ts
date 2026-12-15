@@ -14,8 +14,7 @@ export const MEMBERSHIPS_SORT_COLUMNS: SortColumn<ARSGroupTableRow>[] = [
 ];
 
 export const MEMBERSHIPS_SEARCH = 'Search members...';
-export const MEMBERSHIPS_GROUP_SEARCH = 'Search groups';
 
-/** A user's Memberships tab lists groups, so it reads "Groups" where Figma's group tab reads "members". */
-export const USER_MEMBERSHIPS_SEARCH = 'Search groups...';
+/** A user's Memberships and a group's Members Of view both list groups. */
+export const GROUPS_MEMBERSHIPS_SEARCH = 'Search groups...';
 

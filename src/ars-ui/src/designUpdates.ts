@@ -228,8 +228,8 @@ export const DESIGN_UPDATES: DesignUpdateEntry[] = [
     title: 'User Memberships tab: search wording',
     file: 'groups',
     figmaNodeId: '167:7972',
-    note: 'Figma\'s Memberships toolbar searches with "Search members....". At the designer\'s request a group\'s Memberships tab reads "Search groups"; a user\'s Memberships tab reads "Search groups...".',
-    recommendation: 'Draw the group and user Memberships toolbars with their group search wording.',
+    note: 'Figma\'s Memberships toolbar searches with "Search members....". At the designer\'s request a group\'s Members view reads "Search members..." and its Members Of view reads "Search groups..."; a user\'s Memberships tab also reads "Search groups...".',
+    recommendation: 'Use member search wording for groups and group search wording for users.',
     prototype: '#/users/isabella-clark?tab=memberships',
   },
   {
