@@ -115,7 +115,7 @@ export function ARSManagedUnitMembers({
         filterCount={filterCount}
         filterPressed={filterPressed}
         // The Memberships wording (ARS_WebUI2_Groups 167:7972); Figma's 7074:5172 wasn't updated.
-        searchPlaceholder="Search members...."
+        searchPlaceholder="Search members..."
       />
       {empty ?? (
         <>

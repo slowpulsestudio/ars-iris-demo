@@ -144,7 +144,7 @@ export function ObjectEditor({ object, data, save }: Props) {
           onContinue={step === 1 ? () => setStep(2) : commit}>
           <ARSNewObjectContent className={styles.creationLayout} heading="Create new entry" description={GUIDE}>
             {step === 1 && editing ? <div className={styles.creationFields}>
-              <FormInput label="Property" required info="More information" select placeholder="Select a property for this entry......"
+              <FormInput label="Property" required info="More information" select placeholder="Select a property for this entry..."
                 value={selectedProperty ? propertyLabel(selectedProperty) : editing.property}
                 options={properties.map(propertyLabel)}
                 onChange={(label) => {

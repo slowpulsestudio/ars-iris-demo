@@ -13,9 +13,9 @@ export const MEMBERSHIPS_SORT_COLUMNS: SortColumn<ARSGroupTableRow>[] = [
   { label: 'Object ID', value: (r) => r.objectId },
 ];
 
-/** Figma's search placeholder (167:7972), with its four dots as drawn. */
-export const MEMBERSHIPS_SEARCH = 'Search members....';
+export const MEMBERSHIPS_SEARCH = 'Search members...';
+export const MEMBERSHIPS_GROUP_SEARCH = 'Search groups';
 
 /** A user's Memberships tab lists groups, so it reads "Groups" where Figma's group tab reads "members". */
-export const USER_MEMBERSHIPS_SEARCH = 'Search groups....';
+export const USER_MEMBERSHIPS_SEARCH = 'Search groups...';
 
